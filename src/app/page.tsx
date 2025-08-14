@@ -234,66 +234,75 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features Section */}
+      {/* How It Works Section */}
       <section className="relative z-10 py-20 px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-20">
             <h3 className="text-3xl md:text-5xl font-bold mb-6">
               <GlowText glowColor="emerald" intensity="medium">
-                Mystical Features
+                How It Works
               </GlowText>
             </h3>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Transform your raw idea into a validated SaaS blueprint in three simple steps
+            </p>
           </div>
           
-          <div ref={featuresRef} className="feature-container space-y-8">
-            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/60 backdrop-blur-sm border border-border/60 hover:bg-card/80 transition-all duration-300">
-              <Badge variant="secondary" className="bg-mystic-purple/20 text-mystic-purple border-mystic-purple/30">
-                MVP
-              </Badge>
-              <div>
-                <h4 className="text-xl font-semibold mb-2">
-                  <GlowText glowColor="purple" intensity="low">
-                    Prioritized Core Features
-                  </GlowText>
-                </h4>
-                <p className="text-muted-foreground">
-                  Get a smart list of essential features for your MVP, ranked by importance and user impact.
-                </p>
+          <div ref={featuresRef} className="feature-container grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Step 1 */}
+            <div className="text-center group">
+              <div className="relative mb-8">
+                <div className="w-20 h-20 mx-auto bg-gradient-to-br from-mystic-purple to-mystic-indigo rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <span className="text-2xl font-bold text-white">1</span>
+                </div>
+                <div className="absolute top-10 left-1/2 w-full h-0.5 bg-gradient-to-r from-mystic-purple to-mystic-indigo hidden md:block transform translate-x-8"></div>
               </div>
+              <h4 className="text-xl font-semibold mb-4">
+                <GlowText glowColor="purple" intensity="low">
+                  Describe Your Idea
+                </GlowText>
+              </h4>
+              <p className="text-muted-foreground leading-relaxed">
+                Simply describe your SaaS concept in plain English. No technical jargon needed - just your vision and target audience.
+              </p>
             </div>
-            
-            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/60 backdrop-blur-sm border border-border/60 hover:bg-card/80 transition-all duration-300">
-              <Badge variant="secondary" className="bg-mystic-teal/20 text-mystic-teal border-mystic-teal/30">
-                Tech
-              </Badge>
-              <div>
-                <h4 className="text-xl font-semibold mb-2">
-                  <GlowText glowColor="teal" intensity="low">
-                    Smart Tech Stack Recommendations
-                  </GlowText>
-                </h4>
-                <p className="text-muted-foreground">
-                  AI-powered technology recommendations tailored to your project's requirements and complexity.
-                </p>
+
+            {/* Step 2 */}
+            <div className="text-center group">
+              <div className="relative mb-8">
+                <div className="w-20 h-20 mx-auto bg-gradient-to-br from-mystic-teal to-mystic-emerald rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <span className="text-2xl font-bold text-white">2</span>
+                </div>
+                <div className="absolute top-10 left-1/2 w-full h-0.5 bg-gradient-to-r from-mystic-teal to-mystic-emerald hidden md:block transform translate-x-8"></div>
               </div>
+              <h4 className="text-xl font-semibold mb-4">
+                <GlowText glowColor="teal" intensity="low">
+                  AI Analysis Magic
+                </GlowText>
+              </h4>
+              <p className="text-muted-foreground leading-relaxed">
+                Our mystical AI evaluates your idea across six critical dimensions, analyzing market potential and competitive landscape.
+              </p>
             </div>
-            
-            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/60 backdrop-blur-sm border border-border/60 hover:bg-card/80 transition-all duration-300">
-              <Badge variant="secondary" className="bg-mystic-indigo/20 text-mystic-indigo border-mystic-indigo/30">
-                Pricing
-              </Badge>
-              <div>
-                <h4 className="text-xl font-semibold mb-2">
-                  <GlowText glowColor="indigo" intensity="low">
-                    Comprehensive Pricing Template
-                  </GlowText>
-                </h4>
-                <p className="text-muted-foreground">
-                  Calculated subscription tiers that factor in all costs for guaranteed profitability.
-                </p>
+
+            {/* Step 3 */}
+            <div className="text-center group">
+              <div className="mb-8">
+                <div className="w-20 h-20 mx-auto bg-gradient-to-br from-mystic-indigo to-mystic-blue rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <span className="text-2xl font-bold text-white">3</span>
+                </div>
               </div>
+              <h4 className="text-xl font-semibold mb-4">
+                <GlowText glowColor="indigo" intensity="low">
+                  Get Your Blueprint
+                </GlowText>
+              </h4>
+              <p className="text-muted-foreground leading-relaxed">
+                Receive detailed scores, improvement suggestions, feature priorities, tech recommendations, and pricing strategies.
+              </p>
             </div>
           </div>
+          
         </div>
       </section>
 
