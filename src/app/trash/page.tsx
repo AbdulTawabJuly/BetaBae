@@ -20,7 +20,7 @@ export default function TrashPage() {
 
   return (
     <DashboardLayout>
-      <div className="p-6">
+      <div className="p-6 min-h-full flex flex-col">
         {/* Page Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold mb-2">
@@ -36,9 +36,11 @@ export default function TrashPage() {
 
         {/* Projects Grid */}
         {trashedProjects.length === 0 ? (
-          <NotFound />
+          <div className="flex-1 flex items-center justify-center">
+            <NotFound />
+          </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {trashedProjects.map((project) => (
               <Card 
                 key={project.id} 

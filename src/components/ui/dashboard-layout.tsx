@@ -69,7 +69,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen relative overflow-hidden flex">
+      <div className="min-h-screen w-full relative overflow-hidden flex">
         <MysticBackground />
         <FloatingParticles />
         
@@ -114,9 +114,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         </Sidebar>
 
         {/* Main Content Area */}
-        <div className="flex-1 relative">
+        <div className="relative w-full flex-1 flex flex-col min-w-0">
           {/* Top Bar */}
-          <header className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between">
+          <header className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
             <SidebarTrigger className="lg:hidden" />
             
             {/* Create Project Button */}
@@ -188,7 +188,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </header>
 
           {/* Page Content */}
-          <main className="relative z-10 flex-1">
+          <main className="relative z-10 flex flex-1 flex-col w-full min-w-0">
             {children}
           </main>
         </div>

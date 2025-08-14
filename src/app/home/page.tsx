@@ -37,7 +37,7 @@ export default function HomePage() {
 
   return (
     <DashboardLayout>
-      <div className="p-6">
+      <div className="p-6 min-h-full flex flex-col">
         {/* Page Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold mb-2">
@@ -52,9 +52,11 @@ export default function HomePage() {
 
         {/* Projects Grid */}
         {projects.length === 0 ? (
-          <NotFound onCreateProject={() => window.location.reload()} />
+          <div className="flex-1 flex items-center justify-center">
+            <NotFound onCreateProject={() => window.location.reload()} />
+          </div>
         ) : (
-          <div ref={projectsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div ref={projectsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {projects.map((project) => (
               <Card 
                 key={project.id} 
