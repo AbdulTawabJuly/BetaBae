@@ -1,0 +1,198 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Plus, FolderOpen, Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
+import MysticBackground from '@/components/ui/mystic-background';
+import FloatingParticles from '@/components/ui/floating-particles';
+import MysticalLogo from '@/components/ui/mystical-logo';
+import GlowText from '@/components/ui/glow-text';
+import { Sparkles } from 'lucide-react';
+
+interface DashboardLayoutProps {
+  children: React.ReactNode;
+}
+
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
+  const pathname = usePathname();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [projectName, setProjectName] = useState('');
+  const [projectDescription, setProjectDescription] = useState('');
+
+  const handleCreateProject = () => {
+    if (projectName.trim() && projectDescription.trim()) {
+      // Get existing projects
+      const savedProjects = localStorage.getItem('betabae_projects');
+      const existingProjects = savedProjects ? JSON.parse(savedProjects) : [];
+      
+      const newProject = {
+        id: Date.now().toString(),
+        name: projectName.trim(),
+        description: projectDescription.trim(),
+        createdAt: new Date()
+      };
+      
+      const updatedProjects = [newProject, ...existingProjects];
+      localStorage.setItem('betabae_projects', JSON.stringify(updatedProjects));
+      
+      // Reset form
+      setProjectName('');
+      setProjectDescription('');
+      setIsModalOpen(false);
+
+      // Trigger a page refresh to update the projects list
+      window.location.reload();
+    }
+  };
+
+  const menuItems = [
+    {
+      title: 'My Projects',
+      icon: FolderOpen,
+      href: '/home',
+      isActive: pathname === '/home',
+    },
+    {
+      title: 'Trash',
+      icon: Trash2,
+      href: '/trash',
+      isActive: pathname === '/trash',
+    },
+  ];
+
+  return (
+    <SidebarProvider>
+      <div className="min-h-screen relative overflow-hidden flex">
+        <MysticBackground />
+        <FloatingParticles />
+        
+        {/* Sidebar */}
+        <Sidebar className="relative z-20 border-r border-border/50 bg-card/80 backdrop-blur-xl">
+          <SidebarHeader className="p-6 border-b border-border/50">
+            <div className="flex items-center gap-3">
+              <MysticalLogo className="w-10 h-10" />
+              <div>
+                <h2 className="font-bold text-lg">
+                  <GlowText glowColor="purple" intensity="medium">
+                    BetaBae
+                  </GlowText>
+                </h2>
+                <p className="text-xs text-muted-foreground">AI SaaS validator</p>
+              </div>
+            </div>
+          </SidebarHeader>
+          
+          <SidebarContent className="p-4">
+            <SidebarMenu>
+              {menuItems.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={item.isActive}
+                    className={`w-full justify-start gap-3 ${
+                      item.isActive 
+                        ? 'bg-mystic-purple/20 text-mystic-purple border border-mystic-purple/30' 
+                        : 'hover:bg-accent/50 hover:text-accent-foreground'
+                    }`}
+                  >
+                    <Link href={item.href}>
+                      <item.icon className="h-5 w-5" />
+                      <span>{item.title}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarContent>
+        </Sidebar>
+
+        {/* Main Content Area */}
+        <div className="flex-1 relative">
+          {/* Top Bar */}
+          <header className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between">
+            <SidebarTrigger className="lg:hidden" />
+            
+            {/* Create Project Button */}
+            <div className="ml-auto">
+              <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+                <DialogTrigger asChild>
+                  <Button 
+                    size="default" 
+                    className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-mystic-purple/50"
+                  >
+                    <Plus className="mr-2 h-4 w-4" />
+                    Create Project
+                  </Button>
+                </DialogTrigger>
+                
+                <DialogContent className="sm:max-w-md bg-card/95 backdrop-blur-xl border-2 border-mystic-purple/30 shadow-2xl">
+                  <div className="absolute inset-0 bg-gradient-to-br from-mystic-purple/10 via-transparent to-mystic-indigo/10 rounded-lg" />
+                  
+                  <DialogHeader className="relative z-10">
+                    <DialogTitle className="text-2xl text-center mb-2">
+                      <GlowText glowColor="purple" intensity="medium">
+                        Create New Project
+                      </GlowText>
+                    </DialogTitle>
+                    <DialogDescription className="text-center text-muted-foreground">
+                      Give your SaaS idea a name and describe your vision
+                    </DialogDescription>
+                  </DialogHeader>
+                  
+                  <div className="relative z-10 space-y-6 pt-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="project-name" className="text-sm font-medium">
+                        Project Name
+                      </Label>
+                      <Input
+                        id="project-name"
+                        placeholder="e.g., TaskMaster Pro"
+                        value={projectName}
+                        onChange={(e) => setProjectName(e.target.value)}
+                        className="bg-background/50 border-border/70 focus:border-mystic-purple/50 focus:ring-mystic-purple/20"
+                      />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="project-description" className="text-sm font-medium">
+                        Project Description
+                      </Label>
+                      <Textarea
+                        id="project-description"
+                        placeholder="Describe your SaaS idea, target audience, and key features..."
+                        value={projectDescription}
+                        onChange={(e) => setProjectDescription(e.target.value)}
+                        className="bg-background/50 border-border/70 focus:border-mystic-purple/50 focus:ring-mystic-purple/20 min-h-[100px] resize-none"
+                      />
+                    </div>
+                    
+                    <Button 
+                      onClick={handleCreateProject}
+                      disabled={!projectName.trim() || !projectDescription.trim()}
+                      className="w-full bg-gradient-to-r from-mystic-emerald to-mystic-teal hover:from-mystic-teal hover:to-mystic-emerald transition-all duration-300 transform hover:scale-[1.02] shadow-xl hover:shadow-mystic-emerald/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                    >
+                      <Sparkles className="mr-2 h-4 w-4" />
+                      Get Started
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </div>
+          </header>
+
+          {/* Page Content */}
+          <main className="relative z-10 flex-1">
+            {children}
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
+  );
+}

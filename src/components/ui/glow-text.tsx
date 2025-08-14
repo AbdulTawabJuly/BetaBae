@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 interface GlowTextProps {
   children: React.ReactNode;
   className?: string;
-  glowColor?: 'purple' | 'indigo' | 'teal' | 'emerald' | 'blue';
+  glowColor?: 'purple' | 'indigo' | 'teal' | 'emerald' | 'blue' | 'red';
   intensity?: 'low' | 'medium' | 'high';
   animated?: boolean;
 }
@@ -30,6 +30,8 @@ const GlowText: React.FC<GlowTextProps> = ({
         return 'text-emerald-300';
       case 'blue':
         return 'text-blue-300';
+      case 'red':
+        return 'text-red-300';
       default:
         return 'text-purple-300';
     }
@@ -41,7 +43,8 @@ const GlowText: React.FC<GlowTextProps> = ({
       indigo: '#6366f1', // indigo-500
       teal: '#14b8a6',   // teal-500
       emerald: '#10b981', // emerald-500
-      blue: '#3b82f6'    // blue-500
+      blue: '#3b82f6',   // blue-500
+      red: '#ef4444'     // red-500
     };
 
     const color = shadowColors[glowColor];

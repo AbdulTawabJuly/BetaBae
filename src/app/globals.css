@@ -130,7 +130,7 @@
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
-  
+
   /* Fallback for browsers that don't support background-clip: text */
   @supports not (-webkit-background-clip: text) {
     .text-gradient-fallback {
@@ -138,43 +138,43 @@
       -webkit-text-fill-color: initial;
     }
   }
-  
+
   /* Prevent initial flickering and ensure smooth animations */
   .card-container {
     /* Remove the !important rules to let GSAP control the animations */
     will-change: transform, opacity;
   }
-  
+
   .card-container > * {
     will-change: transform, opacity;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     transform: translateZ(0); /* Force hardware acceleration */
   }
-  
+
   .feature-container {
     will-change: transform, opacity;
   }
-  
+
   .feature-container > * {
     will-change: transform, opacity;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     transform: translateZ(0);
   }
-  
+
   /* Smooth transitions for all animated elements */
   .card-container > *,
   .feature-container > * {
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  
+
   /* Enhanced glowing border effect */
   .card-glow {
     position: relative;
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  
+
   .card-glow::before {
     content: '';
     position: absolute;
@@ -189,11 +189,11 @@
     -webkit-mask-composite: xor;
     pointer-events: none;
   }
-  
+
   .card-glow:hover::before {
     opacity: 1;
   }
-  
+
   /* Line clamp utilities */
   .line-clamp-3 {
     display: -webkit-box;
