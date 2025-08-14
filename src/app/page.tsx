@@ -10,6 +10,12 @@ import FloatingParticles from '@/components/ui/floating-particles';
 import GlowText from '@/components/ui/glow-text';
 import MysticalLogo from '@/components/ui/mystical-logo';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+// Register ScrollTrigger plugin
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function Home() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -46,31 +52,13 @@ export default function Home() {
       }, '-=0.5');
     }
 
-    // Cards animation with delay
-    setTimeout(() => {
-      if (cardsRef.current) {
-        gsap.from(cardsRef.current.children, {
-          y: 100,
-          opacity: 0,
-          duration: 1,
-          stagger: 0.2,
-          ease: 'power3.out'
-        });
+    // No complex animations - just clean hover effects
+    // Cleanup any existing ScrollTriggers on unmount
+    return () => {
+      if (typeof window !== 'undefined') {
+        ScrollTrigger.getAll().forEach(trigger => trigger.kill());
       }
-    }, 2000);
-
-    // Features animation with delay
-    setTimeout(() => {
-      if (featuresRef.current) {
-        gsap.from(featuresRef.current.children, {
-          x: -50,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: 'power3.out'
-        });
-      }
-    }, 3000);
+    };
   }, []);
 
   const validationAspects = [
@@ -120,7 +108,7 @@ export default function Home() {
       {/* Floating Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 px-4 py-4">
         <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between bg-card/20 backdrop-blur-lg border border-border/20 rounded-2xl px-6 py-3">
+          <div className="flex items-center justify-between bg-card/40 backdrop-blur-lg border border-border/40 rounded-2xl px-6 py-3">
             {/* Logo */}
             <div className="flex items-center gap-3">
               <MysticalLogo className="w-10 h-10" />
@@ -162,7 +150,7 @@ export default function Home() {
       </nav>
       
       {/* Hero Section */}
-      <section ref={heroRef} className="relative z-10 pt-20 pb-32 px-4">
+      <section ref={heroRef} className="relative z-10 pt-60 pb-32 px-4">
         <div className="max-w-6xl mx-auto text-center">
           <div className="hero-title mb-6">
             <h1 className="text-6xl md:text-8xl font-bold mb-4">
@@ -212,11 +200,11 @@ export default function Home() {
             </p>
           </div>
           
-          <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div ref={cardsRef} className="card-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {validationAspects.map((aspect, index) => {
               const Icon = aspect.icon;
               return (
-                <Card key={index} className="relative overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-300 group hover:scale-105 hover:shadow-2xl hover:shadow-mystic-purple/20">
+                <Card key={index} className="relative overflow-hidden border-2 border-border/50 bg-card/80 backdrop-blur-sm hover:bg-card/95 transition-all duration-500 ease-out group hover:scale-105 cursor-pointer transform-gpu hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] hover:border-purple-500/80 card-glow">
                   <CardHeader className="pb-4">
                     <div className="flex items-center gap-4">
                       <div className={`p-3 rounded-lg bg-gradient-to-br ${aspect.color === 'purple' ? 'from-mystic-purple to-mystic-indigo' : aspect.color === 'indigo' ? 'from-mystic-indigo to-mystic-blue' : aspect.color === 'teal' ? 'from-mystic-teal to-mystic-emerald' : aspect.color === 'emerald' ? 'from-mystic-emerald to-mystic-teal' : 'from-mystic-blue to-mystic-indigo'} group-hover:scale-110 transition-transform duration-300`}>
@@ -257,8 +245,8 @@ export default function Home() {
             </h3>
           </div>
           
-          <div ref={featuresRef} className="space-y-8">
-            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/30 backdrop-blur-sm border border-border/50 hover:bg-card/50 transition-all duration-300">
+          <div ref={featuresRef} className="feature-container space-y-8">
+            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/60 backdrop-blur-sm border border-border/60 hover:bg-card/80 transition-all duration-300">
               <Badge variant="secondary" className="bg-mystic-purple/20 text-mystic-purple border-mystic-purple/30">
                 MVP
               </Badge>
@@ -274,7 +262,7 @@ export default function Home() {
               </div>
             </div>
             
-            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/30 backdrop-blur-sm border border-border/50 hover:bg-card/50 transition-all duration-300">
+            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/60 backdrop-blur-sm border border-border/60 hover:bg-card/80 transition-all duration-300">
               <Badge variant="secondary" className="bg-mystic-teal/20 text-mystic-teal border-mystic-teal/30">
                 Tech
               </Badge>
@@ -290,7 +278,7 @@ export default function Home() {
               </div>
             </div>
             
-            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/30 backdrop-blur-sm border border-border/50 hover:bg-card/50 transition-all duration-300">
+            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/60 backdrop-blur-sm border border-border/60 hover:bg-card/80 transition-all duration-300">
               <Badge variant="secondary" className="bg-mystic-indigo/20 text-mystic-indigo border-mystic-indigo/30">
                 Pricing
               </Badge>

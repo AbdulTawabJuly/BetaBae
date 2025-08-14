@@ -18,35 +18,56 @@ const GlowText: React.FC<GlowTextProps> = ({
   intensity = 'medium',
   animated = false
 }) => {
-  const glowColors = {
-    purple: 'drop-shadow-[0_0_10px_rgba(107,70,193,0.7)]',
-    indigo: 'drop-shadow-[0_0_10px_rgba(67,56,202,0.7)]',
-    teal: 'drop-shadow-[0_0_10px_rgba(15,118,110,0.7)]',
-    emerald: 'drop-shadow-[0_0_10px_rgba(4,120,87,0.7)]',
-    blue: 'drop-shadow-[0_0_10px_rgba(30,64,175,0.7)]'
+  const getColorClass = () => {
+    switch (glowColor) {
+      case 'purple':
+        return 'text-purple-300';
+      case 'indigo':
+        return 'text-indigo-300';
+      case 'teal':
+        return 'text-teal-300';
+      case 'emerald':
+        return 'text-emerald-300';
+      case 'blue':
+        return 'text-blue-300';
+      default:
+        return 'text-purple-300';
+    }
   };
 
-  const intensityStyles = {
-    low: 'drop-shadow-[0_0_5px_currentColor]',
-    medium: 'drop-shadow-[0_0_10px_currentColor] drop-shadow-[0_0_20px_currentColor]',
-    high: 'drop-shadow-[0_0_10px_currentColor] drop-shadow-[0_0_20px_currentColor] drop-shadow-[0_0_40px_currentColor]'
+  const getTextShadow = () => {
+    const shadowColors = {
+      purple: '#8b5cf6', // purple-500
+      indigo: '#6366f1', // indigo-500
+      teal: '#14b8a6',   // teal-500
+      emerald: '#10b981', // emerald-500
+      blue: '#3b82f6'    // blue-500
+    };
+
+    const color = shadowColors[glowColor];
+
+    switch (intensity) {
+      case 'low':
+        return `0 0 8px ${color}80`; // 50% opacity
+      case 'medium':
+        return `0 0 12px ${color}cc, 0 0 24px ${color}66`; // 80% and 40% opacity
+      case 'high':
+        return `0 0 16px ${color}ff, 0 0 32px ${color}99, 0 0 48px ${color}4d`; // 100%, 60%, 30% opacity
+      default:
+        return `0 0 12px ${color}cc, 0 0 24px ${color}66`;
+    }
   };
 
   return (
     <span
       className={cn(
-        'text-transparent bg-gradient-to-r bg-clip-text',
-        glowColor === 'purple' && 'from-mystic-purple via-mystic-indigo to-mystic-purple',
-        glowColor === 'indigo' && 'from-mystic-indigo via-mystic-blue to-mystic-indigo',
-        glowColor === 'teal' && 'from-mystic-teal via-mystic-emerald to-mystic-teal',
-        glowColor === 'emerald' && 'from-mystic-emerald via-mystic-teal to-mystic-emerald',
-        glowColor === 'blue' && 'from-mystic-blue via-mystic-indigo to-mystic-blue',
-        intensityStyles[intensity],
+        getColorClass(),
+        'font-bold',
         animated && 'animate-glow',
         className
       )}
       style={{
-        filter: `${glowColors[glowColor]} ${intensityStyles[intensity]}`
+        textShadow: getTextShadow(),
       }}
     >
       {children}
