@@ -69,12 +69,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen w-full relative overflow-hidden flex">
+      <div className="h-screen w-full relative overflow-hidden flex">
         <MysticBackground />
         <FloatingParticles />
         
         {/* Sidebar */}
-        <Sidebar className="relative z-20 border-r border-border/50 bg-card/80 backdrop-blur-xl" collapsible='icon'>
+        <Sidebar className="relative z-20 border-r border-border/50 bg-card/80 backdrop-blur-xl h-screen" collapsible='icon'>
           <SidebarHeader className="p-6 border-b border-border/50">
             <div className="flex items-center gap-3 group-data-[collapsible=icon]:justify-center">
               <MysticalLogo className="w-10 h-10 shrink-0" />
@@ -89,7 +89,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             </div>
           </SidebarHeader>
           
-          <SidebarContent className="p-4 group-data-[collapsible=icon]:p-2 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center">
+          <SidebarContent className="p-4 group-data-[collapsible=icon]:p-2 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center flex-1">
             <SidebarMenu className="group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:gap-2">
               {menuItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
@@ -114,9 +114,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         </Sidebar>
 
         {/* Main Content Area */}
-        <div className="flex-1 relative flex flex-col min-w-0">
+        <div className="flex-1 relative flex flex-col min-w-0 h-screen overflow-hidden">
           {/* Top Bar */}
-          <header className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
+          <header className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full shrink-0">
             <SidebarTrigger  />
             
             {/* Create Project Button */}
@@ -188,7 +188,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </header>
 
           {/* Page Content */}
-          <main className="relative z-10 flex-1 flex flex-col min-h-0 w-full">
+          <main className="relative z-10 flex-1 flex flex-col min-h-0 w-full overflow-auto">
             {children}
           </main>
         </div>
