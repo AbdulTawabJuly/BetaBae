@@ -1,14 +1,12 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { Sparkles, Zap, TrendingUp, DollarSign, Users, Rocket, Menu } from 'lucide-react';
+import { Sparkles, Zap, TrendingUp, DollarSign, Users, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import MysticBackground from '@/components/ui/mystic-background';
 import FloatingParticles from '@/components/ui/floating-particles';
 import GlowText from '@/components/ui/glow-text';
-import MysticalLogo from '@/components/ui/mystical-logo';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -266,7 +264,7 @@ export default function Home() {
               className="text-lg px-12 py-6 bg-gradient-to-r from-mystic-emerald to-mystic-teal hover:from-mystic-teal hover:to-mystic-emerald transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-mystic-emerald/50"
             >
               <Sparkles className="mr-2 h-5 w-5" />
-              Try It Now - It's Free
+              Try It Now - It&apos;s Free
             </Button>
           </div>
         </div>
