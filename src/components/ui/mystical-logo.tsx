@@ -11,7 +11,7 @@ const MysticalLogo: React.FC<{ className?: string }> = ({ className = '' }) => {
       
       {/* Middle ring */}
       <div className="relative w-16 h-16 rounded-full bg-gradient-to-br from-mystic-purple via-mystic-indigo to-mystic-teal p-0.5 animate-spin-slow">
-        <div className="w-full h-full rounded-full bg-background flex items-center justify-center">
+        <div className="w-full h-full rounded-full bg-transparent flex items-center justify-center">
           {/* Inner sparkle */}
           <Sparkles className="w-8 h-8 text-mystic-purple animate-pulse" />
         </div>

@@ -67,8 +67,8 @@
   --chart-3: oklch(0.45 0.15 180);
   --chart-4: oklch(0.35 0.12 160);
   --chart-5: oklch(0.60 0.20 140);
-  /* Lighten the sidebar background slightly for better contrast */
-  --sidebar: oklch(0.16 0.02 270);
+  /* Lighten the sidebar background more for better visibility */
+  --sidebar: oklch(0.20 0.03 270);
   --sidebar-foreground: oklch(0.98 0 0);
   --sidebar-primary: oklch(0.65 0.22 270);
   --sidebar-primary-foreground: oklch(0.98 0 0);
@@ -103,7 +103,7 @@
   --chart-3: oklch(0.45 0.15 180);
   --chart-4: oklch(0.35 0.12 160);
   --chart-5: oklch(0.60 0.20 140);
-  --sidebar: oklch(0.16 0.02 270);
+  --sidebar: oklch(0.20 0.03 270);
   --sidebar-foreground: oklch(0.98 0 0);
   --sidebar-primary: oklch(0.65 0.22 270);
   --sidebar-primary-foreground: oklch(0.98 0 0);

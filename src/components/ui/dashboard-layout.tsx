@@ -74,11 +74,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <FloatingParticles />
         
         {/* Sidebar */}
-        <Sidebar className="relative z-20 border-r border-border/50 bg-card/80 backdrop-blur-xl">
+        <Sidebar className="relative z-20 border-r border-border/50 bg-card/80 backdrop-blur-xl" collapsible='icon'>
           <SidebarHeader className="p-6 border-b border-border/50">
-            <div className="flex items-center gap-3">
-              <MysticalLogo className="w-10 h-10" />
-              <div>
+            <div className="flex items-center gap-3 group-data-[collapsible=icon]:justify-center">
+              <MysticalLogo className="w-10 h-10 shrink-0" />
+              <div className="group-data-[collapsible=icon]:hidden">
                 <h2 className="font-bold text-lg">
                   <GlowText glowColor="purple" intensity="medium">
                     BetaBae
@@ -89,22 +89,22 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             </div>
           </SidebarHeader>
           
-          <SidebarContent className="p-4">
-            <SidebarMenu>
+          <SidebarContent className="p-4 group-data-[collapsible=icon]:p-2 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-center">
+            <SidebarMenu className="group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:gap-2">
               {menuItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
                     asChild
                     isActive={item.isActive}
-                    className={`w-full justify-start gap-3 ${
+                    className={`w-full justify-start gap-3 group-data-[collapsible=icon]:!justify-center group-data-[collapsible=icon]:!w-10 group-data-[collapsible=icon]:!h-10 group-data-[collapsible=icon]:!p-0 ${
                       item.isActive 
-                        ? 'bg-mystic-purple/20 text-mystic-purple border border-mystic-purple/30' 
-                        : 'hover:bg-accent/50 hover:text-accent-foreground'
+                        ? 'bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20' 
+                        : 'hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50'
                     }`}
                   >
                     <Link href={item.href}>
-                      <item.icon className="h-5 w-5" />
-                      <span>{item.title}</span>
+                      <item.icon className="h-5 w-5 shrink-0" />
+                      <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -114,10 +114,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         </Sidebar>
 
         {/* Main Content Area */}
-        <div className="relative w-full flex-1 flex flex-col min-w-0">
+        <div className="flex-1 relative flex flex-col min-w-0">
           {/* Top Bar */}
           <header className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
-            <SidebarTrigger />
+            <SidebarTrigger  />
             
             {/* Create Project Button */}
             <div className="ml-auto">
@@ -188,7 +188,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </header>
 
           {/* Page Content */}
-          <main className="relative z-10 flex flex-1 flex-col w-full min-w-0">
+          <main className="relative z-10 flex-1 flex flex-col min-h-0 w-full">
             {children}
           </main>
         </div>
