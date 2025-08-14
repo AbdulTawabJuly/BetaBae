@@ -104,51 +104,7 @@ export default function Home() {
     <div className="min-h-screen relative overflow-hidden">
       <MysticBackground />
       <FloatingParticles />
-      
-      {/* Floating Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-4 py-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between bg-card/40 backdrop-blur-lg border border-border/40 rounded-2xl px-6 py-3">
-            {/* Logo */}
-            <div className="flex items-center gap-3">
-              <MysticalLogo className="w-10 h-10" />
-              <span className="text-xl font-bold">
-                <GlowText glowColor="purple" intensity="medium">
-                  BetaBae
-                </GlowText>
-              </span>
-            </div>
-            
-            {/* Navigation Items */}
-            <div className="hidden md:flex items-center gap-8">
-              <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
-                Features
-              </a>
-              <a href="#principles" className="text-muted-foreground hover:text-foreground transition-colors">
-                Principles
-              </a>
-              <a href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
-                Pricing
-              </a>
-            </div>
-            
-            {/* CTA Button */}
-            <div className="flex items-center gap-4">
-              <Button 
-                size="sm" 
-                className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple transition-all duration-300"
-              >
-                <Sparkles className="mr-2 h-4 w-4" />
-                Try Now
-              </Button>
-              <Button variant="ghost" size="sm" className="md:hidden">
-                <Menu className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </nav>
-      
+        
       {/* Hero Section */}
       <section ref={heroRef} className="relative z-10 pt-60 pb-32 px-4">
         <div className="max-w-6xl mx-auto text-center">
@@ -303,6 +259,16 @@ export default function Home() {
             </div>
           </div>
           
+          {/* CTA in this section */}
+          <div className="text-center mt-16">
+            <Button 
+              size="lg" 
+              className="text-lg px-12 py-6 bg-gradient-to-r from-mystic-emerald to-mystic-teal hover:from-mystic-teal hover:to-mystic-emerald transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-mystic-emerald/50"
+            >
+              <Sparkles className="mr-2 h-5 w-5" />
+              Try It Now - It's Free
+            </Button>
+          </div>
         </div>
       </section>
 
