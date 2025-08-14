@@ -1,22 +1,74 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { Trash2, ArrowRight } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import React, { useState, useEffect, useRef } from 'react';
+import { Trash2 } from 'lucide-react';
 import GlowText from '@/components/ui/glow-text';
 import NotFound from '@/components/global/not-found/not-found';
 import DashboardLayout from '@/components/ui/dashboard-layout';
+import ProjectCard from '@/components/ui/project-card';
+import { gsap } from 'gsap';
+import { TRASHED_PROJECTS, ProjectData } from '@/constants/projects';
 
 export default function TrashPage() {
-  const [trashedProjects, setTrashedProjects] = useState<Array<{id: string, name: string, description: string, deletedAt: Date}>>([]);
+  const [trashedProjects, setTrashedProjects] = useState<ProjectData[]>([]);
+  const projectsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Load trashed projects from localStorage
+    // Load trashed projects from localStorage and merge with temporary data
     const savedTrashedProjects = localStorage.getItem('betabae_trashed_projects');
-    if (savedTrashedProjects) {
-      setTrashedProjects(JSON.parse(savedTrashedProjects));
-    }
+    const localTrash = savedTrashedProjects ? JSON.parse(savedTrashedProjects) : [];
+    const combinedTrash = [...TRASHED_PROJECTS, ...localTrash];
+    setTrashedProjects(combinedTrash);
   }, []);
+
+  useEffect(() => {
+    // Animate projects container on mount
+    if (projectsRef.current && trashedProjects.length > 0) {
+      gsap.fromTo(projectsRef.current.children, 
+        { opacity: 0, y: 20, scale: 0.95 },
+        { 
+          opacity: 1, 
+          y: 0, 
+          scale: 1,
+          duration: 0.8, 
+          ease: 'power3.out',
+          stagger: 0.1
+        }
+      );
+    }
+  }, [trashedProjects]);
+
+  const handleDeleteProject = (projectId: string) => {
+    // Permanently delete project
+    setTrashedProjects(prev => prev.filter(p => p.id !== projectId));
+    
+    // Update localStorage
+    const updatedTrash = trashedProjects.filter(p => p.id !== projectId && !TRASHED_PROJECTS.some(tp => tp.id === p.id));
+    localStorage.setItem('betabae_trashed_projects', JSON.stringify(updatedTrash));
+  };
+
+  const handleRecoverProject = (projectId: string) => {
+    // Move project back to active projects
+    const projectToRecover = trashedProjects.find(p => p.id === projectId);
+    if (projectToRecover) {
+      const recoveredProject = {
+        ...projectToRecover,
+        isDeleted: false,
+        deletedAt: undefined
+      };
+      
+      // Add back to main projects in localStorage
+      const existingProjects = JSON.parse(localStorage.getItem('betabae_projects') || '[]');
+      localStorage.setItem('betabae_projects', JSON.stringify([...existingProjects, recoveredProject]));
+      
+      // Remove from trash
+      setTrashedProjects(prev => prev.filter(p => p.id !== projectId));
+      
+      // Update trash localStorage
+      const updatedTrash = trashedProjects.filter(p => p.id !== projectId && !TRASHED_PROJECTS.some(tp => tp.id === p.id));
+      localStorage.setItem('betabae_trashed_projects', JSON.stringify(updatedTrash));
+    }
+  };
 
   return (
     <DashboardLayout>
@@ -40,32 +92,15 @@ export default function TrashPage() {
             <NotFound />
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div ref={projectsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {trashedProjects.map((project) => (
-              <Card 
-                key={project.id} 
-                className="relative overflow-hidden border-2 border-border/50 bg-card/80 backdrop-blur-sm hover:bg-card/95 transition-all duration-500 ease-out group hover:scale-105 cursor-pointer transform-gpu hover:shadow-[0_0_30px_rgba(239,68,68,0.5)] hover:border-red-500/80"
-              >
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-xl flex items-center justify-between">
-                    <GlowText glowColor="red" intensity="low">
-                      {project.name}
-                    </GlowText>
-                    <ArrowRight className="h-5 w-5 text-muted-foreground group-hover:text-red-500 transition-colors duration-300" />
-                  </CardTitle>
-                  <p className="text-xs text-muted-foreground">
-                    Deleted {new Date(project.deletedAt).toLocaleDateString()}
-                  </p>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-sm text-muted-foreground line-clamp-3">
-                    {project.description}
-                  </CardDescription>
-                </CardContent>
-                
-                {/* Hover glow effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-red-500/10 to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-              </Card>
+              <ProjectCard
+                key={project.id}
+                project={project}
+                isTrash={true}
+                onDelete={handleDeleteProject}
+                onRecover={handleRecoverProject}
+              />
             ))}
           </div>
         )}
