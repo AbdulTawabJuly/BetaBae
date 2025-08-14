@@ -117,7 +117,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <div className="relative w-full flex-1 flex flex-col min-w-0">
           {/* Top Bar */}
           <header className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
-            <SidebarTrigger className="lg:hidden" />
+            <SidebarTrigger />
             
             {/* Create Project Button */}
             <div className="ml-auto">

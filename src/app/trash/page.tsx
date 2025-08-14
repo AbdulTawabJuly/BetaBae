@@ -20,7 +20,7 @@ export default function TrashPage() {
 
   return (
     <DashboardLayout>
-      <div className="p-6 min-h-full flex flex-col">
+      <div className="w-full flex-1 p-6 min-h-full flex flex-col">
         {/* Page Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold mb-2">
