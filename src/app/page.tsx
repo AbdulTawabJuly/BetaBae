@@ -1,103 +1,335 @@
-import Image from "next/image";
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import { Sparkles, Zap, TrendingUp, DollarSign, Users, Rocket, Menu } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import MysticBackground from '@/components/ui/mystic-background';
+import FloatingParticles from '@/components/ui/floating-particles';
+import GlowText from '@/components/ui/glow-text';
+import MysticalLogo from '@/components/ui/mystical-logo';
+import { gsap } from 'gsap';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const heroRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const featuresRef = useRef<HTMLDivElement>(null);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    // Hero section animations
+    if (heroRef.current) {
+      const tl = gsap.timeline();
+      tl.from(heroRef.current.querySelector('.hero-title'), {
+        y: 50,
+        opacity: 0,
+        duration: 1.5,
+        ease: 'power3.out'
+      })
+      .from(heroRef.current.querySelector('.hero-subtitle'), {
+        y: 30,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+      }, '-=1')
+      .from(heroRef.current.querySelector('.hero-description'), {
+        y: 20,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      }, '-=0.8')
+      .from(heroRef.current.querySelector('.hero-cta'), {
+        scale: 0.8,
+        opacity: 0,
+        duration: 1,
+        ease: 'back.out(1.7)'
+      }, '-=0.5');
+    }
+
+    // Cards animation with delay
+    setTimeout(() => {
+      if (cardsRef.current) {
+        gsap.from(cardsRef.current.children, {
+          y: 100,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.2,
+          ease: 'power3.out'
+        });
+      }
+    }, 2000);
+
+    // Features animation with delay
+    setTimeout(() => {
+      if (featuresRef.current) {
+        gsap.from(featuresRef.current.children, {
+          x: -50,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power3.out'
+        });
+      }
+    }, 3000);
+  }, []);
+
+  const validationAspects = [
+    {
+      icon: Sparkles,
+      title: 'Uniqueness',
+      description: 'Stand out in crowded markets',
+      color: 'purple' as const
+    },
+    {
+      icon: Zap,
+      title: 'Stickiness',
+      description: 'Long-term user retention',
+      color: 'indigo' as const
+    },
+    {
+      icon: TrendingUp,
+      title: 'Growth Trends',
+      description: 'Ride emerging waves',
+      color: 'teal' as const
+    },
+    {
+      icon: DollarSign,
+      title: 'Pricing Potential',
+      description: 'Sustainable revenue',
+      color: 'emerald' as const
+    },
+    {
+      icon: Users,
+      title: 'Upsell Opportunities',
+      description: 'Maximize profits',
+      color: 'blue' as const
+    },
+    {
+      icon: Rocket,
+      title: 'Customer Power',
+      description: 'Ensure affordability',
+      color: 'purple' as const
+    }
+  ];
+
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      <MysticBackground />
+      <FloatingParticles />
+      
+      {/* Floating Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 px-4 py-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-between bg-card/20 backdrop-blur-lg border border-border/20 rounded-2xl px-6 py-3">
+            {/* Logo */}
+            <div className="flex items-center gap-3">
+              <MysticalLogo className="w-10 h-10" />
+              <span className="text-xl font-bold">
+                <GlowText glowColor="purple" intensity="medium">
+                  BetaBae
+                </GlowText>
+              </span>
+            </div>
+            
+            {/* Navigation Items */}
+            <div className="hidden md:flex items-center gap-8">
+              <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
+                Features
+              </a>
+              <a href="#principles" className="text-muted-foreground hover:text-foreground transition-colors">
+                Principles
+              </a>
+              <a href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
+                Pricing
+              </a>
+            </div>
+            
+            {/* CTA Button */}
+            <div className="flex items-center gap-4">
+              <Button 
+                size="sm" 
+                className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple transition-all duration-300"
+              >
+                <Sparkles className="mr-2 h-4 w-4" />
+                Try Now
+              </Button>
+              <Button variant="ghost" size="sm" className="md:hidden">
+                <Menu className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </nav>
+      
+      {/* Hero Section */}
+      <section ref={heroRef} className="relative z-10 pt-20 pb-32 px-4">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="hero-title mb-6">
+            <h1 className="text-6xl md:text-8xl font-bold mb-4">
+              <GlowText glowColor="purple" intensity="high" animated>
+                BetaBae
+              </GlowText>
+            </h1>
+            <div className="hero-subtitle">
+              <h2 className="text-2xl md:text-4xl font-semibold text-foreground/90">
+                AI-Powered <GlowText glowColor="teal" intensity="medium">SaaS Idea Validator</GlowText>
+              </h2>
+            </div>
+          </div>
+          
+          <div className="hero-description max-w-4xl mx-auto mb-12">
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+              Transform your raw SaaS ideas into validated, actionable blueprints with just a few clicks. 
+              Get precise scores across six critical principles, tailored improvement suggestions, 
+              and comprehensive pricing templates—all powered by mystical AI intelligence.
+            </p>
+          </div>
+          
+          <div className="hero-cta">
+            <Button 
+              size="lg" 
+              className="text-lg px-12 py-6 bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-mystic-purple/50"
+            >
+              <Sparkles className="mr-2 h-5 w-5" />
+              Start Validating Ideas
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Validation Aspects Grid */}
+      <section className="relative z-10 py-20 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h3 className="text-3xl md:text-5xl font-bold mb-6">
+              <GlowText glowColor="indigo" intensity="medium">
+                Six Mystical Principles
+              </GlowText>
+            </h3>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Our AI analyzes your SaaS idea across these critical dimensions, 
+              providing scores out of 10 with actionable insights.
+            </p>
+          </div>
+          
+          <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {validationAspects.map((aspect, index) => {
+              const Icon = aspect.icon;
+              return (
+                <Card key={index} className="relative overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-all duration-300 group hover:scale-105 hover:shadow-2xl hover:shadow-mystic-purple/20">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center gap-4">
+                      <div className={`p-3 rounded-lg bg-gradient-to-br ${aspect.color === 'purple' ? 'from-mystic-purple to-mystic-indigo' : aspect.color === 'indigo' ? 'from-mystic-indigo to-mystic-blue' : aspect.color === 'teal' ? 'from-mystic-teal to-mystic-emerald' : aspect.color === 'emerald' ? 'from-mystic-emerald to-mystic-teal' : 'from-mystic-blue to-mystic-indigo'} group-hover:scale-110 transition-transform duration-300`}>
+                        <Icon className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-xl">
+                          <GlowText glowColor={aspect.color} intensity="low">
+                            {aspect.title}
+                          </GlowText>
+                        </CardTitle>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-base text-muted-foreground">
+                      {aspect.description}
+                    </CardDescription>
+                  </CardContent>
+                  
+                  {/* Hover glow effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-mystic-purple/10 to-mystic-indigo/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="relative z-10 py-20 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-16">
+            <h3 className="text-3xl md:text-5xl font-bold mb-6">
+              <GlowText glowColor="emerald" intensity="medium">
+                Mystical Features
+              </GlowText>
+            </h3>
+          </div>
+          
+          <div ref={featuresRef} className="space-y-8">
+            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/30 backdrop-blur-sm border border-border/50 hover:bg-card/50 transition-all duration-300">
+              <Badge variant="secondary" className="bg-mystic-purple/20 text-mystic-purple border-mystic-purple/30">
+                MVP
+              </Badge>
+              <div>
+                <h4 className="text-xl font-semibold mb-2">
+                  <GlowText glowColor="purple" intensity="low">
+                    Prioritized Core Features
+                  </GlowText>
+                </h4>
+                <p className="text-muted-foreground">
+                  Get a smart list of essential features for your MVP, ranked by importance and user impact.
+                </p>
+              </div>
+            </div>
+            
+            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/30 backdrop-blur-sm border border-border/50 hover:bg-card/50 transition-all duration-300">
+              <Badge variant="secondary" className="bg-mystic-teal/20 text-mystic-teal border-mystic-teal/30">
+                Tech
+              </Badge>
+              <div>
+                <h4 className="text-xl font-semibold mb-2">
+                  <GlowText glowColor="teal" intensity="low">
+                    Smart Tech Stack Recommendations
+                  </GlowText>
+                </h4>
+                <p className="text-muted-foreground">
+                  AI-powered technology recommendations tailored to your project's requirements and complexity.
+                </p>
+              </div>
+            </div>
+            
+            <div className="flex items-start gap-6 p-6 rounded-xl bg-card/30 backdrop-blur-sm border border-border/50 hover:bg-card/50 transition-all duration-300">
+              <Badge variant="secondary" className="bg-mystic-indigo/20 text-mystic-indigo border-mystic-indigo/30">
+                Pricing
+              </Badge>
+              <div>
+                <h4 className="text-xl font-semibold mb-2">
+                  <GlowText glowColor="indigo" intensity="low">
+                    Comprehensive Pricing Template
+                  </GlowText>
+                </h4>
+                <p className="text-muted-foreground">
+                  Calculated subscription tiers that factor in all costs for guaranteed profitability.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="relative z-10 py-32 px-4">
+        <div className="max-w-4xl mx-auto text-center">
+          <h3 className="text-4xl md:text-6xl font-bold mb-8">
+            <GlowText glowColor="purple" intensity="high" animated>
+              Ready to Unleash the Magic?
+            </GlowText>
+          </h3>
+          <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
+            Transform your vague SaaS ideas into polished, validated plans. 
+            Save time, reduce risks, and spark your path to success.
+          </p>
+          <Button 
+            size="lg" 
+            className="text-xl px-16 py-8 bg-gradient-to-r from-mystic-purple via-mystic-indigo to-mystic-teal hover:from-mystic-teal hover:via-mystic-indigo hover:to-mystic-purple transition-all duration-500 transform hover:scale-105 shadow-2xl hover:shadow-mystic-purple/50 animate-shimmer bg-[length:200%_100%]"
+          >
+            <Rocket className="mr-3 h-6 w-6" />
+            Start Your SaaS Journey
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }
