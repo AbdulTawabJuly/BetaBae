@@ -131,6 +131,7 @@ export default function Home() {
             <Button 
               size="lg" 
               className="text-lg px-12 py-6 bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-mystic-purple/50"
+              onClick={() => window.location.href = '/home'}
             >
               <Sparkles className="mr-2 h-5 w-5" />
               Start Validating Ideas
@@ -257,16 +258,6 @@ export default function Home() {
             </div>
           </div>
           
-          {/* CTA in this section */}
-          <div className="text-center mt-16">
-            <Button 
-              size="lg" 
-              className="text-lg px-12 py-6 bg-gradient-to-r from-mystic-emerald to-mystic-teal hover:from-mystic-teal hover:to-mystic-emerald transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-mystic-emerald/50"
-            >
-              <Sparkles className="mr-2 h-5 w-5" />
-              Try It Now - It&apos;s Free
-            </Button>
-          </div>
         </div>
       </section>
 
@@ -285,6 +276,7 @@ export default function Home() {
           <Button 
             size="lg" 
             className="text-xl px-16 py-8 bg-gradient-to-r from-mystic-purple via-mystic-indigo to-mystic-teal hover:from-mystic-teal hover:via-mystic-indigo hover:to-mystic-purple transition-all duration-500 transform hover:scale-105 shadow-2xl hover:shadow-mystic-purple/50 animate-shimmer bg-[length:200%_100%]"
+            onClick={() => window.location.href = '/home'}
           >
             <Rocket className="mr-3 h-6 w-6" />
             Start Your SaaS Journey
