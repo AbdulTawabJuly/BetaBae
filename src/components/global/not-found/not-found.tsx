@@ -1,7 +1,6 @@
 'use client';
 
-import { Zap, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -9,7 +8,7 @@ type Props = {
   onCreateProject?: () => void;
 };
 
-function NotFound({ className, onCreateProject }: Props) {
+function NotFound({ className }: Props) {
   return (
     <div className={cn("flex items-center justify-center min-h-[60vh] px-6", className)}>
       <div className="text-center max-w-md">

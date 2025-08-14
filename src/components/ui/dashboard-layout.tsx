@@ -132,7 +132,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   </Button>
                 </DialogTrigger>
                 
-                <DialogContent className="sm:max-w-md bg-card/95 backdrop-blur-xl border-2 border-mystic-purple/30 shadow-2xl">
+                <DialogContent className="sm:max-w-lg bg-card/95 backdrop-blur-xl border-2 border-mystic-purple/30 shadow-2xl">
                   <div className="absolute inset-0 bg-gradient-to-br from-mystic-purple/10 via-transparent to-mystic-indigo/10 rounded-lg" />
                   
                   <DialogHeader className="relative z-10">
@@ -146,7 +146,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                     </DialogDescription>
                   </DialogHeader>
                   
-                  <div className="relative z-10 space-y-6 pt-4">
+                  <div className="relative z-10 space-y-8 pt-6 pb-2">
                     <div className="space-y-2">
                       <Label htmlFor="project-name" className="text-sm font-medium">
                         Project Name
@@ -169,14 +169,14 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         placeholder="Describe your SaaS idea, target audience, and key features..."
                         value={projectDescription}
                         onChange={(e) => setProjectDescription(e.target.value)}
-                        className="bg-background/50 border-border/70 focus:border-mystic-purple/50 focus:ring-mystic-purple/20 min-h-[100px] resize-none"
+                        className="bg-background/50 border-border/70 focus:border-mystic-purple/50 focus:ring-mystic-purple/20 min-h-[120px] resize-none"
                       />
                     </div>
                     
                     <Button 
                       onClick={handleCreateProject}
                       disabled={!projectName.trim() || !projectDescription.trim()}
-                      className="w-full bg-gradient-to-r from-mystic-emerald to-mystic-teal hover:from-mystic-teal hover:to-mystic-emerald transition-all duration-300 transform hover:scale-[1.02] shadow-xl hover:shadow-mystic-emerald/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                      className="w-full bg-gradient-to-r from-mystic-emerald to-mystic-teal hover:from-mystic-teal hover:to-mystic-emerald transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-mystic-emerald/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                     >
                       <Sparkles className="mr-2 h-4 w-4" />
                       Get Started
