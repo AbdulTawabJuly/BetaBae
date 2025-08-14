@@ -28,27 +28,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
   const handleCreateProject = () => {
     if (projectName.trim() && projectDescription.trim()) {
-      // Get existing projects
-      const savedProjects = localStorage.getItem('betabae_projects');
-      const existingProjects = savedProjects ? JSON.parse(savedProjects) : [];
-      
-      const newProject = {
-        id: Date.now().toString(),
-        name: projectName.trim(),
-        description: projectDescription.trim(),
-        createdAt: new Date()
-      };
-      
-      const updatedProjects = [newProject, ...existingProjects];
-      localStorage.setItem('betabae_projects', JSON.stringify(updatedProjects));
-      
       // Reset form
       setProjectName('');
       setProjectDescription('');
       setIsModalOpen(false);
 
-      // Trigger a page refresh to update the projects list
-      window.location.reload();
+      console.log("Project Created")
     }
   };
 
@@ -121,16 +106,17 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             
             {/* Create Project Button */}
             <div className="ml-auto">
-              <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-                <DialogTrigger asChild>
-                  <Button 
-                    size="default" 
-                    className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-mystic-purple/50"
-                  >
-                    <Plus className="mr-2 h-4 w-4" />
-                    Create Project
-                  </Button>
-                </DialogTrigger>
+              {pathname !== '/trash' && (
+                <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+                  <DialogTrigger asChild>
+                    <Button 
+                      size="default" 
+                      className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-mystic-purple/50"
+                    >
+                      <Plus className="mr-2 h-4 w-4" />
+                      Create Project
+                    </Button>
+                  </DialogTrigger>
                 
                 <DialogContent className="sm:max-w-lg bg-card/95 backdrop-blur-xl border-2 border-mystic-purple/30 shadow-2xl">
                   <div className="absolute inset-0 bg-gradient-to-br from-mystic-purple/10 via-transparent to-mystic-indigo/10 rounded-lg" />
@@ -184,6 +170,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   </div>
                 </DialogContent>
               </Dialog>
+              )}
             </div>
           </header>
 

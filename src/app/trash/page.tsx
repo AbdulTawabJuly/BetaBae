@@ -13,17 +13,9 @@ import { TRASHED_PROJECTS, ProjectData } from '@/constants/projects';
 const ITEMS_PER_PAGE = 8;
 
 export default function TrashPage() {
-  const [trashedProjects, setTrashedProjects] = useState<ProjectData[]>([]);
+  const [trashedProjects, setTrashedProjects] = useState<ProjectData[]>(TRASHED_PROJECTS);
   const [currentPage, setCurrentPage] = useState(1);
   const projectsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Load trashed projects from localStorage and merge with temporary data
-    const savedTrashedProjects = localStorage.getItem('betabae_trashed_projects');
-    const localTrash = savedTrashedProjects ? JSON.parse(savedTrashedProjects) : [];
-    const combinedTrash = [...TRASHED_PROJECTS, ...localTrash];
-    setTrashedProjects(combinedTrash);
-  }, []);
 
   // Calculate pagination
   const totalPages = Math.ceil(trashedProjects.length / ITEMS_PER_PAGE);
@@ -49,47 +41,11 @@ export default function TrashPage() {
   }, [currentProjects]);
 
   const handleDeleteProject = (projectId: string) => {
-    // Permanently delete project
-    setTrashedProjects(prev => prev.filter(p => p.id !== projectId));
-    
-    // Update localStorage
-    const updatedTrash = trashedProjects.filter(p => p.id !== projectId && !TRASHED_PROJECTS.some(tp => tp.id === p.id));
-    localStorage.setItem('betabae_trashed_projects', JSON.stringify(updatedTrash));
-    
-    // Reset to first page if current page becomes empty
-    const newTotalPages = Math.ceil((trashedProjects.length - 1) / ITEMS_PER_PAGE);
-    if (currentPage > newTotalPages && newTotalPages > 0) {
-      setCurrentPage(newTotalPages);
-    }
+    console.log("Project Deleted")
   };
 
   const handleRecoverProject = (projectId: string) => {
-    // Move project back to active projects
-    const projectToRecover = trashedProjects.find(p => p.id === projectId);
-    if (projectToRecover) {
-      const recoveredProject = {
-        ...projectToRecover,
-        isDeleted: false,
-        deletedAt: undefined
-      };
-      
-      // Add back to main projects in localStorage
-      const existingProjects = JSON.parse(localStorage.getItem('betabae_projects') || '[]');
-      localStorage.setItem('betabae_projects', JSON.stringify([...existingProjects, recoveredProject]));
-      
-      // Remove from trash
-      setTrashedProjects(prev => prev.filter(p => p.id !== projectId));
-      
-      // Update trash localStorage
-      const updatedTrash = trashedProjects.filter(p => p.id !== projectId && !TRASHED_PROJECTS.some(tp => tp.id === p.id));
-      localStorage.setItem('betabae_trashed_projects', JSON.stringify(updatedTrash));
-      
-      // Reset to first page if current page becomes empty
-      const newTotalPages = Math.ceil((trashedProjects.length - 1) / ITEMS_PER_PAGE);
-      if (currentPage > newTotalPages && newTotalPages > 0) {
-        setCurrentPage(newTotalPages);
-      }
-    }
+   console.log("Project Recovered")
   };
 
   const handlePageChange = (page: number) => {

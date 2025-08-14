@@ -40,28 +40,7 @@ export default function HomePage() {
   }, [currentProjects]);
 
   const handleDeleteProject = (projectId: string) => {
-    // Move project to trash
-    const projectToDelete = projects.find(p => p.id === projectId);
-    if (projectToDelete) {
-      const trashedProject = {
-        ...projectToDelete,
-        isDeleted: true,
-        deletedAt: new Date()
-      };
-      
-      // Save to trash in localStorage
-      const existingTrash = JSON.parse(localStorage.getItem('betabae_trashed_projects') || '[]');
-      localStorage.setItem('betabae_trashed_projects', JSON.stringify([...existingTrash, trashedProject]));
-      
-      // Remove from current projects
-      setProjects(prev => prev.filter(p => p.id !== projectId));
-      
-      // Reset to first page if current page becomes empty
-      const newTotalPages = Math.ceil((projects.length - 1) / ITEMS_PER_PAGE);
-      if (currentPage > newTotalPages && newTotalPages > 0) {
-        setCurrentPage(newTotalPages);
-      }
-    }
+   console.log("Project Deleted")
   };
 
   const handlePageChange = (page: number) => {
