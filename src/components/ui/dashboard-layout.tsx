@@ -188,7 +188,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           </header>
 
           {/* Page Content */}
-          <main className="relative z-10 flex-1 flex flex-col min-h-0 w-full overflow-auto">
+          <main className="relative z-10 flex-1 flex flex-col min-h-0 w-full overflow-auto no-scrollbar">
             {children}
           </main>
         </div>
