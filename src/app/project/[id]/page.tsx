@@ -170,6 +170,7 @@ export default function ProjectDetailPage() {
           <Button 
             variant="ghost" 
             className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
+            onClick={() => router.push(`/project/${projectId}/project-flow`)}
           >
             Diagram
           </Button>
