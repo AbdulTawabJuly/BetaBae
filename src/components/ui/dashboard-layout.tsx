@@ -48,8 +48,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           setProjectDescription('');
           setIsModalOpen(false);
           
-          // Refresh the page to show the new project
-          router.refresh();
+          // Navigate to the new project page
+          router.push(`/project/${response.data.id}`);
           
           console.log('Project created successfully:', response.data);
         } else {

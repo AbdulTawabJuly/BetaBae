@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { MoreHorizontal, Trash2, RefreshCcw } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { MoreHorizontal, Trash2, RefreshCcw, Eye } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { 
   DropdownMenu, 
@@ -28,6 +29,7 @@ export default function ProjectCard({
   onDelete, 
   onRecover 
 }: ProjectCardProps) {
+  const router = useRouter();
   // Use project ID to consistently assign the same icon to each project
   const IconComponent = getProjectIcon(project.id);
   
@@ -48,14 +50,23 @@ export default function ProjectCard({
     onRecover?.(project.id);
   };
 
+  const handleCardClick = () => {
+    if (!isTrash) {
+      router.push(`/project/${project.id}`);
+    }
+  };
+
   return (
-    <Card className={cn(
-      "relative overflow-hidden border-2 border-border/50 bg-card/80 backdrop-blur-sm transition-all duration-500 ease-out group cursor-pointer transform-gpu",
-      "hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:border-white/30",
-      isTrash 
-        ? "hover:shadow-[0_0_30px_rgba(239,68,68,0.3)] hover:border-red-500/50" 
-        : "hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:border-purple-500/50"
-    )}>
+    <Card 
+      className={cn(
+        "relative overflow-hidden border-2 border-border/50 bg-card/80 backdrop-blur-sm transition-all duration-500 ease-out group cursor-pointer transform-gpu",
+        "hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:border-white/30",
+        isTrash 
+          ? "hover:shadow-[0_0_30px_rgba(239,68,68,0.3)] hover:border-red-500/50" 
+          : "hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:border-purple-500/50"
+      )}
+      onClick={handleCardClick}
+    >
       {/* Icon Section */}
       <div className="relative h-24 flex items-center justify-center bg-gradient-to-br from-muted/50 to-muted/20 border-b border-border/30">
         <div className={cn(
@@ -99,13 +110,22 @@ export default function ProjectCard({
                   </DropdownMenuItem>
                 </>
               ) : (
-                <DropdownMenuItem 
-                  className="hover:bg-red-500 hover:text-white cursor-pointer transition-colors"
-                  onClick={handleDelete}
-                >
-                  <Trash2 className="mr-2 h-4 w-4" />
-                  Delete
-                </DropdownMenuItem>
+                <>
+                  <DropdownMenuItem 
+                    className="hover:bg-blue-500 hover:text-white cursor-pointer transition-colors"
+                    onClick={handleCardClick}
+                  >
+                    <Eye className="mr-2 h-4 w-4" />
+                    View Details
+                  </DropdownMenuItem>
+                  <DropdownMenuItem 
+                    className="hover:bg-red-500 hover:text-white cursor-pointer transition-colors"
+                    onClick={handleDelete}
+                  >
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    Delete
+                  </DropdownMenuItem>
+                </>
               )}
             </DropdownMenuContent>
           </DropdownMenu>

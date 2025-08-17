@@ -1,0 +1,290 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { ArrowLeft, Calendar, FileText, Sparkles, Zap, TrendingUp, DollarSign, Users, Rocket } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import DashboardLayout from '@/components/ui/dashboard-layout';
+import GlowText from '@/components/ui/glow-text';
+import { getProject } from '@/lib/api';
+import { Project } from '@/types/project';
+import { getProjectIcon } from '@/constants/projects';
+
+export default function ProjectDetailPage() {
+  const params = useParams();
+  const router = useRouter();
+  const [project, setProject] = useState<Project | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const projectId = params.id as string;
+
+  useEffect(() => {
+    const fetchProject = async () => {
+      try {
+        const response = await getProject(projectId);
+        if (response.success && response.data) {
+          setProject(response.data);
+        } else {
+          setError(response.error || 'Failed to fetch project');
+        }
+      } catch (error) {
+        setError('An error occurred while fetching the project');
+        console.error('Error fetching project:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    if (projectId) {
+      fetchProject();
+    }
+  }, [projectId]);
+
+  const validationAspects = [
+    {
+      icon: Sparkles,
+      title: 'Uniqueness',
+      description: 'Stand out in crowded markets',
+      score: 8.5,
+      color: 'purple' as const
+    },
+    {
+      icon: Zap,
+      title: 'Stickiness',
+      description: 'Long-term user retention',
+      score: 7.2,
+      color: 'indigo' as const
+    },
+    {
+      icon: TrendingUp,
+      title: 'Growth Trends',
+      description: 'Ride emerging waves',
+      score: 9.1,
+      color: 'teal' as const
+    },
+    {
+      icon: DollarSign,
+      title: 'Pricing Potential',
+      description: 'Sustainable revenue',
+      score: 8.8,
+      color: 'emerald' as const
+    },
+    {
+      icon: Users,
+      title: 'Upsell Opportunities',
+      description: 'Maximize profits',
+      score: 7.9,
+      color: 'blue' as const
+    },
+    {
+      icon: Rocket,
+      title: 'Customer Power',
+      description: 'Ensure affordability',
+      score: 8.3,
+      color: 'purple' as const
+    }
+  ];
+
+  const averageScore = validationAspects.reduce((sum, aspect) => sum + aspect.score, 0) / validationAspects.length;
+
+  if (isLoading) {
+    return (
+      <DashboardLayout>
+        <div className="w-full flex-1 p-6 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-mystic-purple mx-auto mb-4"></div>
+            <p className="text-muted-foreground">Loading project...</p>
+          </div>
+        </div>
+      </DashboardLayout>
+    );
+  }
+
+  if (error || !project) {
+    return (
+      <DashboardLayout>
+        <div className="w-full flex-1 p-6 flex items-center justify-center">
+          <div className="text-center">
+            <div className="mb-4">
+              <FileText className="h-16 w-16 mx-auto text-muted-foreground/50" />
+            </div>
+            <h3 className="text-2xl font-semibold mb-4 text-muted-foreground">
+              Project Not Found
+            </h3>
+            <p className="text-muted-foreground/70 mb-8">
+              {error || 'The project you are looking for does not exist.'}
+            </p>
+            <Button 
+              onClick={() => router.push('/home')}
+              className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple"
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Projects
+            </Button>
+          </div>
+        </div>
+      </DashboardLayout>
+    );
+  }
+
+  const IconComponent = getProjectIcon(project.id);
+
+  return (
+    <DashboardLayout>
+      <div className="w-full flex-1 p-6 flex flex-col">
+        {/* Header */}
+        <div className="mb-8">
+          <Button 
+            variant="ghost" 
+            onClick={() => router.push('/home')}
+            className="mb-4 hover:bg-mystic-purple/20"
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to Projects
+          </Button>
+          
+          <div className="flex items-start gap-6">
+            <div className="p-4 rounded-full bg-gradient-to-br from-mystic-purple/20 to-mystic-indigo/20">
+              <IconComponent className="h-12 w-12 text-mystic-purple" />
+            </div>
+            <div className="flex-1">
+              <h1 className="text-4xl font-bold mb-2">
+                <GlowText glowColor="purple" intensity="medium">
+                  {project.name}
+                </GlowText>
+              </h1>
+              <div className="flex items-center gap-4 text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />
+                  <span>Created {new Date(project.createdAt).toLocaleDateString()}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <FileText className="h-4 w-4" />
+                  <span>Last updated {new Date(project.updatedAt).toLocaleDateString()}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Project Description */}
+        <Card className="mb-8 border-2 border-border/50 bg-card/80 backdrop-blur-sm">
+          <CardHeader>
+            <CardTitle className="text-xl">
+              <GlowText glowColor="indigo" intensity="low">
+                Project Description
+              </GlowText>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-muted-foreground leading-relaxed">
+              {project.description || 'No description available for this project.'}
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Overall Score */}
+        <Card className="mb-8 border-2 border-border/50 bg-card/80 backdrop-blur-sm">
+          <CardHeader>
+            <CardTitle className="text-xl">
+              <GlowText glowColor="emerald" intensity="low">
+                Overall Validation Score
+              </GlowText>
+            </CardTitle>
+            <CardDescription>
+              AI-powered analysis across six critical dimensions
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="text-center">
+              <div className="text-6xl font-bold mb-4">
+                <GlowText glowColor="emerald" intensity="high">
+                  {averageScore.toFixed(1)}
+                </GlowText>
+              </div>
+              <p className="text-muted-foreground">
+                out of 10.0
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Validation Aspects Grid */}
+        <div className="mb-8">
+          <h3 className="text-2xl font-bold mb-6">
+            <GlowText glowColor="purple" intensity="medium">
+              Detailed Analysis
+            </GlowText>
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {validationAspects.map((aspect, index) => {
+              const Icon = aspect.icon;
+              return (
+                <Card key={index} className="relative overflow-hidden border-2 border-border/50 bg-card/80 backdrop-blur-sm hover:bg-card/95 transition-all duration-500 ease-out group hover:scale-105 cursor-pointer transform-gpu hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] hover:border-purple-500/80">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className={`p-3 rounded-lg bg-gradient-to-br ${aspect.color === 'purple' ? 'from-mystic-purple to-mystic-indigo' : aspect.color === 'indigo' ? 'from-mystic-indigo to-mystic-blue' : aspect.color === 'teal' ? 'from-mystic-teal to-mystic-emerald' : aspect.color === 'emerald' ? 'from-mystic-emerald to-mystic-teal' : 'from-mystic-blue to-mystic-indigo'} group-hover:scale-110 transition-transform duration-300`}>
+                          <Icon className="h-6 w-6 text-white" />
+                        </div>
+                        <div>
+                          <CardTitle className="text-lg">
+                            <GlowText glowColor={aspect.color} intensity="low">
+                              {aspect.title}
+                            </GlowText>
+                          </CardTitle>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold">
+                          <GlowText glowColor={aspect.color} intensity="medium">
+                            {aspect.score}
+                          </GlowText>
+                        </div>
+                        <div className="text-xs text-muted-foreground">/10</div>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-base text-muted-foreground">
+                      {aspect.description}
+                    </CardDescription>
+                  </CardContent>
+                  
+                  {/* Hover glow effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-mystic-purple/10 to-mystic-indigo/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex gap-4">
+          <Button 
+            className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple"
+            onClick={() => {
+              // TODO: Implement edit functionality
+              console.log('Edit project:', project.id);
+            }}
+          >
+            <Sparkles className="mr-2 h-4 w-4" />
+            Edit Project
+          </Button>
+          <Button 
+            variant="outline"
+            onClick={() => {
+              // TODO: Implement regenerate analysis functionality
+              console.log('Regenerate analysis for project:', project.id);
+            }}
+          >
+            <Zap className="mr-2 h-4 w-4" />
+            Regenerate Analysis
+          </Button>
+        </div>
+      </div>
+    </DashboardLayout>
+  );
+}
