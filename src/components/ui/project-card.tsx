@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import GlowText from '@/components/ui/glow-text';
 import { Project } from '@/types/project';
 import { cn } from '@/lib/utils';
-import { Sparkles } from 'lucide-react';
+import { getProjectIcon } from '@/constants/projects';
 
 interface ProjectCardProps {
   project: Project;
@@ -28,8 +28,8 @@ export default function ProjectCard({
   onDelete, 
   onRecover 
 }: ProjectCardProps) {
-  // Use Sparkles as default icon since our API projects don't have icons
-  const IconComponent = Sparkles;
+  // Use project ID to consistently assign the same icon to each project
+  const IconComponent = getProjectIcon(project.id);
   
   // Truncate description to approximately 3 lines (around 120-150 characters)
   const truncateDescription = (text: string | null, maxLength: number = 60) => {

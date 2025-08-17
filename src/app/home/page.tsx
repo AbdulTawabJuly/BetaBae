@@ -16,7 +16,7 @@ export default function HomePage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // const [isModalOpen, setIsModalOpen] = useState(false); // Not used yet
   const projectsRef = useRef<HTMLDivElement>(null);
 
   // Calculate pagination
@@ -109,7 +109,6 @@ export default function HomePage() {
         ) : projects.length === 0 ? (
           <div className="flex-1 flex items-center justify-center">
             <NotFound onCreateProject={() => {
-              setIsModalOpen(true);
               // Refresh projects after modal is closed
               setTimeout(() => {
                 fetchProjects();

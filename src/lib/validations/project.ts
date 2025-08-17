@@ -3,26 +3,28 @@ export interface ProjectValidation {
   description?: string;
 }
 
-export function validateCreateProject(data: any): { isValid: boolean; errors: string[] } {
+export function validateCreateProject(data: unknown): { isValid: boolean; errors: string[] } {
   const errors: string[] = [];
 
-  if (!data.name || typeof data.name !== 'string') {
+  const projectData = data as { name?: unknown; description?: unknown };
+
+  if (!projectData.name || typeof projectData.name !== 'string') {
     errors.push('Name is required and must be a string');
   }
 
-  if (data.name && data.name.trim().length === 0) {
+  if (typeof projectData.name === 'string' && projectData.name.trim().length === 0) {
     errors.push('Name cannot be empty');
   }
 
-  if (data.name && data.name.length > 100) {
+  if (typeof projectData.name === 'string' && projectData.name.length > 100) {
     errors.push('Name must be less than 100 characters');
   }
 
-  if (data.description && typeof data.description !== 'string') {
+  if (projectData.description && typeof projectData.description !== 'string') {
     errors.push('Description must be a string');
   }
 
-  if (data.description && data.description.length > 500) {
+  if (typeof projectData.description === 'string' && projectData.description.length > 500) {
     errors.push('Description must be less than 500 characters');
   }
 

@@ -8,13 +8,14 @@ import DashboardLayout from '@/components/ui/dashboard-layout';
 import ProjectCard from '@/components/ui/project-card';
 import Pagination from '@/components/ui/pagination';
 import { gsap } from 'gsap';
-import { TRASHED_PROJECTS, ProjectData } from '@/constants/projects';
+import { Project } from '@/types/project';
 
 const ITEMS_PER_PAGE = 8;
 
 export default function TrashPage() {
-  const [trashedProjects, setTrashedProjects] = useState<ProjectData[]>(TRASHED_PROJECTS);
+  const [trashedProjects, setTrashedProjects] = useState<Project[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
   const projectsRef = useRef<HTMLDivElement>(null);
 
   // Calculate pagination
@@ -22,6 +23,11 @@ export default function TrashPage() {
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
   const currentProjects = trashedProjects.slice(startIndex, endIndex);
+
+  useEffect(() => {
+    // For now, set loading to false since we don't have trash functionality yet
+    setIsLoading(false);
+  }, []);
 
   useEffect(() => {
     // Animate projects container on mount
@@ -71,7 +77,14 @@ export default function TrashPage() {
         </div>
 
         {/* Projects Grid */}
-        {trashedProjects.length === 0 ? (
+        {isLoading ? (
+          <div className="flex-1 flex items-center justify-center">
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-500 mx-auto mb-4"></div>
+              <p className="text-muted-foreground">Loading trash...</p>
+            </div>
+          </div>
+        ) : trashedProjects.length === 0 ? (
           <div className="flex-1 flex items-center justify-center">
             <NotFound />
           </div>

@@ -5,12 +5,13 @@ import { ProjectResponse } from '@/types/project';
 // GET /api/projects/[id] - Get a single project
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ): Promise<NextResponse<ProjectResponse>> {
   try {
+    const { id } = await params;
     const project = await prisma.project.findUnique({
       where: {
-        id: params.id
+        id
       }
     });
 
@@ -43,13 +44,14 @@ export async function GET(
 // DELETE /api/projects/[id] - Delete a project
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ): Promise<NextResponse<ProjectResponse>> {
   try {
+    const { id } = await params;
     // Check if project exists
     const existingProject = await prisma.project.findUnique({
       where: {
-        id: params.id
+        id
       }
     });
 
@@ -66,7 +68,7 @@ export async function DELETE(
     // Delete the project
     await prisma.project.delete({
       where: {
-        id: params.id
+        id
       }
     });
 

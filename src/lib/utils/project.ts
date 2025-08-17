@@ -29,12 +29,12 @@ export function generateSlug(name: string): string {
 // Sort projects by different criteria
 export function sortProjects(projects: Project[], sortBy: 'name' | 'createdAt' | 'updatedAt' = 'createdAt', order: 'asc' | 'desc' = 'desc'): Project[] {
   return [...projects].sort((a, b) => {
-    let aValue: any = a[sortBy];
-    let bValue: any = b[sortBy];
+    let aValue: string | Date = a[sortBy];
+    let bValue: string | Date = b[sortBy];
     
     if (sortBy === 'name') {
-      aValue = aValue.toLowerCase();
-      bValue = bValue.toLowerCase();
+      aValue = (aValue as string).toLowerCase();
+      bValue = (bValue as string).toLowerCase();
     }
     
     if (order === 'asc') {

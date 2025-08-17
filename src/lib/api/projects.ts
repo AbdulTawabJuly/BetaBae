@@ -1,4 +1,4 @@
-import { Project, CreateProjectRequest, UpdateProjectRequest, ProjectResponse, ProjectsResponse } from '@/types/project';
+import { CreateProjectRequest, ProjectResponse, ProjectsResponse } from '@/types/project';
 
 const API_BASE_URL = '/api/projects';
 
