@@ -6,6 +6,15 @@ export interface Project {
   updatedAt: Date;
 }
 
+export interface DeletedProject {
+  id: string;
+  name: string;
+  description: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  deletedAt: Date;
+}
+
 export interface CreateProjectRequest {
   name: string;
   description?: string;

@@ -11,12 +11,12 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import GlowText from '@/components/ui/glow-text';
-import { Project } from '@/types/project';
+import { Project, DeletedProject } from '@/types/project';
 import { cn } from '@/lib/utils';
 import { getProjectIcon } from '@/constants/projects';
 
 interface ProjectCardProps {
-  project: Project;
+  project: Project | DeletedProject;
   isTrash?: boolean;
   onDelete?: (projectId: string) => void;
   onRecover?: (projectId: string) => void;
@@ -124,7 +124,7 @@ export default function ProjectCard({
         </CardTitle>
         <p className="text-xs text-muted-foreground">
           {isTrash 
-            ? `Deleted recently`
+            ? `Deleted ${'deletedAt' in project ? new Date(project.deletedAt).toLocaleDateString() : 'recently'}`
             : `Created ${new Date(project.createdAt).toLocaleDateString()}`
           }
         </p>

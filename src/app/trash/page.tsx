@@ -8,12 +8,13 @@ import DashboardLayout from '@/components/ui/dashboard-layout';
 import ProjectCard from '@/components/ui/project-card';
 import Pagination from '@/components/ui/pagination';
 import { gsap } from 'gsap';
-import { Project } from '@/types/project';
+import { DeletedProject } from '@/types/project';
+import { getDeletedProjects, permanentlyDeleteProject, restoreProject } from '@/lib/api';
 
 const ITEMS_PER_PAGE = 8;
 
 export default function TrashPage() {
-  const [trashedProjects, setTrashedProjects] = useState<Project[]>([]);
+  const [trashedProjects, setTrashedProjects] = useState<DeletedProject[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
   const projectsRef = useRef<HTMLDivElement>(null);
@@ -24,9 +25,24 @@ export default function TrashPage() {
   const endIndex = startIndex + ITEMS_PER_PAGE;
   const currentProjects = trashedProjects.slice(startIndex, endIndex);
 
+  // Fetch deleted projects from API
   useEffect(() => {
-    // For now, set loading to false since we don't have trash functionality yet
-    setIsLoading(false);
+    const fetchDeletedProjects = async () => {
+      try {
+        const response = await getDeletedProjects();
+        if (response.success && response.data) {
+          setTrashedProjects(response.data);
+        } else {
+          console.error('Failed to fetch deleted projects:', response.error);
+        }
+      } catch (error) {
+        console.error('Error fetching deleted projects:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchDeletedProjects();
   }, []);
 
   useEffect(() => {
@@ -46,12 +62,34 @@ export default function TrashPage() {
     }
   }, [currentProjects]);
 
-  const handleDeleteProject = (projectId: string) => {
-    console.log("Project Deleted")
+  const handleDeleteProject = async (projectId: string) => {
+    try {
+      const response = await permanentlyDeleteProject(projectId);
+      if (response.success) {
+        // Remove the project from the local state
+        setTrashedProjects(prevProjects => prevProjects.filter(p => p.id !== projectId));
+        console.log('Project permanently deleted');
+      } else {
+        console.error('Failed to permanently delete project:', response.error);
+      }
+    } catch (error) {
+      console.error('Error permanently deleting project:', error);
+    }
   };
 
-  const handleRecoverProject = (projectId: string) => {
-   console.log("Project Recovered")
+  const handleRecoverProject = async (projectId: string) => {
+    try {
+      const response = await restoreProject(projectId);
+      if (response.success) {
+        // Remove the project from the local state
+        setTrashedProjects(prevProjects => prevProjects.filter(p => p.id !== projectId));
+        console.log('Project restored successfully');
+      } else {
+        console.error('Failed to restore project:', response.error);
+      }
+    } catch (error) {
+      console.error('Error restoring project:', error);
+    }
   };
 
   const handlePageChange = (page: number) => {

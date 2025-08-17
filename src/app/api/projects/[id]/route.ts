@@ -41,13 +41,14 @@ export async function GET(
   }
 }
 
-// DELETE /api/projects/[id] - Delete a project
+// DELETE /api/projects/[id] - Soft delete a project (move to deleted_projects)
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ): Promise<NextResponse<ProjectResponse>> {
   try {
     const { id } = await params;
+    
     // Check if project exists
     const existingProject = await prisma.project.findUnique({
       where: {
@@ -65,7 +66,19 @@ export async function DELETE(
       );
     }
 
-    // Delete the project
+    // Create a record in deleted_projects table
+    await prisma.deletedProject.create({
+      data: {
+        id: existingProject.id,
+        name: existingProject.name,
+        description: existingProject.description,
+        createdAt: existingProject.createdAt,
+        updatedAt: existingProject.updatedAt,
+        deletedAt: new Date()
+      }
+    });
+
+    // Delete the project from projects table
     await prisma.project.delete({
       where: {
         id
@@ -77,7 +90,7 @@ export async function DELETE(
       data: existingProject
     });
   } catch (error) {
-    console.error('Error deleting project:', error);
+    console.error('Error soft deleting project:', error);
     return NextResponse.json(
       {
         success: false,
