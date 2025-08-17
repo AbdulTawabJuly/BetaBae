@@ -2,10 +2,12 @@
 
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, Calendar, FileText, Sparkles, Zap, TrendingUp, DollarSign, Users, Rocket } from 'lucide-react';
+import { Calendar, FileText, Sparkles, Zap, TrendingUp, DollarSign, Users, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import DashboardLayout from '@/components/ui/dashboard-layout';
+import MysticBackground from '@/components/ui/mystic-background';
+import FloatingParticles from '@/components/ui/floating-particles';
+import MysticalLogo from '@/components/ui/mystical-logo';
 import GlowText from '@/components/ui/glow-text';
 import { getProject } from '@/lib/api';
 import { Project } from '@/types/project';
@@ -91,20 +93,24 @@ export default function ProjectDetailPage() {
 
   if (isLoading) {
     return (
-      <DashboardLayout>
+      <div className="min-h-screen relative overflow-hidden">
+        <MysticBackground />
+        <FloatingParticles />
         <div className="w-full flex-1 p-6 flex items-center justify-center">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-mystic-purple mx-auto mb-4"></div>
             <p className="text-muted-foreground">Loading project...</p>
           </div>
         </div>
-      </DashboardLayout>
+      </div>
     );
   }
 
   if (error || !project) {
     return (
-      <DashboardLayout>
+      <div className="min-h-screen relative overflow-hidden">
+        <MysticBackground />
+        <FloatingParticles />
         <div className="w-full flex-1 p-6 flex items-center justify-center">
           <div className="text-center">
             <div className="mb-4">
@@ -120,30 +126,66 @@ export default function ProjectDetailPage() {
               onClick={() => router.push('/home')}
               className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple"
             >
-              <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Projects
             </Button>
           </div>
         </div>
-      </DashboardLayout>
+      </div>
     );
   }
 
   const IconComponent = getProjectIcon(project.id);
 
   return (
-    <DashboardLayout>
+    <div className="min-h-screen relative overflow-hidden">
+      <MysticBackground />
+      <FloatingParticles />
+      
+      {/* Navbar */}
+      <nav className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
+        {/* Logo */}
+        <div 
+          className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity"
+          onClick={() => router.push('/home')}
+        >
+          <MysticalLogo className="w-10 h-10 shrink-0" />
+          <div>
+            <h2 className="font-bold text-lg">
+              <GlowText glowColor="purple" intensity="medium">
+                BetaBae
+              </GlowText>
+            </h2>
+            <p className="text-xs text-muted-foreground">AI SaaS validator</p>
+          </div>
+        </div>
+        
+        {/* Navigation Tabs */}
+        <div className="flex items-center gap-1">
+          <Button 
+            variant="ghost" 
+            className="bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
+          >
+            Analysis
+          </Button>
+          <Button 
+            variant="ghost" 
+            className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
+          >
+            Diagram
+          </Button>
+          <Button 
+            variant="ghost" 
+            className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
+          >
+            Kanban Board
+          </Button>
+        </div>
+      </nav>
+
+      {/* Main Content */}
       <div className="w-full flex-1 p-6 flex flex-col">
         {/* Header */}
         <div className="mb-8">
-          <Button 
-            variant="ghost" 
-            onClick={() => router.push('/home')}
-            className="mb-4 hover:bg-mystic-purple/20"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Projects
-          </Button>
           
           <div className="flex items-start gap-6">
             <div className="p-4 rounded-full bg-gradient-to-br from-mystic-purple/20 to-mystic-indigo/20">
@@ -285,6 +327,6 @@ export default function ProjectDetailPage() {
           </Button>
         </div>
       </div>
-    </DashboardLayout>
+    </div>
   );
 }
