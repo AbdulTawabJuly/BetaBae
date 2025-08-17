@@ -7,13 +7,16 @@ import DashboardLayout from '@/components/ui/dashboard-layout';
 import ProjectCard from '@/components/ui/project-card';
 import Pagination from '@/components/ui/pagination';
 import { gsap } from 'gsap';
-import { TEMPORARY_PROJECTS, ProjectData } from '@/constants/projects';
+import { getProjects, deleteProject } from '@/lib/api';
+import { Project } from '@/types/project';
 
 const ITEMS_PER_PAGE = 8;
 
 export default function HomePage() {
-  const [projects, setProjects] = useState<ProjectData[]>(TEMPORARY_PROJECTS);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const projectsRef = useRef<HTMLDivElement>(null);
 
   // Calculate pagination
@@ -21,6 +24,26 @@ export default function HomePage() {
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
   const currentProjects = projects.slice(startIndex, endIndex);
+
+  // Fetch projects from API
+  const fetchProjects = async () => {
+    try {
+      const response = await getProjects();
+      if (response.success && response.data) {
+        setProjects(response.data);
+      } else {
+        console.error('Failed to fetch projects:', response.error);
+      }
+    } catch (error) {
+      console.error('Error fetching projects:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchProjects();
+  }, []);
 
   useEffect(() => {
     // Animate projects container on mount
@@ -39,8 +62,19 @@ export default function HomePage() {
     }
   }, [currentProjects]);
 
-  const handleDeleteProject = (projectId: string) => {
-   console.log("Project Deleted")
+  const handleDeleteProject = async (projectId: string) => {
+    try {
+      const response = await deleteProject(projectId);
+      if (response.success) {
+        // Remove the project from the local state
+        setProjects(prevProjects => prevProjects.filter(p => p.id !== projectId));
+        console.log('Project deleted successfully');
+      } else {
+        console.error('Failed to delete project:', response.error);
+      }
+    } catch (error) {
+      console.error('Error deleting project:', error);
+    }
   };
 
   const handlePageChange = (page: number) => {
@@ -65,9 +99,22 @@ export default function HomePage() {
         </div>
 
         {/* Projects Grid */}
-        {projects.length === 0 ? (
+        {isLoading ? (
           <div className="flex-1 flex items-center justify-center">
-            <NotFound onCreateProject={() => window.location.reload()} />
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-mystic-purple mx-auto mb-4"></div>
+              <p className="text-muted-foreground">Loading projects...</p>
+            </div>
+          </div>
+        ) : projects.length === 0 ? (
+          <div className="flex-1 flex items-center justify-center">
+            <NotFound onCreateProject={() => {
+              setIsModalOpen(true);
+              // Refresh projects after modal is closed
+              setTimeout(() => {
+                fetchProjects();
+              }, 1000);
+            }} />
           </div>
         ) : (
           <>

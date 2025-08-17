@@ -11,11 +11,12 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import GlowText from '@/components/ui/glow-text';
-import { ProjectData } from '@/constants/projects';
+import { Project } from '@/types/project';
 import { cn } from '@/lib/utils';
+import { Sparkles } from 'lucide-react';
 
 interface ProjectCardProps {
-  project: ProjectData;
+  project: Project;
   isTrash?: boolean;
   onDelete?: (projectId: string) => void;
   onRecover?: (projectId: string) => void;
@@ -27,10 +28,12 @@ export default function ProjectCard({
   onDelete, 
   onRecover 
 }: ProjectCardProps) {
-  const IconComponent = project.icon;
+  // Use Sparkles as default icon since our API projects don't have icons
+  const IconComponent = Sparkles;
   
   // Truncate description to approximately 3 lines (around 120-150 characters)
-  const truncateDescription = (text: string, maxLength: number = 60) => {
+  const truncateDescription = (text: string | null, maxLength: number = 60) => {
+    if (!text) return 'No description available';
     if (text.length <= maxLength) return text;
     return text.substring(0, maxLength).trimEnd() + '...';
   };
@@ -121,7 +124,7 @@ export default function ProjectCard({
         </CardTitle>
         <p className="text-xs text-muted-foreground">
           {isTrash 
-            ? `Deleted ${project.deletedAt ? new Date(project.deletedAt).toLocaleDateString() : 'Unknown'}`
+            ? `Deleted recently`
             : `Created ${new Date(project.createdAt).toLocaleDateString()}`
           }
         </p>

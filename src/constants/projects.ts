@@ -37,6 +37,8 @@ export interface ProjectData {
   deletedAt?: Date;
 }
 
+// Commented out temporary projects - now using real database data
+/*
 export const TEMPORARY_PROJECTS: ProjectData[] = [
   {
     id: '1',
@@ -214,7 +216,10 @@ export const TEMPORARY_PROJECTS: ProjectData[] = [
     createdAt: new Date('2023-11-08'),
   },
 ];
+*/
 
+// Commented out trashed projects - now using real database data
+/*
 export const TRASHED_PROJECTS: ProjectData[] = [
   {
     id: '26',
@@ -235,3 +240,4 @@ export const TRASHED_PROJECTS: ProjectData[] = [
     deletedAt: new Date('2024-01-18'),
   },
 ];
+*/

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Plus, FolderOpen, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -15,6 +15,8 @@ import FloatingParticles from '@/components/ui/floating-particles';
 import MysticalLogo from '@/components/ui/mystical-logo';
 import GlowText from '@/components/ui/glow-text';
 import { Sparkles } from 'lucide-react';
+import { createProject } from '@/lib/api';
+import { CreateProjectRequest } from '@/types/project';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -22,18 +24,44 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [projectName, setProjectName] = useState('');
   const [projectDescription, setProjectDescription] = useState('');
+  const [isCreating, setIsCreating] = useState(false);
 
-  const handleCreateProject = () => {
+  const handleCreateProject = async () => {
     if (projectName.trim() && projectDescription.trim()) {
-      // Reset form
-      setProjectName('');
-      setProjectDescription('');
-      setIsModalOpen(false);
+      setIsCreating(true);
+      
+      try {
+        const projectData: CreateProjectRequest = {
+          name: projectName.trim(),
+          description: projectDescription.trim()
+        };
 
-      console.log("Project Created")
+        const response = await createProject(projectData);
+        
+        if (response.success && response.data) {
+          // Reset form
+          setProjectName('');
+          setProjectDescription('');
+          setIsModalOpen(false);
+          
+          // Refresh the page to show the new project
+          router.refresh();
+          
+          console.log('Project created successfully:', response.data);
+        } else {
+          console.error('Failed to create project:', response.error);
+          // You could add a toast notification here
+        }
+      } catch (error) {
+        console.error('Error creating project:', error);
+        // You could add a toast notification here
+      } finally {
+        setIsCreating(false);
+      }
     }
   };
 
@@ -161,11 +189,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                     
                     <Button 
                       onClick={handleCreateProject}
-                      disabled={!projectName.trim() || !projectDescription.trim()}
+                      disabled={!projectName.trim() || !projectDescription.trim() || isCreating}
                       className="w-full bg-gradient-to-r from-mystic-emerald to-mystic-teal hover:from-mystic-teal hover:to-mystic-emerald transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-mystic-emerald/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                     >
                       <Sparkles className="mr-2 h-4 w-4" />
-                      Get Started
+                      {isCreating ? 'Creating...' : 'Get Started'}
                     </Button>
                   </div>
                 </DialogContent>
