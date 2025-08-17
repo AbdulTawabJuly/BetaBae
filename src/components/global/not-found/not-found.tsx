@@ -1,6 +1,6 @@
 "use client"
 
-import { Zap, Trash, Trash2 } from "lucide-react"
+import { Zap, Trash2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { usePathname } from "next/navigation"
 
@@ -9,7 +9,7 @@ type Props = {
   onCreateProject?: () => void
 }
 
-function NotFound({ className, onCreateProject }: Props) {
+function NotFound({ className }: Props) {
   const pathname = usePathname()
   return (
     <div
