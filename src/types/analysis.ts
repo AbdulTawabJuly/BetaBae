@@ -59,6 +59,7 @@ export interface AnalysisResponse {
   success: boolean
   data?: AnalysisReport
   error?: string
+  details?: string[]
   usage?: {
     promptTokens: number
     completionTokens: number

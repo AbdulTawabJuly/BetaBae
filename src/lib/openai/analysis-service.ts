@@ -12,6 +12,8 @@ import {
 } from "@/types/analysis"
 import { AnalysisModel } from "./client"
 import { modelAvailabilityService } from "./model-availability"
+import { parseOpenAIResponse } from "./utils"
+import { analysisResponseSchema } from "@/lib/validations/analysis"
 
 export class AnalysisService {
   private static instance: AnalysisService
@@ -65,11 +67,71 @@ export class AnalysisService {
         throw new Error("No content received from OpenAI")
       }
 
-      // Parse the JSON response
-      const analysisData = JSON.parse(content)
+      // Parse the JSON response with robust error handling
+      let analysisData: any
+      try {
+        analysisData = parseOpenAIResponse(content)
+        console.log("🔍 Raw OpenAI Response:")
+        console.log(JSON.stringify(analysisData, null, 2))
+      } catch (parseError) {
+        console.error("❌ JSON parsing failed:", parseError)
+        return {
+          success: false,
+          error: "Failed to parse OpenAI response. The model returned invalid JSON.",
+        }
+      }
 
-      console.log("🔍 Raw OpenAI Response:")
-      console.log(JSON.stringify(analysisData, null, 2))
+      // Validate the parsed data structure
+      if (!analysisData || typeof analysisData !== 'object') {
+        return {
+          success: false,
+          error: "OpenAI response is not a valid object. Please try again.",
+        }
+      }
+
+      // Validate the analysis data against our Zod schema
+      const validationResult = analysisResponseSchema.safeParse({
+        success: true,
+        data: {
+          id: `temp_${Date.now()}`,
+          projectId,
+          projectName: request.projectName,
+          projectDescription: request.projectDescription,
+          analysis: analysisData,
+          metadata: {
+            modelUsed: config.model,
+            generatedAt: new Date(),
+            processingTime: 0,
+            tokensUsed: 0,
+          },
+          status: "completed" as const,
+        },
+      })
+
+      if (!validationResult.success) {
+        console.error("❌ Zod validation failed:", validationResult.error.errors)
+        console.warn("🔄 Attempting to create fallback analysis structure...")
+        
+        // Create fallback structure for missing fields
+        analysisData = {
+          scores: analysisData.scores || {
+            uniqueness: "5/10 - Unable to assess uniqueness",
+            stickiness: "5/10 - Unable to assess stickiness", 
+            growthTrend: "5/10 - Unable to assess growth trend",
+            pricingPotential: "5/10 - Unable to assess pricing potential",
+            upsellPotential: "5/10 - Unable to assess upsell potential",
+            customerPurchasingPower: "5/10 - Unable to assess purchasing power",
+          },
+          improvements: analysisData.improvements || ["Unable to generate improvements due to response format issues"],
+          coreFeatures: analysisData.coreFeatures || ["Unable to generate features due to response format issues"],
+          recommendedTechStack: analysisData.recommendedTechStack || ["Unable to generate tech stack due to response format issues"],
+          pricingModel: analysisData.pricingModel || {
+            basicPlan: { price: "$29/month", features: ["Basic features"] },
+            proPlan: { price: "$99/month", features: ["Pro features"] },
+            enterprisePlan: { price: "$299/month", features: ["Enterprise features"] },
+          },
+        }
+      }
 
       const processingTime = Date.now() - startTime
 

@@ -41,20 +41,39 @@ export const rateLimiters = {
   perHour: new RateLimiter(100, 60 * 60 * 1000),
 }
 
-export function parseOpenAIResponse(content: string): Record<string, unknown> {
+export function parseOpenAIResponse(content: string): any {
+  if (!content || typeof content !== 'string') {
+    throw new Error("Invalid content provided for parsing")
+  }
+
   try {
     // Try to parse as JSON first
-    return JSON.parse(content) as Record<string, unknown>
+    return JSON.parse(content)
   } catch (error) {
     // If JSON parsing fails, try to extract JSON from the response
     const jsonMatch = content.match(/\{[\s\S]*\}/)
     if (jsonMatch) {
       try {
-        return JSON.parse(jsonMatch[0]) as Record<string, unknown>
+        return JSON.parse(jsonMatch[0])
       } catch (e) {
+        console.warn("Failed to parse extracted JSON:", e)
         throw new Error("Failed to parse OpenAI response as JSON")
       }
     }
+    
+    // Try to find and extract partial JSON
+    const partialMatch = content.match(/\{[^}]*\}/)
+    if (partialMatch) {
+      console.warn("Found partial JSON, attempting to repair...")
+      try {
+        // Try to complete the partial JSON
+        const repaired = partialMatch[0] + '}'
+        return JSON.parse(repaired)
+      } catch (e) {
+        console.warn("Failed to repair partial JSON:", e)
+      }
+    }
+    
     throw new Error("No valid JSON found in OpenAI response")
   }
 }
