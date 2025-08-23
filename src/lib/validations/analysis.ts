@@ -18,9 +18,9 @@ export const analysisRequestSchema = z.object({
     .trim(),
 
   model: z
-    .enum(["GPT_5", "GPT_5_MINI", "GPT_5_NANO", "GPT_4O", "GPT_4O_MINI", "GPT_4_TURBO", "GPT_3_5_TURBO"])
+    .enum(["GPT_5"])
     .optional()
-    .default("GPT_4O"),
+    .default("GPT_5"),
 
   additionalContext: z
     .string()
