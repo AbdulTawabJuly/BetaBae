@@ -288,13 +288,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         </GlowText>
                       </DialogTitle>
                       <DialogDescription className="text-center text-muted-foreground">
-                        {showLoader ? (
-                          <div className="flex items-center justify-center">
-                            <LoaderPinwheel className="animate-spin" />
-                          </div>
-                        ) : (
-                          "Give your SaaS idea a name and describe your vision"
-                        )}
+                        {!showLoader && "Give your SaaS idea a name and describe your vision"}
                       </DialogDescription>
                     </DialogHeader>
 
