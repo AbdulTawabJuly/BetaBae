@@ -1,13 +1,16 @@
-// Analysis Service for generating project analysis reports
+// Main analysis service for generating project analysis reports using OpenAI
+// Handles API calls, response parsing, validation, and error management
+// Provides a singleton service pattern for consistent analysis generation
+
 import { openai } from './client';
 import { createAnalysisPrompt } from './prompts';
 import { getAnalysisConfig } from './config';
 import { 
   ProjectAnalysisRequest, 
   AnalysisReport, 
-  AnalysisResponse, 
-  AnalysisModel 
+  AnalysisResponse
 } from '@/types/analysis';
+import { AnalysisModel } from './client';
 
 export class AnalysisService {
   private static instance: AnalysisService;

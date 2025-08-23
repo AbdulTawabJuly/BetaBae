@@ -1,5 +1,8 @@
-// Utility functions for OpenAI API
-import { AnalysisModel } from '@/types/analysis';
+// Utility functions for OpenAI API integration and analysis processing
+// Provides rate limiting, cost calculation, response parsing, and helper functions
+// Ensures robust error handling and efficient API usage
+
+import { AnalysisModel, ANALYSIS_MODELS } from './client';
 import { COST_ESTIMATES } from './config';
 
 export class RateLimiter {
@@ -62,7 +65,8 @@ export function estimateTokenCount(text: string): number {
 }
 
 export function calculateCost(model: AnalysisModel, inputTokens: number, outputTokens: number): number {
-  const costs = COST_ESTIMATES[model];
+  const modelKey = ANALYSIS_MODELS[model];
+  const costs = COST_ESTIMATES[modelKey];
   if (!costs) return 0;
 
   const inputCost = (inputTokens / 1000) * costs.input;

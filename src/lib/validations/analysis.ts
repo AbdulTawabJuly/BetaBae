@@ -1,5 +1,8 @@
+// Zod validation schemas for OpenAI analysis requests and responses
+// Ensures data integrity and provides type-safe validation
+// Validates input constraints and response structure
+
 import { z } from 'zod';
-import { ANALYSIS_MODELS } from '../openai/client';
 
 export const analysisRequestSchema = z.object({
   projectName: z

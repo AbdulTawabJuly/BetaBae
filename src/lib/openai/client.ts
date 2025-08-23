@@ -1,4 +1,7 @@
-// Client for OpenAI API
+// OpenAI client configuration and model definitions
+// Sets up the OpenAI SDK client with API key validation
+// Defines available models and default model for analysis
+
 import OpenAI from 'openai';
 
 if (!process.env.OPENAI_API_KEY) {

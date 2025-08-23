@@ -1,4 +1,7 @@
-// Prompts for OpenAI API
+// Prompt templates and generation functions for OpenAI analysis
+// Creates structured prompts for consistent analysis reports
+// Ensures proper JSON formatting and comprehensive analysis coverage
+
 import { AnalysisPrompt } from '@/types/analysis';
 
 export const ANALYSIS_SYSTEM_PROMPT = `You are an expert business analyst and project evaluator with deep knowledge of technology trends, market dynamics, and startup ecosystems. Your task is to analyze projects and provide comprehensive insights.

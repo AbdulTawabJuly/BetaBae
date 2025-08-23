@@ -1,4 +1,7 @@
-// Main Exports
+// Main exports for OpenAI integration module
+// Provides centralized access to all OpenAI functionality
+// Exports client, services, utilities, and types for analysis features
+
 export { openai, ANALYSIS_MODELS, DEFAULT_ANALYSIS_MODEL } from './client';
 export type { AnalysisModel } from './client';
 

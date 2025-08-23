@@ -1,3 +1,7 @@
+// TypeScript interfaces for OpenAI analysis functionality
+// Defines data structures for analysis requests, reports, and responses
+// Ensures type safety across the analysis pipeline
+
 export interface ProjectAnalysisRequest {
   projectName: string;
   projectDescription: string;

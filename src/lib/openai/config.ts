@@ -1,6 +1,9 @@
-// Configuration for OpenAI API
-import { AnalysisConfig, AnalysisModel } from '@/types/analysis';
-import { ANALYSIS_MODELS } from './client';
+// Configuration settings for OpenAI models and analysis parameters
+// Defines model-specific settings, rate limits, and cost estimates
+// Provides centralized configuration management for all analysis operations
+
+import { AnalysisConfig } from '@/types/analysis';
+import { ANALYSIS_MODELS, AnalysisModel } from './client';
 
 export const ANALYSIS_CONFIGS: Record<AnalysisModel, AnalysisConfig> = {
   GPT_4O: {
