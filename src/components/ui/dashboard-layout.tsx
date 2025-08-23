@@ -1,9 +1,10 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { Plus, FolderOpen, Trash2 } from "lucide-react"
+import { useConfetti } from "@/hooks/use-confetti"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -49,6 +50,14 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [creationStatus, setCreationStatus] = useState("")
   const [showLoader, setShowLoader] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
+  const { triggerSuccessConfetti } = useConfetti()
+
+  // Trigger confetti when success state is shown
+  useEffect(() => {
+    if (showSuccess) {
+      triggerSuccessConfetti()
+    }
+  }, [showSuccess, triggerSuccessConfetti])
 
   // Function to trigger analysis and store in database
   const triggerAnalysis = async (
@@ -169,7 +178,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               if (response.data?.id) {
                 router.push(`/project/${response.data.id}`)
               }
-            }, 3000) // 3 seconds for success animation
+            }, 5000) // 3 seconds for success animation
           } else {
             console.error("❌ ANALYSIS FAILED:", analysisResult.error)
             setCreationStatus("Analysis failed. Please try again.")
@@ -270,7 +279,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               {pathname !== "/trash" && (
                 <Dialog
                   open={isModalOpen}
-                  onOpenChange={isCreating || showSuccess ? undefined : setIsModalOpen}
+                  onOpenChange={
+                    isCreating || showSuccess ? undefined : setIsModalOpen
+                  }
                 >
                   <DialogTrigger asChild>
                     <Button
