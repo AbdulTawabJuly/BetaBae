@@ -2,81 +2,85 @@
 // Provides rate limiting, cost calculation, response parsing, and helper functions
 // Ensures robust error handling and efficient API usage
 
-import { AnalysisModel, ANALYSIS_MODELS } from './client';
-import { COST_ESTIMATES } from './config';
+import { AnalysisModel, ANALYSIS_MODELS } from "./client"
+import { COST_ESTIMATES } from "./config"
 
 export class RateLimiter {
-  private requests: number[] = [];
-  private readonly maxRequests: number;
-  private readonly timeWindow: number;
+  private requests: number[] = []
+  private readonly maxRequests: number
+  private readonly timeWindow: number
 
   constructor(maxRequests: number, timeWindowMs: number) {
-    this.maxRequests = maxRequests;
-    this.timeWindow = timeWindowMs;
+    this.maxRequests = maxRequests
+    this.timeWindow = timeWindowMs
   }
 
   canMakeRequest(): boolean {
-    const now = Date.now();
-    this.requests = this.requests.filter(time => now - time < this.timeWindow);
-    
+    const now = Date.now()
+    this.requests = this.requests.filter((time) => now - time < this.timeWindow)
+
     if (this.requests.length >= this.maxRequests) {
-      return false;
+      return false
     }
-    
-    this.requests.push(now);
-    return true;
+
+    this.requests.push(now)
+    return true
   }
 
   getWaitTime(): number {
-    if (this.requests.length === 0) return 0;
-    
-    const oldestRequest = Math.min(...this.requests);
-    const now = Date.now();
-    return Math.max(0, this.timeWindow - (now - oldestRequest));
+    if (this.requests.length === 0) return 0
+
+    const oldestRequest = Math.min(...this.requests)
+    const now = Date.now()
+    return Math.max(0, this.timeWindow - (now - oldestRequest))
   }
 }
 
 export const rateLimiters = {
   perMinute: new RateLimiter(10, 60 * 1000),
   perHour: new RateLimiter(100, 60 * 60 * 1000),
-};
+}
 
 export function parseOpenAIResponse(content: string): any {
   try {
     // Try to parse as JSON first
-    return JSON.parse(content);
+    return JSON.parse(content)
   } catch (error) {
     // If JSON parsing fails, try to extract JSON from the response
-    const jsonMatch = content.match(/\{[\s\S]*\}/);
+    const jsonMatch = content.match(/\{[\s\S]*\}/)
     if (jsonMatch) {
       try {
-        return JSON.parse(jsonMatch[0]);
+        return JSON.parse(jsonMatch[0])
       } catch (e) {
-        throw new Error('Failed to parse OpenAI response as JSON');
+        throw new Error("Failed to parse OpenAI response as JSON")
       }
     }
-    throw new Error('No valid JSON found in OpenAI response');
+    throw new Error("No valid JSON found in OpenAI response")
   }
 }
 
 export function estimateTokenCount(text: string): number {
   // Rough estimation: 1 token ≈ 4 characters for English text
-  return Math.ceil(text.length / 4);
+  return Math.ceil(text.length / 4)
 }
 
-export function calculateCost(model: AnalysisModel, inputTokens: number, outputTokens: number): number {
-  const modelKey = ANALYSIS_MODELS[model];
-  const costs = COST_ESTIMATES[modelKey];
-  if (!costs) return 0;
+export function calculateCost(
+  model: AnalysisModel,
+  inputTokens: number,
+  outputTokens: number
+): number {
+  const modelKey = ANALYSIS_MODELS[model]
+  const costs = COST_ESTIMATES[modelKey]
+  if (!costs) return 0
 
-  const inputCost = (inputTokens / 1000) * costs.input;
-  const outputCost = (outputTokens / 1000) * costs.output;
+  const inputCost = (inputTokens / 1000) * costs.input
+  const outputCost = (outputTokens / 1000) * costs.output
 
-  return inputCost + outputCost;
+  return inputCost + outputCost
 }
 
 export function formatCost(cost: number): string {
-  return `$${cost.toFixed(4)}`;
+  return `$${cost.toFixed(4)}`
 }
 
 export function retryWithBackoff<T>(
@@ -85,47 +89,52 @@ export function retryWithBackoff<T>(
   baseDelay: number = 1000
 ): Promise<T> {
   return new Promise((resolve, reject) => {
-    let retries = 0;
+    let retries = 0
 
     const attempt = async () => {
       try {
-        const result = await fn();
-        resolve(result);
+        const result = await fn()
+        resolve(result)
       } catch (error) {
-        retries++;
-        
+        retries++
+
         if (retries >= maxRetries) {
-          reject(error);
-          return;
+          reject(error)
+          return
         }
 
-        const delay = baseDelay * Math.pow(2, retries - 1);
-        setTimeout(attempt, delay);
+        const delay = baseDelay * Math.pow(2, retries - 1)
+        setTimeout(attempt, delay)
       }
-    };
+    }
 
-    attempt();
-  });
+    attempt()
+  })
 }
 
 export function sanitizeInput(text: string): string {
   return text
     .trim()
-    .replace(/\s+/g, ' ') // Replace multiple spaces with single space
-    .replace(/[<>]/g, ''); // Remove potential HTML tags
+    .replace(/\s+/g, " ") // Replace multiple spaces with single space
+    .replace(/[<>]/g, "") // Remove potential HTML tags
 }
 
 export function validateModelAvailability(model: AnalysisModel): boolean {
-  const availableModels = ['GPT_4O', 'GPT_4O_MINI', 'GPT_4_TURBO', 'GPT_3_5_TURBO'];
-  return availableModels.includes(model);
+  const availableModels = [
+    "GPT_4O",
+    "GPT_4O_MINI",
+    "GPT_4_TURBO",
+    "GPT_3_5_TURBO",
+  ]
+  return availableModels.includes(model)
 }
 
 export function getModelDisplayName(model: AnalysisModel): string {
   const displayNames = {
-    GPT_4O: 'GPT-4o',
-    GPT_4O_MINI: 'GPT-4o Mini',
-    GPT_4_TURBO: 'GPT-4 Turbo',
-    GPT_3_5_TURBO: 'GPT-3.5 Turbo',
-  };
-  return displayNames[model] || model;
+    GPT_4O: "GPT-4o",
+    GPT_4O_MINI: "GPT-4o Mini",
+    GPT_4_TURBO: "GPT-4 Turbo",
+    GPT_3_5_TURBO: "GPT-3.5 Turbo",
+  }
+  return displayNames[model] || model
 }

@@ -1,71 +1,80 @@
-import { CreateProjectRequest, ProjectResponse, ProjectsResponse, DeletedProject } from '@/types/project';
+import {
+  CreateProjectRequest,
+  ProjectResponse,
+  ProjectsResponse,
+  DeletedProject,
+} from "@/types/project"
 
-const API_BASE_URL = '/api/projects';
+const API_BASE_URL = "/api/projects"
 
 // Get all projects
 export async function getProjects(): Promise<ProjectsResponse> {
   try {
-    const response = await fetch(API_BASE_URL);
-    const data = await response.json();
-    
+    const response = await fetch(API_BASE_URL)
+    const data = await response.json()
+
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to fetch projects');
+      throw new Error(data.error || "Failed to fetch projects")
     }
-    
-    return data;
+
+    return data
   } catch (error) {
-    console.error('Error fetching projects:', error);
+    console.error("Error fetching projects:", error)
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to fetch projects'
-    };
+      error:
+        error instanceof Error ? error.message : "Failed to fetch projects",
+    }
   }
 }
 
 // Get a single project
 export async function getProject(id: string): Promise<ProjectResponse> {
   try {
-    const response = await fetch(`${API_BASE_URL}/${id}`);
-    const data = await response.json();
-    
+    const response = await fetch(`${API_BASE_URL}/${id}`)
+    const data = await response.json()
+
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to fetch project');
+      throw new Error(data.error || "Failed to fetch project")
     }
-    
-    return data;
+
+    return data
   } catch (error) {
-    console.error('Error fetching project:', error);
+    console.error("Error fetching project:", error)
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to fetch project'
-    };
+      error: error instanceof Error ? error.message : "Failed to fetch project",
+    }
   }
 }
 
 // Create a new project
-export async function createProject(projectData: CreateProjectRequest): Promise<ProjectResponse> {
+export async function createProject(
+  projectData: CreateProjectRequest
+): Promise<ProjectResponse> {
   try {
     const response = await fetch(API_BASE_URL, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
       body: JSON.stringify(projectData),
-    });
-    
-    const data = await response.json();
-    
+    })
+
+    const data = await response.json()
+
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to create project');
+      throw new Error(data.error || "Failed to create project")
     }
-    
-    return data;
+
+    return data
   } catch (error) {
-    console.error('Error creating project:', error);
+    console.error("Error creating project:", error)
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to create project'
-    };
+      error:
+        error instanceof Error ? error.message : "Failed to create project",
+    }
   }
 }
 
@@ -73,65 +82,78 @@ export async function createProject(projectData: CreateProjectRequest): Promise<
 export async function deleteProject(id: string): Promise<ProjectResponse> {
   try {
     const response = await fetch(`${API_BASE_URL}/${id}`, {
-      method: 'DELETE',
-    });
-    
-    const data = await response.json();
-    
+      method: "DELETE",
+    })
+
+    const data = await response.json()
+
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to delete project');
+      throw new Error(data.error || "Failed to delete project")
     }
-    
-    return data;
+
+    return data
   } catch (error) {
-    console.error('Error deleting project:', error);
+    console.error("Error deleting project:", error)
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to delete project'
-    };
+      error:
+        error instanceof Error ? error.message : "Failed to delete project",
+    }
   }
 }
 
 // Get all deleted projects
-export async function getDeletedProjects(): Promise<{ success: boolean; data?: DeletedProject[]; error?: string }> {
+export async function getDeletedProjects(): Promise<{
+  success: boolean
+  data?: DeletedProject[]
+  error?: string
+}> {
   try {
-    const response = await fetch('/api/deleted-projects');
-    const data = await response.json();
-    
+    const response = await fetch("/api/deleted-projects")
+    const data = await response.json()
+
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to fetch deleted projects');
+      throw new Error(data.error || "Failed to fetch deleted projects")
     }
-    
-    return data;
+
+    return data
   } catch (error) {
-    console.error('Error fetching deleted projects:', error);
+    console.error("Error fetching deleted projects:", error)
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to fetch deleted projects'
-    };
+      error:
+        error instanceof Error
+          ? error.message
+          : "Failed to fetch deleted projects",
+    }
   }
 }
 
 // Permanently delete a project from deleted_projects
-export async function permanentlyDeleteProject(id: string): Promise<ProjectResponse> {
+export async function permanentlyDeleteProject(
+  id: string
+): Promise<ProjectResponse> {
   try {
     const response = await fetch(`/api/deleted-projects/${id}`, {
-      method: 'DELETE',
-    });
-    
-    const data = await response.json();
-    
+      method: "DELETE",
+    })
+
+    const data = await response.json()
+
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to permanently delete project');
+      throw new Error(data.error || "Failed to permanently delete project")
     }
-    
-    return data;
+
+    return data
   } catch (error) {
-    console.error('Error permanently deleting project:', error);
+    console.error("Error permanently deleting project:", error)
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to permanently delete project'
-    };
+      error:
+        error instanceof Error
+          ? error.message
+          : "Failed to permanently delete project",
+    }
   }
 }
 
@@ -139,21 +161,22 @@ export async function permanentlyDeleteProject(id: string): Promise<ProjectRespo
 export async function restoreProject(id: string): Promise<ProjectResponse> {
   try {
     const response = await fetch(`/api/deleted-projects/${id}/restore`, {
-      method: 'POST',
-    });
-    
-    const data = await response.json();
-    
+      method: "POST",
+    })
+
+    const data = await response.json()
+
     if (!response.ok) {
-      throw new Error(data.error || 'Failed to restore project');
+      throw new Error(data.error || "Failed to restore project")
     }
-    
-    return data;
+
+    return data
   } catch (error) {
-    console.error('Error restoring project:', error);
+    console.error("Error restoring project:", error)
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to restore project'
-    };
+      error:
+        error instanceof Error ? error.message : "Failed to restore project",
+    }
   }
 }

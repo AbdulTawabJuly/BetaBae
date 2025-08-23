@@ -2,7 +2,7 @@
 // Creates structured prompts for consistent analysis reports
 // Ensures proper JSON formatting and comprehensive analysis coverage
 
-import { AnalysisPrompt } from '@/types/analysis';
+import { AnalysisPrompt } from "@/types/analysis"
 
 export const ANALYSIS_SYSTEM_PROMPT = `You are an expert business analyst and project evaluator with deep knowledge of technology trends, market dynamics, and startup ecosystems. Your task is to analyze projects and provide comprehensive insights.
 
@@ -23,7 +23,7 @@ Guidelines:
 - Provide actionable insights and recommendations
 - Identify both risks and opportunities
 - Keep responses concise but comprehensive
-- Focus on practical business and technical aspects`;
+- Focus on practical business and technical aspects`
 
 export const createAnalysisUserPrompt = (
   projectName: string,
@@ -33,16 +33,16 @@ export const createAnalysisUserPrompt = (
   let prompt = `Please analyze the following project:
 
 Project Name: ${projectName}
-Project Description: ${projectDescription}`;
+Project Description: ${projectDescription}`
 
   if (additionalContext) {
-    prompt += `\n\nAdditional Context: ${additionalContext}`;
+    prompt += `\n\nAdditional Context: ${additionalContext}`
   }
 
-  prompt += `\n\nPlease provide a comprehensive analysis following the specified JSON format.`;
+  prompt += `\n\nPlease provide a comprehensive analysis following the specified JSON format.`
 
-  return prompt;
-};
+  return prompt
+}
 
 export const createAnalysisPrompt = (
   projectName: string,
@@ -51,6 +51,10 @@ export const createAnalysisPrompt = (
 ): AnalysisPrompt => {
   return {
     system: ANALYSIS_SYSTEM_PROMPT,
-    user: createAnalysisUserPrompt(projectName, projectDescription, additionalContext),
-  };
-};
+    user: createAnalysisUserPrompt(
+      projectName,
+      projectDescription,
+      additionalContext
+    ),
+  }
+}

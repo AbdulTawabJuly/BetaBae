@@ -1,95 +1,112 @@
-'use client';
+"use client"
 
-import React, { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { Calendar, FileText, Sparkles, Zap, TrendingUp, DollarSign, Users, Rocket } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import MysticBackground from '@/components/ui/mystic-background';
-import FloatingParticles from '@/components/ui/floating-particles';
-import MysticalLogo from '@/components/ui/mystical-logo';
-import GlowText from '@/components/ui/glow-text';
-import { getProject } from '@/lib/api';
-import { Project } from '@/types/project';
-import { getProjectIcon } from '@/constants/projects';
+import React, { useEffect, useState } from "react"
+import { useParams, useRouter } from "next/navigation"
+import {
+  Calendar,
+  FileText,
+  Sparkles,
+  Zap,
+  TrendingUp,
+  DollarSign,
+  Users,
+  Rocket,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import MysticBackground from "@/components/ui/mystic-background"
+import FloatingParticles from "@/components/ui/floating-particles"
+import MysticalLogo from "@/components/ui/mystical-logo"
+import GlowText from "@/components/ui/glow-text"
+import { getProject } from "@/lib/api"
+import { Project } from "@/types/project"
+import { getProjectIcon } from "@/constants/projects"
 
 export default function ProjectDetailPage() {
-  const params = useParams();
-  const router = useRouter();
-  const [project, setProject] = useState<Project | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const params = useParams()
+  const router = useRouter()
+  const [project, setProject] = useState<Project | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-  const projectId = params.id as string;
+  const projectId = params.id as string
 
   useEffect(() => {
     const fetchProject = async () => {
       try {
-        const response = await getProject(projectId);
+        const response = await getProject(projectId)
         if (response.success && response.data) {
-          setProject(response.data);
+          setProject(response.data)
         } else {
-          setError(response.error || 'Failed to fetch project');
+          setError(response.error || "Failed to fetch project")
         }
       } catch (error) {
-        setError('An error occurred while fetching the project');
-        console.error('Error fetching project:', error);
+        setError("An error occurred while fetching the project")
+        console.error("Error fetching project:", error)
       } finally {
-        setIsLoading(false);
+        setIsLoading(false)
       }
-    };
+    }
 
     if (projectId) {
-      fetchProject();
+      fetchProject()
     }
-  }, [projectId]);
+  }, [projectId])
 
   const validationAspects = [
     {
       icon: Sparkles,
-      title: 'Uniqueness',
-      description: 'Stand out in crowded markets',
+      title: "Uniqueness",
+      description: "Stand out in crowded markets",
       score: 8.5,
-      color: 'purple' as const
+      color: "purple" as const,
     },
     {
       icon: Zap,
-      title: 'Stickiness',
-      description: 'Long-term user retention',
+      title: "Stickiness",
+      description: "Long-term user retention",
       score: 7.2,
-      color: 'indigo' as const
+      color: "indigo" as const,
     },
     {
       icon: TrendingUp,
-      title: 'Growth Trends',
-      description: 'Ride emerging waves',
+      title: "Growth Trends",
+      description: "Ride emerging waves",
       score: 9.1,
-      color: 'teal' as const
+      color: "teal" as const,
     },
     {
       icon: DollarSign,
-      title: 'Pricing Potential',
-      description: 'Sustainable revenue',
+      title: "Pricing Potential",
+      description: "Sustainable revenue",
       score: 8.8,
-      color: 'emerald' as const
+      color: "emerald" as const,
     },
     {
       icon: Users,
-      title: 'Upsell Opportunities',
-      description: 'Maximize profits',
+      title: "Upsell Opportunities",
+      description: "Maximize profits",
       score: 7.9,
-      color: 'blue' as const
+      color: "blue" as const,
     },
     {
       icon: Rocket,
-      title: 'Customer Power',
-      description: 'Ensure affordability',
+      title: "Customer Power",
+      description: "Ensure affordability",
       score: 8.3,
-      color: 'purple' as const
-    }
-  ];
+      color: "purple" as const,
+    },
+  ]
 
-  const averageScore = validationAspects.reduce((sum, aspect) => sum + aspect.score, 0) / validationAspects.length;
+  const averageScore =
+    validationAspects.reduce((sum, aspect) => sum + aspect.score, 0) /
+    validationAspects.length
 
   if (isLoading) {
     return (
@@ -103,7 +120,7 @@ export default function ProjectDetailPage() {
           </div>
         </div>
       </div>
-    );
+    )
   }
 
   if (error || !project) {
@@ -120,10 +137,10 @@ export default function ProjectDetailPage() {
               Project Not Found
             </h3>
             <p className="text-muted-foreground/70 mb-8">
-              {error || 'The project you are looking for does not exist.'}
+              {error || "The project you are looking for does not exist."}
             </p>
-            <Button 
-              onClick={() => router.push('/home')}
+            <Button
+              onClick={() => router.push("/home")}
               className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple"
             >
               Back to Projects
@@ -131,22 +148,22 @@ export default function ProjectDetailPage() {
           </div>
         </div>
       </div>
-    );
+    )
   }
 
-  const IconComponent = getProjectIcon(project.id);
+  const IconComponent = getProjectIcon(project.id)
 
   return (
     <div className="min-h-screen relative overflow-hidden">
       <MysticBackground />
       <FloatingParticles />
-      
+
       {/* Navbar */}
       <nav className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
         {/* Logo */}
-        <div 
+        <div
           className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity"
-          onClick={() => router.push('/home')}
+          onClick={() => router.push("/home")}
         >
           <MysticalLogo className="w-10 h-10 shrink-0" />
           <div>
@@ -158,24 +175,24 @@ export default function ProjectDetailPage() {
             <p className="text-xs text-muted-foreground">AI SaaS validator</p>
           </div>
         </div>
-        
+
         {/* Navigation Tabs */}
         <div className="flex items-center gap-1">
-          <Button 
-            variant="ghost" 
+          <Button
+            variant="ghost"
             className="bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
           >
             Analysis
           </Button>
-          <Button 
-            variant="ghost" 
+          <Button
+            variant="ghost"
             className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
             onClick={() => router.push(`/project/${projectId}/project-flow`)}
           >
             Diagram
           </Button>
-          <Button 
-            variant="ghost" 
+          <Button
+            variant="ghost"
             className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
           >
             Kanban Board
@@ -187,7 +204,6 @@ export default function ProjectDetailPage() {
       <div className="w-full flex-1 p-6 flex flex-col">
         {/* Header */}
         <div className="mb-8">
-          
           <div className="flex items-start gap-6">
             <div className="p-4 rounded-full bg-gradient-to-br from-mystic-purple/20 to-mystic-indigo/20">
               <IconComponent className="h-12 w-12 text-mystic-purple" />
@@ -201,11 +217,16 @@ export default function ProjectDetailPage() {
               <div className="flex items-center gap-4 text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4" />
-                  <span>Created {new Date(project.createdAt).toLocaleDateString()}</span>
+                  <span>
+                    Created {new Date(project.createdAt).toLocaleDateString()}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4" />
-                  <span>Last updated {new Date(project.updatedAt).toLocaleDateString()}</span>
+                  <span>
+                    Last updated{" "}
+                    {new Date(project.updatedAt).toLocaleDateString()}
+                  </span>
                 </div>
               </div>
             </div>
@@ -223,7 +244,8 @@ export default function ProjectDetailPage() {
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground leading-relaxed">
-              {project.description || 'No description available for this project.'}
+              {project.description ||
+                "No description available for this project."}
             </p>
           </CardContent>
         </Card>
@@ -247,9 +269,7 @@ export default function ProjectDetailPage() {
                   {averageScore.toFixed(1)}
                 </GlowText>
               </div>
-              <p className="text-muted-foreground">
-                out of 10.0
-              </p>
+              <p className="text-muted-foreground">out of 10.0</p>
             </div>
           </CardContent>
         </Card>
@@ -263,13 +283,28 @@ export default function ProjectDetailPage() {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {validationAspects.map((aspect, index) => {
-              const Icon = aspect.icon;
+              const Icon = aspect.icon
               return (
-                <Card key={index} className="relative overflow-hidden border-2 border-border/50 bg-card/80 backdrop-blur-sm hover:bg-card/95 transition-all duration-500 ease-out group hover:scale-105 cursor-pointer transform-gpu hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] hover:border-purple-500/80">
+                <Card
+                  key={index}
+                  className="relative overflow-hidden border-2 border-border/50 bg-card/80 backdrop-blur-sm hover:bg-card/95 transition-all duration-500 ease-out group hover:scale-105 cursor-pointer transform-gpu hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] hover:border-purple-500/80"
+                >
                   <CardHeader className="pb-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
-                        <div className={`p-3 rounded-lg bg-gradient-to-br ${aspect.color === 'purple' ? 'from-mystic-purple to-mystic-indigo' : aspect.color === 'indigo' ? 'from-mystic-indigo to-mystic-blue' : aspect.color === 'teal' ? 'from-mystic-teal to-mystic-emerald' : aspect.color === 'emerald' ? 'from-mystic-emerald to-mystic-teal' : 'from-mystic-blue to-mystic-indigo'} group-hover:scale-110 transition-transform duration-300`}>
+                        <div
+                          className={`p-3 rounded-lg bg-gradient-to-br ${
+                            aspect.color === "purple"
+                              ? "from-mystic-purple to-mystic-indigo"
+                              : aspect.color === "indigo"
+                              ? "from-mystic-indigo to-mystic-blue"
+                              : aspect.color === "teal"
+                              ? "from-mystic-teal to-mystic-emerald"
+                              : aspect.color === "emerald"
+                              ? "from-mystic-emerald to-mystic-teal"
+                              : "from-mystic-blue to-mystic-indigo"
+                          } group-hover:scale-110 transition-transform duration-300`}
+                        >
                           <Icon className="h-6 w-6 text-white" />
                         </div>
                         <div>
@@ -295,32 +330,32 @@ export default function ProjectDetailPage() {
                       {aspect.description}
                     </CardDescription>
                   </CardContent>
-                  
+
                   {/* Hover glow effect */}
                   <div className="absolute inset-0 bg-gradient-to-r from-mystic-purple/10 to-mystic-indigo/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 </Card>
-              );
+              )
             })}
           </div>
         </div>
 
         {/* Action Buttons */}
         <div className="flex gap-4">
-          <Button 
+          <Button
             className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple"
             onClick={() => {
               // TODO: Implement edit functionality
-              console.log('Edit project:', project.id);
+              console.log("Edit project:", project.id)
             }}
           >
             <Sparkles className="mr-2 h-4 w-4" />
             Edit Project
           </Button>
-          <Button 
+          <Button
             variant="outline"
             onClick={() => {
               // TODO: Implement regenerate analysis functionality
-              console.log('Regenerate analysis for project:', project.id);
+              console.log("Regenerate analysis for project:", project.id)
             }}
           >
             <Zap className="mr-2 h-4 w-4" />
@@ -329,5 +364,5 @@ export default function ProjectDetailPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

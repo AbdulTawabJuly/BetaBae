@@ -2,7 +2,7 @@
 // Provides centralized access to all TypeScript interfaces and types
 // Ensures consistent type definitions across the codebase
 
-export * from './project';
+export * from "./project"
 
 // Analysis types
 export type {
@@ -11,4 +11,4 @@ export type {
   AnalysisResponse,
   AnalysisPrompt,
   AnalysisConfig,
-} from './analysis';
+} from "./analysis"

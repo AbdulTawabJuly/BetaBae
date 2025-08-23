@@ -2,8 +2,8 @@
 // Defines model-specific settings, rate limits, and cost estimates
 // Provides centralized configuration management for all analysis operations
 
-import { AnalysisConfig } from '@/types/analysis';
-import { ANALYSIS_MODELS, AnalysisModel } from './client';
+import { AnalysisConfig } from "@/types/analysis"
+import { ANALYSIS_MODELS, AnalysisModel } from "./client"
 
 export const ANALYSIS_CONFIGS: Record<AnalysisModel, AnalysisConfig> = {
   GPT_4O: {
@@ -38,11 +38,13 @@ export const ANALYSIS_CONFIGS: Record<AnalysisModel, AnalysisConfig> = {
     frequencyPenalty: 0.1,
     presencePenalty: 0.1,
   },
-};
+}
 
-export const getAnalysisConfig = (model: AnalysisModel = 'GPT_4O'): AnalysisConfig => {
-  return ANALYSIS_CONFIGS[model];
-};
+export const getAnalysisConfig = (
+  model: AnalysisModel = "GPT_4O"
+): AnalysisConfig => {
+  return ANALYSIS_CONFIGS[model]
+}
 
 // Rate limiting and retry configuration
 export const RATE_LIMIT_CONFIG = {
@@ -51,7 +53,7 @@ export const RATE_LIMIT_CONFIG = {
   retryAttempts: 3,
   retryDelayMs: 1000,
   timeoutMs: 30000,
-};
+}
 
 // Cost estimation (approximate per 1K tokens)
 export const COST_ESTIMATES = {
@@ -71,4 +73,4 @@ export const COST_ESTIMATES = {
     input: 0.0005, // $0.0005 per 1K input tokens
     output: 0.0015, // $0.0015 per 1K output tokens
   },
-};
+}
