@@ -33,6 +33,7 @@ import GlowText from "@/components/ui/glow-text"
 import { Sparkles } from "lucide-react"
 import { createProject, analyzeProject, createAnalysisReport } from "@/lib/api"
 import { CreateProjectRequest } from "@/types/project"
+import TypingAnimation from "@/components/ui/typing-animation"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -46,7 +47,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [projectDescription, setProjectDescription] = useState("")
   const [isCreating, setIsCreating] = useState(false)
   const [creationStatus, setCreationStatus] = useState("")
-  const [showLoader, setShowLoader] = useState(true)
+  const [showLoader, setShowLoader] = useState(false)
 
   // Function to trigger analysis and store in database
   const triggerAnalysis = async (
@@ -358,39 +359,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                     {showLoader && (
                       <div className="absolute inset-0 z-20 flex items-center justify-center">
                         <div className="text-center space-y-6">
-                          {/* Animated Spinner */}
-                          <div className="relative">
-                            <div className="w-16 h-16 border-4 border-mystic-purple/20 border-t-mystic-purple rounded-full animate-spin mx-auto"></div>
-                            <div
-                              className="absolute inset-0 w-16 h-16 border-4 border-transparent border-t-mystic-indigo rounded-full animate-spin mx-auto"
-                              style={{ animationDelay: "0.5s" }}
-                            ></div>
-                          </div>
-
-                          {/* Status Text */}
-                          <div className="space-y-2">
-                            <h3 className="text-xl font-semibold text-mystic-purple">
-                              <GlowText glowColor="purple" intensity="medium">
-                                Creating Your Project
-                              </GlowText>
-                            </h3>
-                            <p className="text-muted-foreground text-sm">
-                              {creationStatus || "Initializing..."}
-                            </p>
-                          </div>
-
-                          {/* Progress Dots */}
-                          <div className="flex justify-center space-x-2">
-                            <div className="w-2 h-2 bg-mystic-purple rounded-full animate-pulse"></div>
-                            <div
-                              className="w-2 h-2 bg-mystic-indigo rounded-full animate-pulse"
-                              style={{ animationDelay: "0.2s" }}
-                            ></div>
-                            <div
-                              className="w-2 h-2 bg-mystic-emerald rounded-full animate-pulse"
-                              style={{ animationDelay: "0.4s" }}
-                            ></div>
-                          </div>
+                          {/* Typing Animation */}
+                          <TypingAnimation
+                            speed={40}
+                            delay={1500}
+                            className="w-full"
+                          />
                         </div>
                       </div>
                     )}

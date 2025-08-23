@@ -9,7 +9,6 @@ export const THINKING_TEXT = [
   "Identifying core features required for a successful MVP...",
   "Matching the project with the most suitable tech stack...",
   "Calculating infrastructure and operational cost estimates...",
-  "Designing a practical subscription-based pricing model...",
   "Finalizing risks, opportunities, and recommendations...",
   "Exploring AI-driven enhancements and automation potential...",
   "Measuring long-term sustainability of the product idea...",
