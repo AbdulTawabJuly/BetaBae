@@ -46,6 +46,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [projectDescription, setProjectDescription] = useState("")
   const [isCreating, setIsCreating] = useState(false)
   const [creationStatus, setCreationStatus] = useState("")
+  const [showLoader, setShowLoader] = useState(false)
 
   // Function to trigger analysis and store in database
   const triggerAnalysis = async (
@@ -78,6 +79,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
         // Store analysis report in database
         console.log("💾 STORING ANALYSIS REPORT IN DATABASE...")
+        setCreationStatus("Storing analysis report...")
 
         const reportData = {
           userId: "temp_user_id", // TODO: Replace with actual user ID when auth is implemented
@@ -118,6 +120,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const handleCreateProject = async () => {
     if (projectName.trim() && projectDescription.trim()) {
       setIsCreating(true)
+      setShowLoader(true)
+      setCreationStatus("Creating project...")
 
       try {
         const projectData: CreateProjectRequest = {
@@ -171,6 +175,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       } finally {
         setIsCreating(false)
         setCreationStatus("")
+        setShowLoader(false)
       }
     }
   }
@@ -263,7 +268,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                     </Button>
                   </DialogTrigger>
 
-                  <DialogContent className="sm:max-w-lg bg-card/95 backdrop-blur-xl border-2 border-mystic-purple/30 shadow-2xl">
+                  <DialogContent
+                    className={`transition-all duration-700 ease-in-out bg-card/95 backdrop-blur-xl border-2 border-mystic-purple/30 shadow-2xl ${
+                      showLoader ? "sm:max-w-4xl h-[32rem]" : "sm:max-w-lg"
+                    }`}
+                  >
                     <div className="absolute inset-0 bg-gradient-to-br from-mystic-purple/10 via-transparent to-mystic-indigo/10 rounded-lg" />
 
                     <DialogHeader className="relative z-10">
@@ -277,7 +286,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                       </DialogDescription>
                     </DialogHeader>
 
-                    <div className="relative z-10 space-y-8 pt-6 pb-2">
+                    <div
+                      className={`relative z-10 space-y-8 pt-6 pb-2 transition-all duration-500 ${
+                        showLoader ? "blur-sm opacity-50" : ""
+                      }`}
+                    >
                       <div className="space-y-2">
                         <Label
                           htmlFor="project-name"
@@ -291,6 +304,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                           value={projectName}
                           onChange={(e) => setProjectName(e.target.value)}
                           className="bg-background/50 border-border/70 focus:border-mystic-purple/50 focus:ring-mystic-purple/20"
+                          disabled={showLoader}
                         />
                       </div>
 
@@ -309,6 +323,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                             setProjectDescription(e.target.value)
                           }
                           className="bg-background/50 border-border/70 focus:border-mystic-purple/50 focus:ring-mystic-purple/20 min-h-[120px] resize-none"
+                          disabled={showLoader}
                         />
                       </div>
 
@@ -327,6 +342,47 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                           : "Get Started"}
                       </Button>
                     </div>
+
+                    {/* Loader Overlay */}
+                    {showLoader && (
+                      <div className="absolute inset-0 z-20 flex items-center justify-center">
+                        <div className="text-center space-y-6">
+                          {/* Animated Spinner */}
+                          <div className="relative">
+                            <div className="w-16 h-16 border-4 border-mystic-purple/20 border-t-mystic-purple rounded-full animate-spin mx-auto"></div>
+                            <div
+                              className="absolute inset-0 w-16 h-16 border-4 border-transparent border-t-mystic-indigo rounded-full animate-spin mx-auto"
+                              style={{ animationDelay: "0.5s" }}
+                            ></div>
+                          </div>
+
+                          {/* Status Text */}
+                          <div className="space-y-2">
+                            <h3 className="text-xl font-semibold text-mystic-purple">
+                              <GlowText glowColor="purple" intensity="medium">
+                                Creating Your Project
+                              </GlowText>
+                            </h3>
+                            <p className="text-muted-foreground text-sm">
+                              {creationStatus || "Initializing..."}
+                            </p>
+                          </div>
+
+                          {/* Progress Dots */}
+                          <div className="flex justify-center space-x-2">
+                            <div className="w-2 h-2 bg-mystic-purple rounded-full animate-pulse"></div>
+                            <div
+                              className="w-2 h-2 bg-mystic-indigo rounded-full animate-pulse"
+                              style={{ animationDelay: "0.2s" }}
+                            ></div>
+                            <div
+                              className="w-2 h-2 bg-mystic-emerald rounded-full animate-pulse"
+                              style={{ animationDelay: "0.4s" }}
+                            ></div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </DialogContent>
                 </Dialog>
               )}
