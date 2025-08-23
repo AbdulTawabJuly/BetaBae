@@ -22,7 +22,8 @@ export const ANALYSIS_MODELS = {
   // GPT-4 models
   GPT_4O: "gpt-4o",
   GPT_4O_MINI: "gpt-4o-mini",
-  GPT_4_TURBO: "gpt-4-turbo-preview",
+
+  // GPT-3.5 models
   GPT_3_5_TURBO: "gpt-3.5-turbo",
 } as const
 
