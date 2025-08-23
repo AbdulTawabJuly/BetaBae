@@ -5,12 +5,13 @@ import {
   DollarSign,
   Users,
   Rocket,
+  LucideIcon,
 } from "lucide-react"
 import { AnalysisReport } from "@/types/analysis-report"
 import { parseScore, parseDescription } from "@/lib/utils/analysis"
 
 export interface ValidationAspect {
-  icon: any
+  icon: LucideIcon
   title: string
   description: string
   score: number
