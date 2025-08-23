@@ -257,7 +257,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             {/* Create Project Button */}
             <div className="ml-auto">
               {pathname !== "/trash" && (
-                <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+                <Dialog open={isModalOpen} onOpenChange={isCreating ? undefined : setIsModalOpen}>
                   <DialogTrigger asChild>
                     <Button
                       size="default"
@@ -271,7 +271,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   <DialogContent
                     className={`transition-all duration-700 ease-in-out bg-card/95 backdrop-blur-xl border-2 border-mystic-purple/30 shadow-2xl ${
                       showLoader ? "sm:max-w-4xl h-[32rem]" : "sm:max-w-lg"
-                    }`}
+                    } ${isCreating ? '[&>button]:hidden' : ''}`}
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-mystic-purple/10 via-transparent to-mystic-indigo/10 rounded-lg" />
 
@@ -285,6 +285,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         Give your SaaS idea a name and describe your vision
                       </DialogDescription>
                     </DialogHeader>
+
+
 
                     <div
                       className={`relative z-10 space-y-8 pt-6 pb-2 transition-all duration-500 ${
