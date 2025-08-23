@@ -37,18 +37,18 @@ export async function POST(request: NextRequest) {
     const totalEstimatedTokens = estimatedInputTokens + estimatedOutputTokens
 
     // Calculate cost for different models
-    const modelKey = model || DEFAULT_ANALYSIS_MODEL
-    const selectedModel = ANALYSIS_MODELS[modelKey as keyof typeof ANALYSIS_MODELS]
+    const modelKey = (model || DEFAULT_ANALYSIS_MODEL) as keyof typeof ANALYSIS_MODELS
+    const selectedModel = ANALYSIS_MODELS[modelKey]
     
     const estimatedCost = calculateCost(
-      modelKey as any,
+      modelKey,
       estimatedInputTokens,
       estimatedOutputTokens
     )
 
     // Get cost estimates for all available models
     const allModelEstimates = Object.entries(ANALYSIS_MODELS).map(([key, value]) => {
-      const cost = calculateCost(key as any, estimatedInputTokens, estimatedOutputTokens)
+      const cost = calculateCost(key as keyof typeof ANALYSIS_MODELS, estimatedInputTokens, estimatedOutputTokens)
       return {
         model: key,
         modelId: value,

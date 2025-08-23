@@ -15,7 +15,7 @@ export async function GET() {
       return {
         key,
         modelId,
-        displayName: getModelDisplayName(key as any),
+        displayName: getModelDisplayName(key as keyof typeof ANALYSIS_MODELS),
         configuration: {
           maxTokens: config.maxTokens,
           temperature: config.temperature,

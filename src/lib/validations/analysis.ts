@@ -18,7 +18,7 @@ export const analysisRequestSchema = z.object({
     .trim(),
 
   model: z
-    .enum(["GPT_4O", "GPT_4O_MINI", "GPT_4_TURBO", "GPT_3_5_TURBO"])
+    .enum(["GPT_5", "GPT_5_MINI", "GPT_5_NANO", "GPT_4O", "GPT_4O_MINI", "GPT_4_TURBO", "GPT_3_5_TURBO"])
     .optional()
     .default("GPT_4O"),
 
@@ -37,13 +37,31 @@ export const analysisResponseSchema = z.object({
       projectName: z.string(),
       projectDescription: z.string(),
       analysis: z.object({
-        summary: z.string(),
-        keyInsights: z.array(z.string()),
-        recommendations: z.array(z.string()),
-        marketAnalysis: z.string(),
-        technicalAssessment: z.string(),
-        riskFactors: z.array(z.string()),
-        opportunities: z.array(z.string()),
+        scores: z.object({
+          uniqueness: z.string(),
+          stickiness: z.string(),
+          growthTrend: z.string(),
+          pricingPotential: z.string(),
+          upsellPotential: z.string(),
+          customerPurchasingPower: z.string(),
+        }),
+        improvements: z.array(z.string()),
+        coreFeatures: z.array(z.string()),
+        recommendedTechStack: z.array(z.string()),
+        pricingModel: z.object({
+          basicPlan: z.object({
+            price: z.string(),
+            features: z.array(z.string()),
+          }),
+          proPlan: z.object({
+            price: z.string(),
+            features: z.array(z.string()),
+          }),
+          enterprisePlan: z.object({
+            price: z.string(),
+            features: z.array(z.string()),
+          }),
+        }),
       }),
       metadata: z.object({
         modelUsed: z.string(),

@@ -41,16 +41,16 @@ export const rateLimiters = {
   perHour: new RateLimiter(100, 60 * 60 * 1000),
 }
 
-export function parseOpenAIResponse(content: string): any {
+export function parseOpenAIResponse(content: string): Record<string, unknown> {
   try {
     // Try to parse as JSON first
-    return JSON.parse(content)
+    return JSON.parse(content) as Record<string, unknown>
   } catch (error) {
     // If JSON parsing fails, try to extract JSON from the response
     const jsonMatch = content.match(/\{[\s\S]*\}/)
     if (jsonMatch) {
       try {
-        return JSON.parse(jsonMatch[0])
+        return JSON.parse(jsonMatch[0]) as Record<string, unknown>
       } catch (e) {
         throw new Error("Failed to parse OpenAI response as JSON")
       }
@@ -120,7 +120,10 @@ export function sanitizeInput(text: string): string {
 }
 
 export function validateModelAvailability(model: AnalysisModel): boolean {
-  const availableModels = [
+  const availableModels: AnalysisModel[] = [
+    "GPT_5",
+    "GPT_5_MINI", 
+    "GPT_5_NANO",
     "GPT_4O",
     "GPT_4O_MINI",
     "GPT_4_TURBO",
@@ -130,7 +133,10 @@ export function validateModelAvailability(model: AnalysisModel): boolean {
 }
 
 export function getModelDisplayName(model: AnalysisModel): string {
-  const displayNames = {
+  const displayNames: Record<AnalysisModel, string> = {
+    GPT_5: "GPT-5",
+    GPT_5_MINI: "GPT-5 Mini",
+    GPT_5_NANO: "GPT-5 Nano",
     GPT_4O: "GPT-4o",
     GPT_4O_MINI: "GPT-4o Mini",
     GPT_4_TURBO: "GPT-4 Turbo",

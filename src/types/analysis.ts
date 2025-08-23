@@ -15,13 +15,31 @@ export interface AnalysisReport {
   projectName: string
   projectDescription: string
   analysis: {
-    summary: string
-    keyInsights: string[]
-    recommendations: string[]
-    marketAnalysis: string
-    technicalAssessment: string
-    riskFactors: string[]
-    opportunities: string[]
+    scores: {
+      uniqueness: string
+      stickiness: string
+      growthTrend: string
+      pricingPotential: string
+      upsellPotential: string
+      customerPurchasingPower: string
+    }
+    improvements: string[]
+    coreFeatures: string[]
+    recommendedTechStack: string[]
+    pricingModel: {
+      basicPlan: {
+        price: string
+        features: string[]
+      }
+      proPlan: {
+        price: string
+        features: string[]
+      }
+      enterprisePlan: {
+        price: string
+        features: string[]
+      }
+    }
   }
   metadata: {
     modelUsed: string

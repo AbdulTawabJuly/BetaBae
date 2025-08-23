@@ -36,8 +36,7 @@ export class AnalysisService {
 
       const prompt = createAnalysisPrompt(
         request.projectName,
-        request.projectDescription,
-        request.additionalContext
+        request.projectDescription
       )
 
       const completion = await openai.chat.completions.create({
@@ -64,20 +63,38 @@ export class AnalysisService {
 
       const processingTime = Date.now() - startTime
 
-      const analysisReport: AnalysisReport = {
-        id: `analysis_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-        projectId,
-        projectName: request.projectName,
-        projectDescription: request.projectDescription,
-        analysis: {
-          summary: analysisData.summary || "",
-          keyInsights: analysisData.keyInsights || [],
-          recommendations: analysisData.recommendations || [],
-          marketAnalysis: analysisData.marketAnalysis || "",
-          technicalAssessment: analysisData.technicalAssessment || "",
-          riskFactors: analysisData.riskFactors || [],
-          opportunities: analysisData.opportunities || [],
-        },
+              const analysisReport: AnalysisReport = {
+          id: `analysis_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+          projectId,
+          projectName: request.projectName,
+          projectDescription: request.projectDescription,
+          analysis: {
+            scores: {
+              uniqueness: analysisData.scores?.uniqueness || "5/10 - Average uniqueness",
+              stickiness: analysisData.scores?.stickiness || "5/10 - Average stickiness",
+              growthTrend: analysisData.scores?.growthTrend || "5/10 - Average growth trend",
+              pricingPotential: analysisData.scores?.pricingPotential || "5/10 - Average pricing potential",
+              upsellPotential: analysisData.scores?.upsellPotential || "5/10 - Average upsell potential",
+              customerPurchasingPower: analysisData.scores?.customerPurchasingPower || "5/10 - Average purchasing power",
+            },
+            improvements: analysisData.improvements || [],
+            coreFeatures: analysisData.coreFeatures || [],
+            recommendedTechStack: analysisData.recommendedTechStack || [],
+            pricingModel: {
+              basicPlan: {
+                price: analysisData.pricingModel?.basicPlan?.price || "$29/month",
+                features: analysisData.pricingModel?.basicPlan?.features || [],
+              },
+              proPlan: {
+                price: analysisData.pricingModel?.proPlan?.price || "$99/month",
+                features: analysisData.pricingModel?.proPlan?.features || [],
+              },
+              enterprisePlan: {
+                price: analysisData.pricingModel?.enterprisePlan?.price || "$299/month",
+                features: analysisData.pricingModel?.enterprisePlan?.features || [],
+              },
+            },
+          },
         metadata: {
           modelUsed: config.model,
           generatedAt: new Date(),
