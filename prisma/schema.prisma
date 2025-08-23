@@ -1,6 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -29,4 +26,38 @@ model DeletedProject {
   deletedAt   DateTime @default(now()) @map("deleted_at")
 
   @@map("deleted_projects")
+}
+
+model AnalysisReport {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  projectId   String   @map("project_id")
+  projectName String   @map("project_name")
+  projectDescription String @map("project_description")
+  
+  // Analysis scores
+  uniquenessScore String @map("uniqueness_score")
+  stickinessScore String @map("stickiness_score")
+  growthTrendScore String @map("growth_trend_score")
+  pricingPotentialScore String @map("pricing_potential_score")
+  upsellPotentialScore String @map("upsell_potential_score")
+  customerPurchasingPowerScore String @map("customer_purchasing_power_score")
+  
+  // Analysis arrays (stored as JSON)
+  improvements Json // Array of strings
+  coreFeatures Json // Array of strings
+  recommendedTechStack Json // Array of strings
+  
+  // Pricing model (stored as JSON)
+  pricingModel Json // Object with basicPlan, proPlan, enterprisePlan
+  
+  // Metadata
+  modelUsed String @map("model_used")
+  tokensUsed Int @map("tokens_used")
+  processingTime Int @map("processing_time")
+  
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("analysis_reports")
 }
