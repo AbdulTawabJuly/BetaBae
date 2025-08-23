@@ -33,6 +33,7 @@ import GlowText from "@/components/ui/glow-text"
 import { Sparkles } from "lucide-react"
 import { createProject, analyzeProject } from "@/lib/api"
 import { CreateProjectRequest } from "@/types/project"
+import { analysisReportService } from "@/lib/services/analysis-report-service"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -45,13 +46,14 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [projectName, setProjectName] = useState("")
   const [projectDescription, setProjectDescription] = useState("")
   const [isCreating, setIsCreating] = useState(false)
+  const [creationStatus, setCreationStatus] = useState("")
 
-  // Function to trigger analysis
+  // Function to trigger analysis and store in database
   const triggerAnalysis = async (
     projectName: string,
     projectDescription: string,
     projectId: string
-  ) => {
+  ): Promise<{ success: boolean; error?: string }> => {
     try {
       console.log("🚀 TRIGGERING ANALYSIS:", {
         timestamp: new Date().toISOString(),
@@ -68,25 +70,51 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
       const result = await analyzeProject(analysisData)
 
-      if (result.success) {
+      if (result.success && result.data) {
         console.log("✅ ANALYSIS COMPLETED:", {
           timestamp: new Date().toISOString(),
           projectId,
           success: true,
         })
-        console.log(
-          "📊 Full Analysis Response:",
-          JSON.stringify(result, null, 2)
+
+        // Store analysis report in database
+        console.log("💾 STORING ANALYSIS REPORT IN DATABASE...")
+
+        const reportData = {
+          userId: "temp_user_id", // TODO: Replace with actual user ID when auth is implemented
+          projectId: projectId,
+          projectName: projectName,
+          projectDescription: projectDescription,
+          analysis: result.data.analysis,
+          metadata: result.data.metadata,
+        }
+
+        const dbResult = await analysisReportService.createAnalysisReport(
+          reportData
         )
+
+        if (dbResult.success) {
+          console.log("✅ ANALYSIS REPORT STORED:", {
+            timestamp: new Date().toISOString(),
+            reportId: dbResult.data?.id,
+            projectId,
+          })
+          return { success: true }
+        } else {
+          console.error("❌ FAILED TO STORE ANALYSIS REPORT:", dbResult.error)
+          return { success: false, error: dbResult.error }
+        }
       } else {
         console.error("❌ ANALYSIS FAILED:", {
           timestamp: new Date().toISOString(),
           projectId,
           error: result.error,
         })
+        return { success: false, error: result.error }
       }
     } catch (error) {
       console.error("❌ Error triggering analysis:", error)
+      return { success: false, error: "Analysis failed" }
     }
   }
 
@@ -109,19 +137,33 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         })
 
         if (response.data) {
-          triggerAnalysis(
+          // Wait for both project creation AND analysis completion
+          console.log("🔄 WAITING FOR ANALYSIS COMPLETION...")
+          setCreationStatus("Generating AI analysis...")
+
+          const analysisResult = await triggerAnalysis(
             projectName.trim(),
             projectDescription.trim(),
             response.data.id
           )
 
-          // Reset form
-          setProjectName("")
-          setProjectDescription("")
-          setIsModalOpen(false)
+          if (analysisResult.success) {
+            console.log("✅ BOTH PROJECT AND ANALYSIS COMPLETED SUCCESSFULLY!")
+            setCreationStatus("Complete! Redirecting...")
 
-          // Navigate to the new project page
-          router.push(`/project/${response.data.id}`)
+            // Reset form
+            setProjectName("")
+            setProjectDescription("")
+            setIsModalOpen(false)
+
+            // Navigate to the new project page
+            router.push(`/project/${response.data.id}`)
+          } else {
+            console.error("❌ ANALYSIS FAILED:", analysisResult.error)
+            setCreationStatus("Analysis failed. Please try again.")
+            // Don't navigate if analysis failed
+            // You could show an error message to the user here
+          }
         } else {
           console.error("Failed to create project:", response.error)
           // You could add a toast notification here
@@ -131,6 +173,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         // You could add a toast notification here
       } finally {
         setIsCreating(false)
+        setCreationStatus("")
       }
     }
   }
@@ -282,7 +325,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                         className="w-full bg-gradient-to-r from-mystic-emerald to-mystic-teal hover:from-mystic-teal hover:to-mystic-emerald transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-mystic-emerald/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                       >
                         <Sparkles className="mr-2 h-4 w-4" />
-                        {isCreating ? "Creating..." : "Get Started"}
+                        {isCreating
+                          ? creationStatus || "Creating..."
+                          : "Get Started"}
                       </Button>
                     </div>
                   </DialogContent>
