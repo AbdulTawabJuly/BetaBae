@@ -11,7 +11,7 @@ export async function GET() {
     const sampleProject = {
       projectName: "TaskFlow Pro",
       projectDescription: "A comprehensive project management SaaS that combines task tracking, team collaboration, and AI-powered insights to help teams work more efficiently. Features include real-time collaboration, automated workflow optimization, and predictive analytics for project timelines.",
-      model: "GPT_4O" as const,
+      model: "GPT_5" as const,
     }
 
     console.log("🚀 Starting analysis for sample project...")
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
     const testProject = {
       projectName,
       projectDescription,
-      model: model || "GPT_4O",
+      model: model || "GPT_5",
     }
 
     console.log("🚀 Starting analysis for custom project...")

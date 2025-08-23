@@ -4,18 +4,24 @@
 
 import { NextResponse } from "next/server"
 import { ANALYSIS_MODELS, ANALYSIS_CONFIGS, COST_ESTIMATES } from "@/lib/openai"
-import { getModelDisplayName } from "@/lib/openai/utils"
+import { modelAvailabilityService } from "@/lib/openai/model-availability"
 
 export async function GET() {
   try {
+    // Get available models from the service
+    const availableModels = await modelAvailabilityService.getAvailableModels()
+    const availabilityStatus = await modelAvailabilityService.getAvailabilityStatus()
+    
     const models = Object.entries(ANALYSIS_MODELS).map(([key, modelId]) => {
       const config = ANALYSIS_CONFIGS[key as keyof typeof ANALYSIS_CONFIGS]
       const costs = COST_ESTIMATES[modelId]
+      const isAvailable = availableModels.includes(key as keyof typeof ANALYSIS_MODELS)
       
       return {
         key,
         modelId,
-        displayName: getModelDisplayName(key as keyof typeof ANALYSIS_MODELS),
+        displayName: "GPT-5",
+        isAvailable,
         configuration: {
           maxTokens: config.maxTokens,
           temperature: config.temperature,
@@ -23,6 +29,7 @@ export async function GET() {
           frequencyPenalty: config.frequencyPenalty,
           presencePenalty: config.presencePenalty,
         },
+        supportedParameters: ["max_completion_tokens", "response_format"],
         pricing: {
           inputCostPer1K: costs ? `$${costs.input.toFixed(4)}` : "Unknown",
           outputCostPer1K: costs ? `$${costs.output.toFixed(4)}` : "Unknown",
@@ -30,9 +37,9 @@ export async function GET() {
           outputCostUSD: costs?.output || 0,
         },
         capabilities: {
-          reasoning: key.includes("GPT_5") || key.includes("GPT_4") ? "High" : "Medium",
-          speed: key.includes("MINI") || key.includes("3_5") ? "Fast" : "Standard",
-          cost: key.includes("3_5") || key.includes("MINI") ? "Low" : "Standard",
+          reasoning: "Highest",
+          speed: "Standard",
+          cost: "Premium",
         },
       }
     })
@@ -41,8 +48,12 @@ export async function GET() {
       {
         success: true,
         models,
-        defaultModel: "GPT_4O",
+        defaultModel: "GPT_5",
         totalModels: models.length,
+        availableModels: availabilityStatus.available.length,
+        unavailableModels: availabilityStatus.unavailable.length,
+        lastChecked: availabilityStatus.lastChecked.toISOString(),
+        cacheStale: availabilityStatus.isStale,
         timestamp: new Date().toISOString(),
       },
       { status: 200 }

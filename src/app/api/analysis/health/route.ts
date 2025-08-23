@@ -3,8 +3,9 @@
 // Provides system status and configuration information
 
 import { NextResponse } from "next/server"
-import { openai, ANALYSIS_MODELS, DEFAULT_ANALYSIS_MODEL } from "@/lib/openai"
+import { ANALYSIS_MODELS } from "@/lib/openai"
 import { rateLimiters } from "@/lib/openai/utils"
+import { modelAvailabilityService } from "@/lib/openai/model-availability"
 
 export async function GET() {
   try {
@@ -23,15 +24,11 @@ export async function GET() {
       },
     }
 
-    // Test OpenAI connection (optional - can be disabled for performance)
-    let openaiStatus = "unknown"
-    try {
-      // Simple test to check if OpenAI is accessible
-      await openai.models.list()
-      openaiStatus = "connected"
-    } catch (error) {
-      openaiStatus = "error"
-    }
+    // Get model availability status
+    const availabilityStatus = await modelAvailabilityService.getAvailabilityStatus()
+    const cacheInfo = modelAvailabilityService.getCacheInfo()
+    
+    const openaiStatus = availabilityStatus.error ? "error" : "connected"
 
     return NextResponse.json(
       {
@@ -42,8 +39,17 @@ export async function GET() {
           openai: {
             status: openaiStatus,
             hasApiKey,
-            defaultModel: DEFAULT_ANALYSIS_MODEL,
-            availableModels: Object.keys(ANALYSIS_MODELS),
+            defaultModel: "GPT_5",
+            availableModels: availabilityStatus.available,
+            unavailableModels: availabilityStatus.unavailable,
+            totalModels: Object.keys(ANALYSIS_MODELS).length,
+          },
+          modelAvailability: {
+            lastChecked: cacheInfo.lastCheck?.toISOString(),
+            cacheStale: cacheInfo.isStale,
+            cacheDurationMs: cacheInfo.cacheDurationMs,
+            availableCount: cacheInfo.availableCount,
+            totalCount: cacheInfo.totalCount,
           },
           rateLimiting: rateLimitStatus,
         },
