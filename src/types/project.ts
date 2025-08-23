@@ -6,6 +6,54 @@ export interface Project {
   updatedAt: Date
 }
 
+export interface PricingPlan {
+  name: string
+  price: string
+  features: string[]
+}
+
+export interface PricingModel {
+  basicPlan: PricingPlan
+  proPlan: PricingPlan
+  enterprisePlan: PricingPlan
+}
+
+export interface AnalysisReport {
+  id: string
+  userId: string
+  projectId: string
+  projectName: string
+  projectDescription: string
+
+  // Analysis scores
+  uniquenessScore: string
+  stickinessScore: string
+  growthTrendScore: string
+  pricingPotentialScore: string
+  upsellPotentialScore: string
+  customerPurchasingPowerScore: string
+
+  // Analysis arrays
+  improvements: string[]
+  coreFeatures: string[]
+  recommendedTechStack: string[]
+
+  // Pricing model
+  pricingModel: PricingModel
+
+  // Metadata
+  modelUsed: string
+  tokensUsed: number
+  processingTime: number
+
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface ProjectWithAnalysis extends Project {
+  analysisReport?: AnalysisReport
+}
+
 export interface DeletedProject {
   id: string
   name: string
@@ -26,8 +74,20 @@ export interface ProjectResponse {
   error?: string
 }
 
+export interface ProjectWithAnalysisResponse {
+  success: boolean
+  data?: ProjectWithAnalysis
+  error?: string
+}
+
 export interface ProjectsResponse {
   success: boolean
   data?: Project[]
+  error?: string
+}
+
+export interface ProjectsWithAnalysisResponse {
+  success: boolean
+  data?: ProjectWithAnalysis[]
   error?: string
 }
