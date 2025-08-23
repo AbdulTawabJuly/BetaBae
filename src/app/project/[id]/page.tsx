@@ -24,27 +24,47 @@ import MysticBackground from "@/components/ui/mystic-background"
 import FloatingParticles from "@/components/ui/floating-particles"
 import MysticalLogo from "@/components/ui/mystical-logo"
 import GlowText from "@/components/ui/glow-text"
-import { getProject } from "@/lib/api"
-import { Project } from "@/types/project"
+import { getProject } from "@/lib/api/projects"
+import { getAnalysisReportByProjectId } from "@/lib/api/analysis"
+import { ProjectWithAnalysis } from "@/types/project"
 import { getProjectIcon } from "@/constants/projects"
 
 export default function ProjectDetailPage() {
   const params = useParams()
   const router = useRouter()
-  const [project, setProject] = useState<Project | null>(null)
+  const [project, setProject] = useState<ProjectWithAnalysis | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   const projectId = params.id as string
 
   useEffect(() => {
-    const fetchProject = async () => {
+    const fetchProjectWithAnalysis = async () => {
       try {
-        const response = await getProject(projectId)
-        if (response.success && response.data) {
-          setProject(response.data)
+        // Fetch project and analysis report in parallel
+        const [projectResponse, analysisResponse] = await Promise.all([
+          getProject(projectId),
+          getAnalysisReportByProjectId(projectId)
+        ])
+
+        if (projectResponse.success && projectResponse.data) {
+          const projectWithAnalysis: ProjectWithAnalysis = {
+            ...projectResponse.data,
+            analysisReport: analysisResponse.success ? analysisResponse.data : undefined
+          }
+          
+          setProject(projectWithAnalysis)
+          
+          if (projectWithAnalysis.analysisReport) {
+            console.log("💡 Improvements:", projectWithAnalysis.analysisReport.improvements)
+            console.log("⚡ Core Features:", projectWithAnalysis.analysisReport.coreFeatures)
+            console.log("🛠️ Tech Stack:", projectWithAnalysis.analysisReport.recommendedTechStack)
+            console.log("💰 Pricing Model:", projectWithAnalysis.analysisReport.pricingModel)
+          } else {
+            console.log("⚠️ No analysis report found for this project")
+          }
         } else {
-          setError(response.error || "Failed to fetch project")
+          setError(projectResponse.error || "Failed to fetch project")
         }
       } catch (error) {
         setError("An error occurred while fetching the project")
@@ -55,58 +75,68 @@ export default function ProjectDetailPage() {
     }
 
     if (projectId) {
-      fetchProject()
+      fetchProjectWithAnalysis()
     }
   }, [projectId])
+
+  const parseScore = (scoreString: string) => {
+    const match = scoreString.match(/^(\d+)\/10:/)
+    return match ? parseInt(match[1]) : 0
+  }
+
+  const parseDescription = (scoreString: string) => {
+    const colonIndex = scoreString.indexOf(':')
+    return colonIndex !== -1 ? scoreString.substring(colonIndex + 1).trim() : scoreString
+  }
 
   const validationAspects = [
     {
       icon: Sparkles,
       title: "Uniqueness",
-      description: "Stand out in crowded markets",
-      score: 8.5,
+      description: project?.analysisReport ? parseDescription(project.analysisReport.uniquenessScore) : "Stand out in crowded markets",
+      score: project?.analysisReport ? parseScore(project.analysisReport.uniquenessScore) : 0,
       color: "purple" as const,
     },
     {
       icon: Zap,
       title: "Stickiness",
-      description: "Long-term user retention",
-      score: 7.2,
+      description: project?.analysisReport ? parseDescription(project.analysisReport.stickinessScore) : "Long-term user retention",
+      score: project?.analysisReport ? parseScore(project.analysisReport.stickinessScore) : 0,
       color: "indigo" as const,
     },
     {
       icon: TrendingUp,
       title: "Growth Trends",
-      description: "Ride emerging waves",
-      score: 9.1,
+      description: project?.analysisReport ? parseDescription(project.analysisReport.growthTrendScore) : "Ride emerging waves",
+      score: project?.analysisReport ? parseScore(project.analysisReport.growthTrendScore) : 0,
       color: "teal" as const,
     },
     {
       icon: DollarSign,
       title: "Pricing Potential",
-      description: "Sustainable revenue",
-      score: 8.8,
+      description: project?.analysisReport ? parseDescription(project.analysisReport.pricingPotentialScore) : "Sustainable revenue",
+      score: project?.analysisReport ? parseScore(project.analysisReport.pricingPotentialScore) : 0,
       color: "emerald" as const,
     },
     {
       icon: Users,
       title: "Upsell Opportunities",
-      description: "Maximize profits",
-      score: 7.9,
+      description: project?.analysisReport ? parseDescription(project.analysisReport.upsellPotentialScore) : "Maximize profits",
+      score: project?.analysisReport ? parseScore(project.analysisReport.upsellPotentialScore) : 0,
       color: "blue" as const,
     },
     {
       icon: Rocket,
       title: "Customer Power",
-      description: "Ensure affordability",
-      score: 8.3,
+      description: project?.analysisReport ? parseDescription(project.analysisReport.customerPurchasingPowerScore) : "Ensure affordability",
+      score: project?.analysisReport ? parseScore(project.analysisReport.customerPurchasingPowerScore) : 0,
       color: "purple" as const,
     },
   ]
 
-  const averageScore =
-    validationAspects.reduce((sum, aspect) => sum + aspect.score, 0) /
-    validationAspects.length
+  const averageScore = project?.analysisReport 
+    ? (validationAspects.reduce((sum, aspect) => sum + aspect.score, 0) / validationAspects.length)
+    : 0
 
   if (isLoading) {
     return (
@@ -152,7 +182,6 @@ export default function ProjectDetailPage() {
   }
 
   const IconComponent = getProjectIcon(project.id)
-
   return (
     <div className="min-h-screen relative overflow-hidden">
       <MysticBackground />
@@ -243,7 +272,7 @@ export default function ProjectDetailPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed text-2xl">
               {project.description ||
                 "No description available for this project."}
             </p>

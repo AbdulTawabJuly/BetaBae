@@ -25,14 +25,17 @@ export interface AnalysisReport {
   // Pricing model
   pricingModel: {
     basicPlan: {
+      name: string
       price: string
       features: string[]
     }
     proPlan: {
+      name: string
       price: string
       features: string[]
     }
     enterprisePlan: {
+      name: string
       price: string
       features: string[]
     }
@@ -65,9 +68,9 @@ export interface CreateAnalysisReportRequest {
     coreFeatures: string[]
     recommendedTechStack: string[]
     pricingModel: {
-      basicPlan: { price: string; features: string[] }
-      proPlan: { price: string; features: string[] }
-      enterprisePlan: { price: string; features: string[] }
+      basicPlan: { name: string; price: string; features: string[] }
+      proPlan: { name: string; price: string; features: string[] }
+      enterprisePlan: { name: string; price: string; features: string[] }
     }
   }
   metadata: {
