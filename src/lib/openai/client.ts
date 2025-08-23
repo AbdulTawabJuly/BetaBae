@@ -14,20 +14,11 @@ export const openai = new OpenAI({
 
 // Available models for analysis
 export const ANALYSIS_MODELS = {
-  // GPT-5 models (latest)
+  // GPT-5 model (latest and best)
   GPT_5: "gpt-5",
-  GPT_5_MINI: "gpt-5-mini",
-  GPT_5_NANO: "gpt-5-nano",
-
-  // GPT-4 models
-  GPT_4O: "gpt-4o",
-  GPT_4O_MINI: "gpt-4o-mini",
-
-  // GPT-3.5 models
-  GPT_3_5_TURBO: "gpt-3.5-turbo",
 } as const
 
 export type AnalysisModel = keyof typeof ANALYSIS_MODELS
 
-// Default model for analysis (GPT-4o for best reasoning capabilities)
-export const DEFAULT_ANALYSIS_MODEL = ANALYSIS_MODELS.GPT_4O
+// Default model for analysis (GPT-5 for best reasoning capabilities)
+export const DEFAULT_ANALYSIS_MODEL = ANALYSIS_MODELS.GPT_5

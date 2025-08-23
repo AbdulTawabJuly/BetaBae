@@ -11,6 +11,7 @@ import {
   AnalysisResponse,
 } from "@/types/analysis"
 import { AnalysisModel } from "./client"
+import { modelAvailabilityService } from "./model-availability"
 
 export class AnalysisService {
   private static instance: AnalysisService
@@ -34,35 +35,29 @@ export class AnalysisService {
       const model: AnalysisModel = (request.model as AnalysisModel) || "GPT_4O"
       const config = getAnalysisConfig(model)
 
+      // Check model availability
+      const isModelAvailable = await modelAvailabilityService.isModelAvailable(model)
+      if (!isModelAvailable) {
+        return {
+          success: false,
+          error: `Model ${model} is not available in your OpenAI account`,
+        }
+      }
+
       const prompt = createAnalysisPrompt(
         request.projectName,
         request.projectDescription
       )
 
-      // GPT-5 models have different parameter restrictions
-      const isGPT5Model = config.model.startsWith('gpt-5')
-      
+      // GPT-5 specific parameters
       const completion = await openai.chat.completions.create({
         model: config.model,
         messages: [
           { role: "system", content: prompt.system },
           { role: "user", content: prompt.user },
         ],
-        ...(isGPT5Model 
-          ? { 
-              max_completion_tokens: config.maxTokens,
-              // GPT-5 models only support default temperature (1)
-              response_format: { type: "json_object" }
-            }
-          : { 
-              max_tokens: config.maxTokens,
-              temperature: config.temperature,
-              top_p: config.topP,
-              frequency_penalty: config.frequencyPenalty,
-              presence_penalty: config.presencePenalty,
-              response_format: { type: "json_object" }
-            }
-        ),
+        max_completion_tokens: config.maxTokens,
+        response_format: { type: "json_object" },
       })
 
       const content = completion.choices[0]?.message?.content

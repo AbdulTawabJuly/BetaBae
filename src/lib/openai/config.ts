@@ -14,58 +14,10 @@ export const ANALYSIS_CONFIGS: Record<AnalysisModel, AnalysisConfig> = {
     frequencyPenalty: 0.1,
     presencePenalty: 0.1,
   },
-  GPT_5_MINI: {
-    model: ANALYSIS_MODELS.GPT_5_MINI,
-    maxTokens: 4000,
-    temperature: 0.3,
-    topP: 0.9,
-    frequencyPenalty: 0.1,
-    presencePenalty: 0.1,
-  },
-  GPT_5_NANO: {
-    model: ANALYSIS_MODELS.GPT_5_NANO,
-    maxTokens: 4000,
-    temperature: 0.3,
-    topP: 0.9,
-    frequencyPenalty: 0.1,
-    presencePenalty: 0.1,
-  },
-  GPT_4O: {
-    model: ANALYSIS_MODELS.GPT_4O,
-    maxTokens: 4000,
-    temperature: 0.3,
-    topP: 0.9,
-    frequencyPenalty: 0.1,
-    presencePenalty: 0.1,
-  },
-  GPT_4O_MINI: {
-    model: ANALYSIS_MODELS.GPT_4O_MINI,
-    maxTokens: 4000,
-    temperature: 0.3,
-    topP: 0.9,
-    frequencyPenalty: 0.1,
-    presencePenalty: 0.1,
-  },
-  GPT_4_TURBO: {
-    model: ANALYSIS_MODELS.GPT_4_TURBO,
-    maxTokens: 4000,
-    temperature: 0.3,
-    topP: 0.9,
-    frequencyPenalty: 0.1,
-    presencePenalty: 0.1,
-  },
-  GPT_3_5_TURBO: {
-    model: ANALYSIS_MODELS.GPT_3_5_TURBO,
-    maxTokens: 4000,
-    temperature: 0.3,
-    topP: 0.9,
-    frequencyPenalty: 0.1,
-    presencePenalty: 0.1,
-  },
 }
 
 export const getAnalysisConfig = (
-  model: AnalysisModel = "GPT_4O"
+  model: AnalysisModel = "GPT_5"
 ): AnalysisConfig => {
   return ANALYSIS_CONFIGS[model]
 }
@@ -84,29 +36,5 @@ export const COST_ESTIMATES = {
   [ANALYSIS_MODELS.GPT_5]: {
     input: 0.007, // $0.007 per 1K input tokens
     output: 0.021, // $0.021 per 1K output tokens
-  },
-  [ANALYSIS_MODELS.GPT_5_MINI]: {
-    input: 0.0003, // $0.0003 per 1K input tokens
-    output: 0.0012, // $0.0012 per 1K output tokens
-  },
-  [ANALYSIS_MODELS.GPT_5_NANO]: {
-    input: 0.0001, // $0.0001 per 1K input tokens
-    output: 0.0004, // $0.0004 per 1K output tokens
-  },
-  [ANALYSIS_MODELS.GPT_4O]: {
-    input: 0.005, // $0.005 per 1K input tokens
-    output: 0.015, // $0.015 per 1K output tokens
-  },
-  [ANALYSIS_MODELS.GPT_4O_MINI]: {
-    input: 0.00015, // $0.00015 per 1K input tokens
-    output: 0.0006, // $0.0006 per 1K output tokens
-  },
-  [ANALYSIS_MODELS.GPT_4_TURBO]: {
-    input: 0.01, // $0.01 per 1K input tokens
-    output: 0.03, // $0.03 per 1K output tokens
-  },
-  [ANALYSIS_MODELS.GPT_3_5_TURBO]: {
-    input: 0.0005, // $0.0005 per 1K input tokens
-    output: 0.0015, // $0.0015 per 1K output tokens
   },
 }

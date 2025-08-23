@@ -5,6 +5,9 @@
 export { openai, ANALYSIS_MODELS, DEFAULT_ANALYSIS_MODEL } from "./client"
 export type { AnalysisModel } from "./client"
 
+// Model availability
+export { modelAvailabilityService } from "./model-availability"
+
 export {
   ANALYSIS_CONFIGS,
   getAnalysisConfig,
@@ -33,7 +36,6 @@ export {
   retryWithBackoff,
   sanitizeInput,
   validateModelAvailability,
-  getModelDisplayName,
 } from "./utils"
 
 // Types

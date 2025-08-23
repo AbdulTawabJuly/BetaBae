@@ -120,27 +120,8 @@ export function sanitizeInput(text: string): string {
 }
 
 export function validateModelAvailability(model: AnalysisModel): boolean {
-  const availableModels: AnalysisModel[] = [
-    "GPT_5",
-    "GPT_5_MINI", 
-    "GPT_5_NANO",
-    "GPT_4O",
-    "GPT_4O_MINI",
-    "GPT_4_TURBO",
-    "GPT_3_5_TURBO",
-  ]
+  const availableModels: AnalysisModel[] = ["GPT_5"]
   return availableModels.includes(model)
 }
 
-export function getModelDisplayName(model: AnalysisModel): string {
-  const displayNames: Record<AnalysisModel, string> = {
-    GPT_5: "GPT-5",
-    GPT_5_MINI: "GPT-5 Mini",
-    GPT_5_NANO: "GPT-5 Nano",
-    GPT_4O: "GPT-4o",
-    GPT_4O_MINI: "GPT-4o Mini",
-    GPT_4_TURBO: "GPT-4 Turbo",
-    GPT_3_5_TURBO: "GPT-3.5 Turbo",
-  }
-  return displayNames[model] || model
-}
+
