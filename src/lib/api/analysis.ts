@@ -179,3 +179,30 @@ export async function createAnalysisReport(
     }
   }
 }
+
+// Get analysis report by project ID
+export async function getAnalysisReportByProjectId(
+  projectId: string
+): Promise<{
+  success: boolean
+  data?: AnalysisReport
+  error?: string
+}> {
+  try {
+    const response = await fetch(`/api/analysis-reports/project/${projectId}`)
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to get analysis report")
+    }
+
+    return data
+  } catch (error) {
+    console.error("Error getting analysis report:", error)
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Failed to get analysis report",
+    }
+  }
+}
