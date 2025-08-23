@@ -3,7 +3,7 @@
 import React, { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Plus, FolderOpen, Trash2 } from "lucide-react"
+import { Plus, FolderOpen, Trash2, LoaderPinwheel } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -46,7 +46,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [projectDescription, setProjectDescription] = useState("")
   const [isCreating, setIsCreating] = useState(false)
   const [creationStatus, setCreationStatus] = useState("")
-  const [showLoader, setShowLoader] = useState(false)
+  const [showLoader, setShowLoader] = useState(true)
 
   // Function to trigger analysis and store in database
   const triggerAnalysis = async (
@@ -257,7 +257,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             {/* Create Project Button */}
             <div className="ml-auto">
               {pathname !== "/trash" && (
-                <Dialog open={isModalOpen} onOpenChange={isCreating ? undefined : setIsModalOpen}>
+                <Dialog
+                  open={isModalOpen}
+                  onOpenChange={isCreating ? undefined : setIsModalOpen}
+                >
                   <DialogTrigger asChild>
                     <Button
                       size="default"
@@ -271,22 +274,28 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   <DialogContent
                     className={`transition-all duration-700 ease-in-out bg-card/95 backdrop-blur-xl border-2 border-mystic-purple/30 shadow-2xl ${
                       showLoader ? "sm:max-w-4xl h-[32rem]" : "sm:max-w-lg"
-                    } ${isCreating ? '[&>button]:hidden' : ''}`}
+                    } ${isCreating ? "[&>button]:hidden" : ""}`}
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-mystic-purple/10 via-transparent to-mystic-indigo/10 rounded-lg" />
 
                     <DialogHeader className="relative z-10">
                       <DialogTitle className="text-2xl text-center mb-2">
                         <GlowText glowColor="purple" intensity="medium">
-                          Create New Project
+                          {showLoader
+                            ? "Generating Your Report"
+                            : "Create New Project"}
                         </GlowText>
                       </DialogTitle>
                       <DialogDescription className="text-center text-muted-foreground">
-                        Give your SaaS idea a name and describe your vision
+                        {showLoader ? (
+                          <div className="flex items-center justify-center">
+                            <LoaderPinwheel className="animate-spin" />
+                          </div>
+                        ) : (
+                          "Give your SaaS idea a name and describe your vision"
+                        )}
                       </DialogDescription>
                     </DialogHeader>
-
-
 
                     <div
                       className={`relative z-10 space-y-8 pt-6 pb-2 transition-all duration-500 ${
