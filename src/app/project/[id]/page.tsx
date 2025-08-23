@@ -5,12 +5,6 @@ import { useParams, useRouter } from "next/navigation"
 import {
   Calendar,
   FileText,
-  Sparkles,
-  Zap,
-  TrendingUp,
-  DollarSign,
-  Users,
-  Rocket,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -28,6 +22,8 @@ import { getProject } from "@/lib/api/projects"
 import { getAnalysisReportByProjectId } from "@/lib/api/analysis"
 import { ProjectWithAnalysis } from "@/types/project"
 import { getProjectIcon } from "@/constants/projects"
+import { getValidationAspects } from "@/constants/validation-aspects"
+import { calculateAverageScore } from "@/lib/utils/analysis"
 
 export default function ProjectDetailPage() {
   const params = useParams()
@@ -79,66 +75,10 @@ export default function ProjectDetailPage() {
     }
   }, [projectId])
 
-  const parseScore = (scoreString: string) => {
-    const match = scoreString.match(/^(\d+)\/10:/)
-    return match ? parseInt(match[1]) : 0
-  }
+  const validationAspects = getValidationAspects(project?.analysisReport)
+  const averageScore = calculateAverageScore(validationAspects.map(aspect => aspect.score))
 
-  const parseDescription = (scoreString: string) => {
-    const colonIndex = scoreString.indexOf(':')
-    return colonIndex !== -1 ? scoreString.substring(colonIndex + 1).trim() : scoreString
-  }
-
-  const validationAspects = [
-    {
-      icon: Sparkles,
-      title: "Uniqueness",
-      description: project?.analysisReport ? parseDescription(project.analysisReport.uniquenessScore) : "Stand out in crowded markets",
-      score: project?.analysisReport ? parseScore(project.analysisReport.uniquenessScore) : 0,
-      color: "purple" as const,
-    },
-    {
-      icon: Zap,
-      title: "Stickiness",
-      description: project?.analysisReport ? parseDescription(project.analysisReport.stickinessScore) : "Long-term user retention",
-      score: project?.analysisReport ? parseScore(project.analysisReport.stickinessScore) : 0,
-      color: "indigo" as const,
-    },
-    {
-      icon: TrendingUp,
-      title: "Growth Trends",
-      description: project?.analysisReport ? parseDescription(project.analysisReport.growthTrendScore) : "Ride emerging waves",
-      score: project?.analysisReport ? parseScore(project.analysisReport.growthTrendScore) : 0,
-      color: "teal" as const,
-    },
-    {
-      icon: DollarSign,
-      title: "Pricing Potential",
-      description: project?.analysisReport ? parseDescription(project.analysisReport.pricingPotentialScore) : "Sustainable revenue",
-      score: project?.analysisReport ? parseScore(project.analysisReport.pricingPotentialScore) : 0,
-      color: "emerald" as const,
-    },
-    {
-      icon: Users,
-      title: "Upsell Opportunities",
-      description: project?.analysisReport ? parseDescription(project.analysisReport.upsellPotentialScore) : "Maximize profits",
-      score: project?.analysisReport ? parseScore(project.analysisReport.upsellPotentialScore) : 0,
-      color: "blue" as const,
-    },
-    {
-      icon: Rocket,
-      title: "Customer Power",
-      description: project?.analysisReport ? parseDescription(project.analysisReport.customerPurchasingPowerScore) : "Ensure affordability",
-      score: project?.analysisReport ? parseScore(project.analysisReport.customerPurchasingPowerScore) : 0,
-      color: "purple" as const,
-    },
-  ]
-
-  const averageScore = project?.analysisReport 
-    ? (validationAspects.reduce((sum, aspect) => sum + aspect.score, 0) / validationAspects.length)
-    : 0
-
-  if (isLoading) {
+  if (true) {
     return (
       <div className="min-h-screen relative overflow-hidden">
         <MysticBackground />
