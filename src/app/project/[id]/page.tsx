@@ -2,10 +2,7 @@
 
 import React, { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
-import {
-  Calendar,
-  FileText,
-} from "lucide-react"
+import { Calendar, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -40,22 +37,36 @@ export default function ProjectDetailPage() {
         // Fetch project and analysis report in parallel
         const [projectResponse, analysisResponse] = await Promise.all([
           getProject(projectId),
-          getAnalysisReportByProjectId(projectId)
+          getAnalysisReportByProjectId(projectId),
         ])
 
         if (projectResponse.success && projectResponse.data) {
           const projectWithAnalysis: ProjectWithAnalysis = {
             ...projectResponse.data,
-            analysisReport: analysisResponse.success ? analysisResponse.data : undefined
+            analysisReport: analysisResponse.success
+              ? analysisResponse.data
+              : undefined,
           }
-          
+
           setProject(projectWithAnalysis)
-          
+
           if (projectWithAnalysis.analysisReport) {
-            console.log("💡 Improvements:", projectWithAnalysis.analysisReport.improvements)
-            console.log("⚡ Core Features:", projectWithAnalysis.analysisReport.coreFeatures)
-            console.log("🛠️ Tech Stack:", projectWithAnalysis.analysisReport.recommendedTechStack)
-            console.log("💰 Pricing Model:", projectWithAnalysis.analysisReport.pricingModel)
+            console.log(
+              "💡 Improvements:",
+              projectWithAnalysis.analysisReport.improvements
+            )
+            console.log(
+              "⚡ Core Features:",
+              projectWithAnalysis.analysisReport.coreFeatures
+            )
+            console.log(
+              "🛠️ Tech Stack:",
+              projectWithAnalysis.analysisReport.recommendedTechStack
+            )
+            console.log(
+              "💰 Pricing Model:",
+              projectWithAnalysis.analysisReport.pricingModel
+            )
           } else {
             console.log("⚠️ No analysis report found for this project")
           }
@@ -76,17 +87,30 @@ export default function ProjectDetailPage() {
   }, [projectId])
 
   const validationAspects = getValidationAspects(project?.analysisReport)
-  const averageScore = calculateAverageScore(validationAspects.map(aspect => aspect.score))
+  const averageScore = calculateAverageScore(
+    validationAspects.map((aspect) => aspect.score)
+  )
 
-  if (true) {
+  if (isLoading) {
     return (
       <div className="min-h-screen relative overflow-hidden">
         <MysticBackground />
         <FloatingParticles />
-        <div className="w-full flex-1 p-6 flex items-center justify-center">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-mystic-purple mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Loading project...</p>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-center z-10">
+            <div className="relative mb-6 flex justify-center items-center">
+              <div className="relative w-20 h-20 rounded-full border-4 border-purple-500/30 border-t-purple-400 animate-spin"></div>
+            </div>
+            <div className="space-y-2">
+              <p className="text-xl font-semibold text-white">
+                <GlowText glowColor="purple" intensity="medium">
+                  Loading Project
+                </GlowText>
+              </p>
+              <p className="text-muted-foreground/70 text-sm">
+                Gathering mystical insights...
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -121,7 +145,7 @@ export default function ProjectDetailPage() {
     )
   }
 
-  const IconComponent = getProjectIcon(project.id)
+  const IconComponent = getProjectIcon(project!.id)
   return (
     <div className="min-h-screen relative overflow-hidden">
       <MysticBackground />
@@ -180,21 +204,21 @@ export default function ProjectDetailPage() {
             <div className="flex-1">
               <h1 className="text-4xl font-bold mb-2">
                 <GlowText glowColor="purple" intensity="medium">
-                  {project.name}
+                  {project!.name}
                 </GlowText>
               </h1>
               <div className="flex items-center gap-4 text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4" />
                   <span>
-                    Created {new Date(project.createdAt).toLocaleDateString()}
+                    Created {new Date(project!.createdAt).toLocaleDateString()}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4" />
                   <span>
                     Last updated{" "}
-                    {new Date(project.updatedAt).toLocaleDateString()}
+                    {new Date(project!.updatedAt).toLocaleDateString()}
                   </span>
                 </div>
               </div>
@@ -213,7 +237,7 @@ export default function ProjectDetailPage() {
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground leading-relaxed text-2xl">
-              {project.description ||
+              {project!.description ||
                 "No description available for this project."}
             </p>
           </CardContent>
