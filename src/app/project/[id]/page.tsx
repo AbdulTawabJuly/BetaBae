@@ -338,30 +338,6 @@ export default function ProjectDetailPage() {
             })}
           </div>
         </div>
-
-        {/* Action Buttons */}
-        <div className="flex gap-4">
-          <Button
-            className="bg-gradient-to-r from-mystic-purple to-mystic-indigo hover:from-mystic-indigo hover:to-mystic-purple"
-            onClick={() => {
-              // TODO: Implement edit functionality
-              console.log("Edit project:", project.id)
-            }}
-          >
-            <Sparkles className="mr-2 h-4 w-4" />
-            Edit Project
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => {
-              // TODO: Implement regenerate analysis functionality
-              console.log("Regenerate analysis for project:", project.id)
-            }}
-          >
-            <Zap className="mr-2 h-4 w-4" />
-            Regenerate Analysis
-          </Button>
-        </div>
       </div>
     </div>
   )
