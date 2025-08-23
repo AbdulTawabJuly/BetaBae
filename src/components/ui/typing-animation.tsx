@@ -66,7 +66,7 @@ export default function TypingAnimation({
       </div>
 
       <div className="min-h-[4rem] flex items-center justify-center">
-        <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
+        <p className="text-muted-foreground text-3xl leading-relaxed max-w-md">
           {displayedText}
           <span className="animate-pulse">|</span>
         </p>

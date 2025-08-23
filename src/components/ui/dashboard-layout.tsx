@@ -3,7 +3,7 @@
 import React, { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Plus, FolderOpen, Trash2, LoaderPinwheel } from "lucide-react"
+import { Plus, FolderOpen, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -30,7 +30,7 @@ import MysticBackground from "@/components/ui/mystic-background"
 import FloatingParticles from "@/components/ui/floating-particles"
 import MysticalLogo from "@/components/ui/mystical-logo"
 import GlowText from "@/components/ui/glow-text"
-import { Sparkles } from "lucide-react"
+import { Sparkles, Check } from "lucide-react"
 import { createProject, analyzeProject, createAnalysisReport } from "@/lib/api"
 import { CreateProjectRequest } from "@/types/project"
 import TypingAnimation from "@/components/ui/typing-animation"
@@ -48,6 +48,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [isCreating, setIsCreating] = useState(false)
   const [creationStatus, setCreationStatus] = useState("")
   const [showLoader, setShowLoader] = useState(false)
+  const [showSuccess, setShowSuccess] = useState(false)
 
   // Function to trigger analysis and store in database
   const triggerAnalysis = async (
@@ -122,6 +123,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     if (projectName.trim() && projectDescription.trim()) {
       setIsCreating(true)
       setShowLoader(true)
+      setShowSuccess(false)
       setCreationStatus("Creating project...")
 
       try {
@@ -151,15 +153,23 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
           if (analysisResult.success) {
             console.log("✅ BOTH PROJECT AND ANALYSIS COMPLETED SUCCESSFULLY!")
+            setShowLoader(false)
+            setShowSuccess(true)
             setCreationStatus("Complete! Redirecting...")
 
-            // Reset form
-            setProjectName("")
-            setProjectDescription("")
-            setIsModalOpen(false)
+            // Wait for success animation, then redirect
+            setTimeout(() => {
+              // Reset form
+              setProjectName("")
+              setProjectDescription("")
+              setIsModalOpen(false)
+              setShowSuccess(false)
 
-            // Navigate to the new project page
-            router.push(`/project/${response.data.id}`)
+              // Navigate to the new project page
+              if (response.data?.id) {
+                router.push(`/project/${response.data.id}`)
+              }
+            }, 3000) // 3 seconds for success animation
           } else {
             console.error("❌ ANALYSIS FAILED:", analysisResult.error)
             setCreationStatus("Analysis failed. Please try again.")
@@ -260,7 +270,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               {pathname !== "/trash" && (
                 <Dialog
                   open={isModalOpen}
-                  onOpenChange={isCreating ? undefined : setIsModalOpen}
+                  onOpenChange={isCreating || showSuccess ? undefined : setIsModalOpen}
                 >
                   <DialogTrigger asChild>
                     <Button
@@ -273,28 +283,39 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   </DialogTrigger>
 
                   <DialogContent
-                    className={`transition-all duration-700 ease-in-out bg-card/95 backdrop-blur-xl border-2 border-mystic-purple/30 shadow-2xl ${
-                      showLoader ? "sm:max-w-4xl h-[32rem]" : "sm:max-w-lg"
-                    } ${isCreating ? "[&>button]:hidden" : ""}`}
+                    className={`transition-all duration-700 ease-in-out backdrop-blur-xl border-2 shadow-2xl ${
+                      showSuccess
+                        ? "sm:max-w-lg bg-gradient-to-br from-emerald-500/95 to-green-600/95 border-emerald-400/50"
+                        : showLoader
+                        ? "sm:max-w-4xl h-[32rem] bg-card/95 border-mystic-purple/30"
+                        : "sm:max-w-lg bg-card/95 border-mystic-purple/30"
+                    } ${isCreating || showSuccess ? "[&>button]:hidden" : ""}`}
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-mystic-purple/10 via-transparent to-mystic-indigo/10 rounded-lg" />
 
                     <DialogHeader className="relative z-10">
                       <DialogTitle className="text-2xl text-center mb-2">
-                        <GlowText glowColor="purple" intensity="medium">
-                          {showLoader
+                        <GlowText
+                          glowColor={showSuccess ? "emerald" : "purple"}
+                          intensity="medium"
+                        >
+                          {showSuccess
+                            ? "Report Generated"
+                            : showLoader
                             ? "Generating Your Report"
                             : "Create New Project"}
                         </GlowText>
                       </DialogTitle>
                       <DialogDescription className="text-center text-muted-foreground">
-                        {!showLoader && "Give your SaaS idea a name and describe your vision"}
+                        {!showLoader &&
+                          !showSuccess &&
+                          "Give your SaaS idea a name and describe your vision"}
                       </DialogDescription>
                     </DialogHeader>
 
                     <div
                       className={`relative z-10 space-y-8 pt-6 pb-2 transition-all duration-500 ${
-                        showLoader ? "blur-sm opacity-50" : ""
+                        showLoader || showSuccess ? "blur-sm opacity-50" : ""
                       }`}
                     >
                       <div className="space-y-2">
@@ -359,6 +380,30 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                             delay={1500}
                             className="w-full"
                           />
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Success Overlay */}
+                    {showSuccess && (
+                      <div className="absolute inset-0 z-20 flex items-center justify-center">
+                        <div className="text-center space-y-8">
+                          {/* Expanding Tick */}
+                          <div className="flex justify-center items-center">
+                            <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl animate-pulse">
+                              <Check className="w-12 h-12 text-emerald-600 animate-bounce" />
+                            </div>
+                          </div>
+
+                          {/* Success Text */}
+                          <div className="space-y-2">
+                            <h2 className="text-4xl font-bold text-white">
+                              Report Generated
+                            </h2>
+                            <p className="text-white/80 text-sm">
+                              Redirecting to your project...
+                            </p>
+                          </div>
                         </div>
                       </div>
                     )}
