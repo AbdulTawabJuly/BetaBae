@@ -24,13 +24,10 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { projectName, projectDescription, model, additionalContext } =
-      validationResult.data
+    const { projectName, projectDescription, model } = validationResult.data
 
     // Estimate token usage
-    const promptText = `Project Name: ${projectName}\nProject Description: ${projectDescription}${
-      additionalContext ? `\nAdditional Context: ${additionalContext}` : ""
-    }`
+    const promptText = `Project Name: ${projectName}\nProject Description: ${projectDescription}`
 
     const estimatedInputTokens = estimateTokenCount(promptText)
     const estimatedOutputTokens = 1500 // Rough estimate for analysis response

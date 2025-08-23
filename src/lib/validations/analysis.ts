@@ -21,11 +21,6 @@ export const analysisRequestSchema = z.object({
     .enum(["GPT_5"])
     .optional()
     .default("GPT_5"),
-
-  additionalContext: z
-    .string()
-    .max(1000, "Additional context must be less than 1000 characters")
-    .optional(),
 })
 
 export const analysisResponseSchema = z.object({

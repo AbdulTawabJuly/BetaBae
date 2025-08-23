@@ -32,7 +32,7 @@ export class AnalysisService {
     const startTime = Date.now()
 
     try {
-      const model: AnalysisModel = (request.model as AnalysisModel) || "GPT_4O"
+      const model: AnalysisModel = (request.model as AnalysisModel) || "GPT_5"
       const config = getAnalysisConfig(model)
 
       // Check model availability
@@ -169,10 +169,6 @@ export class AnalysisService {
       request.projectDescription.length > 2000
     ) {
       errors.push("Project description is too long (max 2000 characters)")
-    }
-
-    if (request.additionalContext && request.additionalContext.length > 1000) {
-      errors.push("Additional context is too long (max 1000 characters)")
     }
 
     return {

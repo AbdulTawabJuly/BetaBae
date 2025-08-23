@@ -35,8 +35,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { projectName, projectDescription, model, additionalContext } =
-      validationResult.data
+    const { projectName, projectDescription, model } = validationResult.data
 
     // Generate analysis using the service
     const analysisResponse = await analysisService.generateAnalysis(
@@ -44,7 +43,6 @@ export async function POST(request: NextRequest) {
         projectName,
         projectDescription,
         model,
-        additionalContext,
       },
       `project_${Date.now()}` // Generate a temporary project ID
     )

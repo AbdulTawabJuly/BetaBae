@@ -6,7 +6,6 @@ export interface ProjectAnalysisRequest {
   projectName: string
   projectDescription: string
   model?: string
-  additionalContext?: string
 }
 
 export interface AnalysisReport {
