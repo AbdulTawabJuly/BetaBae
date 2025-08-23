@@ -39,18 +39,30 @@ export class AnalysisService {
         request.projectDescription
       )
 
+      // GPT-5 models have different parameter restrictions
+      const isGPT5Model = config.model.startsWith('gpt-5')
+      
       const completion = await openai.chat.completions.create({
         model: config.model,
         messages: [
           { role: "system", content: prompt.system },
           { role: "user", content: prompt.user },
         ],
-        max_tokens: config.maxTokens,
-        temperature: config.temperature,
-        top_p: config.topP,
-        frequency_penalty: config.frequencyPenalty,
-        presence_penalty: config.presencePenalty,
-        response_format: { type: "json_object" },
+        ...(isGPT5Model 
+          ? { 
+              max_completion_tokens: config.maxTokens,
+              // GPT-5 models only support default temperature (1)
+              response_format: { type: "json_object" }
+            }
+          : { 
+              max_tokens: config.maxTokens,
+              temperature: config.temperature,
+              top_p: config.topP,
+              frequency_penalty: config.frequencyPenalty,
+              presence_penalty: config.presencePenalty,
+              response_format: { type: "json_object" }
+            }
+        ),
       })
 
       const content = completion.choices[0]?.message?.content
@@ -61,40 +73,55 @@ export class AnalysisService {
       // Parse the JSON response
       const analysisData = JSON.parse(content)
 
+      console.log("🔍 Raw OpenAI Response:")
+      console.log(JSON.stringify(analysisData, null, 2))
+
       const processingTime = Date.now() - startTime
 
-              const analysisReport: AnalysisReport = {
-          id: `analysis_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-          projectId,
-          projectName: request.projectName,
-          projectDescription: request.projectDescription,
-          analysis: {
-            scores: {
-              uniqueness: analysisData.scores?.uniqueness || "5/10 - Average uniqueness",
-              stickiness: analysisData.scores?.stickiness || "5/10 - Average stickiness",
-              growthTrend: analysisData.scores?.growthTrend || "5/10 - Average growth trend",
-              pricingPotential: analysisData.scores?.pricingPotential || "5/10 - Average pricing potential",
-              upsellPotential: analysisData.scores?.upsellPotential || "5/10 - Average upsell potential",
-              customerPurchasingPower: analysisData.scores?.customerPurchasingPower || "5/10 - Average purchasing power",
+      const analysisReport: AnalysisReport = {
+        id: `analysis_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        projectId,
+        projectName: request.projectName,
+        projectDescription: request.projectDescription,
+        analysis: {
+          scores: {
+            uniqueness:
+              analysisData.scores?.uniqueness || "5/10 - Average uniqueness",
+            stickiness:
+              analysisData.scores?.stickiness || "5/10 - Average stickiness",
+            growthTrend:
+              analysisData.scores?.growthTrend || "5/10 - Average growth trend",
+            pricingPotential:
+              analysisData.scores?.pricingPotential ||
+              "5/10 - Average pricing potential",
+            upsellPotential:
+              analysisData.scores?.upsellPotential ||
+              "5/10 - Average upsell potential",
+            customerPurchasingPower:
+              analysisData.scores?.customerPurchasingPower ||
+              "5/10 - Average purchasing power",
+          },
+          improvements: analysisData.improvements || [],
+          coreFeatures: analysisData.coreFeatures || [],
+          recommendedTechStack: analysisData.recommendedTechStack || [],
+          pricingModel: {
+            basicPlan: {
+              price: analysisData.pricingModel?.basicPlan?.price || "$29/month",
+              features: analysisData.pricingModel?.basicPlan?.features || [],
             },
-            improvements: analysisData.improvements || [],
-            coreFeatures: analysisData.coreFeatures || [],
-            recommendedTechStack: analysisData.recommendedTechStack || [],
-            pricingModel: {
-              basicPlan: {
-                price: analysisData.pricingModel?.basicPlan?.price || "$29/month",
-                features: analysisData.pricingModel?.basicPlan?.features || [],
-              },
-              proPlan: {
-                price: analysisData.pricingModel?.proPlan?.price || "$99/month",
-                features: analysisData.pricingModel?.proPlan?.features || [],
-              },
-              enterprisePlan: {
-                price: analysisData.pricingModel?.enterprisePlan?.price || "$299/month",
-                features: analysisData.pricingModel?.enterprisePlan?.features || [],
-              },
+            proPlan: {
+              price: analysisData.pricingModel?.proPlan?.price || "$99/month",
+              features: analysisData.pricingModel?.proPlan?.features || [],
+            },
+            enterprisePlan: {
+              price:
+                analysisData.pricingModel?.enterprisePlan?.price ||
+                "$299/month",
+              features:
+                analysisData.pricingModel?.enterprisePlan?.features || [],
             },
           },
+        },
         metadata: {
           modelUsed: config.model,
           generatedAt: new Date(),
@@ -104,7 +131,7 @@ export class AnalysisService {
         status: "completed",
       }
 
-      return {
+      const response = {
         success: true,
         data: analysisReport,
         usage: {
@@ -113,6 +140,11 @@ export class AnalysisService {
           totalTokens: completion.usage?.total_tokens || 0,
         },
       }
+
+      console.log("📈 Final Analysis Response:")
+      console.log(JSON.stringify(response, null, 2))
+
+      return response
     } catch (error) {
       console.error("Analysis generation failed:", error)
 
