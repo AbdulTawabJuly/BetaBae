@@ -130,7 +130,7 @@ class ModelAvailabilityService {
       const availableModelIds = new Set(response.data.map(model => model.id))
       
       // Intersect with our supported models
-      for (const [modelKey, modelId] of Object.entries(ANALYSIS_MODELS)) {
+      for (const [, modelId] of Object.entries(ANALYSIS_MODELS)) {
         if (availableModelIds.has(modelId)) {
           this.availableModels.add(modelId)
         }

@@ -22,7 +22,7 @@ export default function TypingAnimation({
 }: TypingAnimationProps) {
   const [currentTextIndex, setCurrentTextIndex] = useState(0)
   const [currentCharIndex, setCurrentCharIndex] = useState(0)
-  const [isTyping, setIsTyping] = useState(true)
+  const [isTyping] = useState(true)
 
   useEffect(() => {
     if (!isTyping) return

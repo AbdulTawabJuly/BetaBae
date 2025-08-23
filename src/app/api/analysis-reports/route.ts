@@ -4,12 +4,12 @@
 
 import { NextRequest, NextResponse } from "next/server"
 import { analysisReportService } from "@/lib/services/analysis-report-service"
-import { CreateAnalysisReportRequest } from "@/types/analysis-report"
+import { CreateAnalysisReportRequest, AnalysisReport } from "@/types/analysis-report"
 
 // POST /api/analysis-reports - Create a new analysis report
 export async function POST(
   request: NextRequest
-): Promise<NextResponse<{ success: boolean; data?: any; error?: string }>> {
+): Promise<NextResponse<{ success: boolean; data?: AnalysisReport; error?: string }>> {
   try {
     const body = await request.json()
     
@@ -70,7 +70,7 @@ export async function POST(
 }
 
 // GET /api/analysis-reports - Get all analysis reports (for admin)
-export async function GET(): Promise<NextResponse<{ success: boolean; data?: any[]; error?: string }>> {
+export async function GET(): Promise<NextResponse<{ success: boolean; data?: AnalysisReport[]; error?: string }>> {
   try {
     const result = await analysisReportService.getAllAnalysisReports()
 

@@ -4,13 +4,13 @@
 
 import { openai } from "./client"
 import { createAnalysisPrompt } from "./prompts"
-import { getAnalysisConfig } from "./config"
+import { getAnalysisConfig, COST_ESTIMATES } from "./config"
 import {
   ProjectAnalysisRequest,
   AnalysisReport,
   AnalysisResponse,
 } from "@/types/analysis"
-import { AnalysisModel } from "./client"
+import { AnalysisModel, ANALYSIS_MODELS } from "./client"
 import { modelAvailabilityService } from "./model-availability"
 import { parseOpenAIResponse } from "./utils"
 import { analysisResponseSchema } from "@/lib/validations/analysis"
@@ -18,7 +18,7 @@ import { analysisResponseSchema } from "@/lib/validations/analysis"
 export class AnalysisService {
   private static instance: AnalysisService
 
-  private constructor() {}
+  private constructor() { }
 
   public static getInstance(): AnalysisService {
     if (!AnalysisService.instance) {
@@ -68,7 +68,26 @@ export class AnalysisService {
       }
 
       // Parse the JSON response with robust error handling
-      let analysisData: any
+      interface ParsedAnalysisData {
+        scores?: {
+          uniqueness?: string
+          stickiness?: string
+          growthTrend?: string
+          pricingPotential?: string
+          upsellPotential?: string
+          customerPurchasingPower?: string
+        }
+        improvements?: string[]
+        coreFeatures?: string[]
+        recommendedTechStack?: string[]
+        pricingModel?: {
+          basicPlan?: { price?: string; features?: string[] }
+          proPlan?: { price?: string; features?: string[] }
+          enterprisePlan?: { price?: string; features?: string[] }
+        }
+      }
+
+      let analysisData: ParsedAnalysisData
       try {
         analysisData = parseOpenAIResponse(content)
         console.log("🔍 Raw OpenAI Response:")
@@ -111,12 +130,12 @@ export class AnalysisService {
       if (!validationResult.success) {
         console.error("❌ Zod validation failed:", validationResult.error.errors)
         console.warn("🔄 Attempting to create fallback analysis structure...")
-        
+
         // Create fallback structure for missing fields
         analysisData = {
           scores: analysisData.scores || {
             uniqueness: "5/10 - Unable to assess uniqueness",
-            stickiness: "5/10 - Unable to assess stickiness", 
+            stickiness: "5/10 - Unable to assess stickiness",
             growthTrend: "5/10 - Unable to assess growth trend",
             pricingPotential: "5/10 - Unable to assess pricing potential",
             upsellPotential: "5/10 - Unable to assess upsell potential",
@@ -240,8 +259,9 @@ export class AnalysisService {
   }
 
   estimateCost(model: AnalysisModel, estimatedTokens: number): number {
-    const { COST_ESTIMATES } = require("./config")
-    const costs = COST_ESTIMATES[model]
+    // COST_ESTIMATES is now imported at the top
+    const modelId = ANALYSIS_MODELS[model]
+    const costs = COST_ESTIMATES[modelId]
 
     if (!costs) {
       return 0

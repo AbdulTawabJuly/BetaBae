@@ -1,4 +1,5 @@
 import { ProjectAnalysisRequest, AnalysisResponse } from "@/types/analysis"
+import { AnalysisReport } from "@/types/analysis-report"
 
 const API_BASE_URL = "/api/analysis"
 
@@ -145,12 +146,12 @@ export async function createAnalysisReport(
     projectId: string
     projectName: string
     projectDescription: string
-    analysis: any
-    metadata: any
+    analysis: Record<string, unknown>
+    metadata: Record<string, unknown>
   }
 ): Promise<{
   success: boolean
-  data?: any
+  data?: AnalysisReport
   error?: string
 }> {
   try {

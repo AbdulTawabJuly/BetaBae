@@ -332,7 +332,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                       <div className="space-y-2">
                         <Label
                           htmlFor="project-name"
-                          className="text-sm font-medium"
+                          className="text-sm font-medium block mb-2"
                         >
                           Project Name
                         </Label>
@@ -349,7 +349,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                       <div className="space-y-2">
                         <Label
                           htmlFor="project-description"
-                          className="text-sm font-medium"
+                          className="text-sm font-medium block mb-2"
                         >
                           Project Description
                         </Label>

@@ -41,7 +41,7 @@ export const rateLimiters = {
   perHour: new RateLimiter(100, 60 * 60 * 1000),
 }
 
-export function parseOpenAIResponse(content: string): any {
+export function parseOpenAIResponse(content: string): Record<string, unknown> {
   if (!content || typeof content !== 'string') {
     throw new Error("Invalid content provided for parsing")
   }
@@ -49,14 +49,14 @@ export function parseOpenAIResponse(content: string): any {
   try {
     // Try to parse as JSON first
     return JSON.parse(content)
-  } catch (error) {
+  } catch {
     // If JSON parsing fails, try to extract JSON from the response
     const jsonMatch = content.match(/\{[\s\S]*\}/)
     if (jsonMatch) {
       try {
         return JSON.parse(jsonMatch[0])
-      } catch (e) {
-        console.warn("Failed to parse extracted JSON:", e)
+      } catch {
+        console.warn("Failed to parse extracted JSON")
         throw new Error("Failed to parse OpenAI response as JSON")
       }
     }
