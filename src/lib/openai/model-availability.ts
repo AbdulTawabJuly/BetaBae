@@ -60,6 +60,13 @@ class ModelAvailabilityService {
 
   public async isModelAvailable(model: AnalysisModel): Promise<boolean> {
     await this.ensureModelsChecked()
+    
+    // If cache is still empty after check, assume model is available as fallback
+    if (this.availableModels.size === 0) {
+      console.warn("⚠️ Model cache is empty, assuming model is available as fallback")
+      return true
+    }
+    
     return this.availableModels.has(ANALYSIS_MODELS[model])
   }
 
@@ -93,7 +100,7 @@ class ModelAvailabilityService {
   }
 
   private async ensureModelsChecked(): Promise<void> {
-    if (this.isCacheStale() && !this.isChecking) {
+    if (this.isCacheStale()) {
       await this.checkModels()
     }
   }
