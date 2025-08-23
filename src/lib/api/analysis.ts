@@ -137,3 +137,44 @@ export async function checkAnalysisHealth(): Promise<{
     }
   }
 }
+
+// Create analysis report in database
+export async function createAnalysisReport(
+  reportData: {
+    userId: string
+    projectId: string
+    projectName: string
+    projectDescription: string
+    analysis: any
+    metadata: any
+  }
+): Promise<{
+  success: boolean
+  data?: any
+  error?: string
+}> {
+  try {
+    const response = await fetch("/api/analysis-reports", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(reportData),
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to create analysis report")
+    }
+
+    return data
+  } catch (error) {
+    console.error("Error creating analysis report:", error)
+    return {
+      success: false,
+      error:
+        error instanceof Error ? error.message : "Failed to create analysis report",
+    }
+  }
+}

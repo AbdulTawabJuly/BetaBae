@@ -31,9 +31,8 @@ import FloatingParticles from "@/components/ui/floating-particles"
 import MysticalLogo from "@/components/ui/mystical-logo"
 import GlowText from "@/components/ui/glow-text"
 import { Sparkles } from "lucide-react"
-import { createProject, analyzeProject } from "@/lib/api"
+import { createProject, analyzeProject, createAnalysisReport } from "@/lib/api"
 import { CreateProjectRequest } from "@/types/project"
-import { analysisReportService } from "@/lib/services/analysis-report-service"
 
 interface DashboardLayoutProps {
   children: React.ReactNode
@@ -89,9 +88,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           metadata: result.data.metadata,
         }
 
-        const dbResult = await analysisReportService.createAnalysisReport(
-          reportData
-        )
+        const dbResult = await createAnalysisReport(reportData)
 
         if (dbResult.success) {
           console.log("✅ ANALYSIS REPORT STORED:", {
