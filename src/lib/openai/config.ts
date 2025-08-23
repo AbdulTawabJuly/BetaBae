@@ -1,0 +1,71 @@
+// Configuration for OpenAI API
+import { AnalysisConfig, AnalysisModel } from '@/types/analysis';
+import { ANALYSIS_MODELS } from './client';
+
+export const ANALYSIS_CONFIGS: Record<AnalysisModel, AnalysisConfig> = {
+  GPT_4O: {
+    model: ANALYSIS_MODELS.GPT_4O,
+    maxTokens: 4000,
+    temperature: 0.3,
+    topP: 0.9,
+    frequencyPenalty: 0.1,
+    presencePenalty: 0.1,
+  },
+  GPT_4O_MINI: {
+    model: ANALYSIS_MODELS.GPT_4O_MINI,
+    maxTokens: 4000,
+    temperature: 0.3,
+    topP: 0.9,
+    frequencyPenalty: 0.1,
+    presencePenalty: 0.1,
+  },
+  GPT_4_TURBO: {
+    model: ANALYSIS_MODELS.GPT_4_TURBO,
+    maxTokens: 4000,
+    temperature: 0.3,
+    topP: 0.9,
+    frequencyPenalty: 0.1,
+    presencePenalty: 0.1,
+  },
+  GPT_3_5_TURBO: {
+    model: ANALYSIS_MODELS.GPT_3_5_TURBO,
+    maxTokens: 4000,
+    temperature: 0.3,
+    topP: 0.9,
+    frequencyPenalty: 0.1,
+    presencePenalty: 0.1,
+  },
+};
+
+export const getAnalysisConfig = (model: AnalysisModel = 'GPT_4O'): AnalysisConfig => {
+  return ANALYSIS_CONFIGS[model];
+};
+
+// Rate limiting and retry configuration
+export const RATE_LIMIT_CONFIG = {
+  maxRequestsPerMinute: 10,
+  maxRequestsPerHour: 100,
+  retryAttempts: 3,
+  retryDelayMs: 1000,
+  timeoutMs: 30000,
+};
+
+// Cost estimation (approximate per 1K tokens)
+export const COST_ESTIMATES = {
+  [ANALYSIS_MODELS.GPT_4O]: {
+    input: 0.005, // $0.005 per 1K input tokens
+    output: 0.015, // $0.015 per 1K output tokens
+  },
+  [ANALYSIS_MODELS.GPT_4O_MINI]: {
+    input: 0.00015, // $0.00015 per 1K input tokens
+    output: 0.0006, // $0.0006 per 1K output tokens
+  },
+  [ANALYSIS_MODELS.GPT_4_TURBO]: {
+    input: 0.01, // $0.01 per 1K input tokens
+    output: 0.03, // $0.03 per 1K output tokens
+  },
+  [ANALYSIS_MODELS.GPT_3_5_TURBO]: {
+    input: 0.0005, // $0.0005 per 1K input tokens
+    output: 0.0015, // $0.0015 per 1K output tokens
+  },
+};
