@@ -14,6 +14,10 @@ interface TechStackSectionProps {
   recommendedTechStack?: Record<string, TechStackData>
 }
 
+const capitalizeTechName = (techName: string): string => {
+  return techName.charAt(0).toUpperCase() + techName.slice(1)
+}
+
 export default function TechStackSection({
   recommendedTechStack,
 }: TechStackSectionProps) {
@@ -63,7 +67,16 @@ export default function TechStackSection({
                   <div>
                     <CardTitle className="text-base">
                       <GlowText glowColor={color} intensity="low">
-                        {category.replace(/([A-Z])/g, " $1").trim()}
+                        {category
+                          .replace(/([A-Z])/g, " $1")
+                          .trim()
+                          .split(" ")
+                          .map(
+                            (word) =>
+                              word.charAt(0).toUpperCase() +
+                              word.slice(1).toLowerCase()
+                          )
+                          .join(" ")}
                       </GlowText>
                     </CardTitle>
                   </div>
@@ -100,7 +113,9 @@ export default function TechStackSection({
                               : "bg-blue-400"
                           }`}
                         />
-                        <span className="line-clamp-1">{tech}</span>
+                        <span className="line-clamp-1">
+                          {capitalizeTechName(tech)}
+                        </span>
                       </li>
                     ))}
                   </ul>
