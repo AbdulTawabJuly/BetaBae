@@ -95,8 +95,14 @@ export default function ProjectDetailPage() {
         {/* Overall Score */}
         <OverallScore averageScore={averageScore} />
 
+        {/* Spacing */}
+        <div className="h-8" />
+
         {/* Validation Aspects Grid */}
         <ValidationAspectsGrid validationAspects={validationAspects} />
+
+        {/* Spacing */}
+        <div className="h-8" />
 
         {/* Improvements Section */}
         <ImprovementsSection
@@ -135,10 +141,16 @@ export default function ProjectDetailPage() {
           })()}
         />
 
+        {/* Spacing */}
+        <div className="h-8" />
+
         {/* Core Features Section */}
         <CoreFeaturesSection
           coreFeatures={project?.analysisReport?.coreFeatures}
         />
+
+        {/* Spacing */}
+        <div className="h-8" />
 
         {/* Recommended Tech Stack */}
         <TechStackSection

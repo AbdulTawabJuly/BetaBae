@@ -33,21 +33,24 @@ export default function CoreFeaturesSection({
     {
       key: "mvpEssentials",
       title: "MVP Essentials",
-      description: "Core features required for the product to work and solve the primary user problem",
+      description:
+        "Core features required for the product to work and solve the primary user problem",
       icon: "🎯",
       color: "teal" as const,
     },
     {
       key: "competitiveAdvantages",
       title: "Competitive Advantages",
-      description: "Features that set this SaaS apart from competitors and create unique market positioning",
+      description:
+        "Features that set this SaaS apart from competitors and create unique market positioning",
       icon: "🏆",
       color: "purple" as const,
     },
     {
       key: "userRetention",
       title: "User Retention",
-      description: "Features that keep users engaged, create switching costs, or build habit-forming behaviors",
+      description:
+        "Features that keep users engaged, create switching costs, or build habit-forming behaviors",
       icon: "🔒",
       color: "emerald" as const,
     },
@@ -64,8 +67,10 @@ export default function CoreFeaturesSection({
       {/* Core features categories grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {categories.map((category, index) => {
-          const features = coreFeatures[category.key as keyof CoreFeaturesData] as CoreFeature[]
-          
+          const features = coreFeatures[
+            category.key as keyof CoreFeaturesData
+          ] as CoreFeature[]
+
           if (!features || features.length === 0) {
             return null
           }
@@ -106,7 +111,7 @@ export default function CoreFeaturesSection({
 
               <CardContent className="pt-0">
                 {/* Features list */}
-                <div className="space-y-4">
+                <div className="space-y-8">
                   {features.map((feature, featureIndex) => (
                     <div
                       key={featureIndex}
@@ -116,16 +121,19 @@ export default function CoreFeaturesSection({
                       <h5 className="text-sm font-semibold text-white/90 mb-2">
                         {feature.name}
                       </h5>
-                      
+
                       {/* Feature description */}
                       <p className="text-xs text-muted-foreground/80 mb-2 leading-relaxed">
                         {feature.description}
                       </p>
-                      
+
                       {/* Implementation details */}
                       <div className="bg-muted/20 rounded-md p-2">
                         <p className="text-xs text-muted-foreground/60 font-mono">
-                          <span className="text-emerald-400">Implementation:</span> {feature.implementation}
+                          <span className="text-emerald-400">
+                            Implementation:
+                          </span>{" "}
+                          {feature.implementation}
                         </p>
                       </div>
                     </div>
