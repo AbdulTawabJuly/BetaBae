@@ -3,7 +3,7 @@
 import React from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import GlowText from "@/components/ui/glow-text"
-import { getTechStackColor } from "@/constants/tech-stack"
+
 import { CoreFeature } from "@/types/analysis-report"
 
 interface CoreFeaturesData {
@@ -66,7 +66,7 @@ export default function CoreFeaturesSection({
 
       {/* Core features categories grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {categories.map((category, index) => {
+        {categories.map((category) => {
           const features = coreFeatures[
             category.key as keyof CoreFeaturesData
           ] as CoreFeature[]

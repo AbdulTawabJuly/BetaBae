@@ -1,4 +1,4 @@
-import { Improvement, CoreFeature, CoreFeatures } from "./analysis-report"
+import { Improvement, CoreFeatures } from "./analysis-report"
 
 export interface Project {
   id: string

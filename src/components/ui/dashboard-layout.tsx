@@ -97,7 +97,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       } else {
         return { success: false, error: result.error }
       }
-    } catch (error) {
+    } catch {
       return { success: false, error: "Analysis failed" }
     }
   }

@@ -122,7 +122,7 @@ export default function PricingModelSection({
       {pricingModel.operationalCosts && (
         <div className="mt-8">
           <h4 className="text-xl font-semibold mb-4">
-            <GlowText glowColor="orange" intensity="low">
+            <GlowText glowColor="red" intensity="low">
               Operational Costs
             </GlowText>
           </h4>
@@ -132,7 +132,7 @@ export default function PricingModelSection({
             <Card className="border-2 border-border/50 bg-card/80 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="text-lg">
-                  <GlowText glowColor="orange" intensity="low">
+                  <GlowText glowColor="red" intensity="low">
                     Monthly Cost Breakdown
                   </GlowText>
                 </CardTitle>
@@ -169,7 +169,7 @@ export default function PricingModelSection({
             <Card className="border-2 border-border/50 bg-card/80 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="text-lg">
-                  <GlowText glowColor="orange" intensity="low">
+                  <GlowText glowColor="red" intensity="low">
                     Cost Summary
                   </GlowText>
                 </CardTitle>
