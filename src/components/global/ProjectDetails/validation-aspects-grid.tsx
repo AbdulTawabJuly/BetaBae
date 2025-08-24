@@ -1,0 +1,93 @@
+"use client"
+
+import React from "react"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import GlowText from "@/components/ui/glow-text"
+
+interface ValidationAspect {
+  title: string
+  description: string
+  score: number
+  color: "purple" | "indigo" | "teal" | "emerald" | "blue" | "red"
+  icon: React.ComponentType<{ className?: string }>
+}
+
+interface ValidationAspectsGridProps {
+  validationAspects: ValidationAspect[]
+}
+
+export default function ValidationAspectsGrid({ 
+  validationAspects 
+}: ValidationAspectsGridProps) {
+  return (
+    <div className="mb-8">
+      <h3 className="text-2xl font-bold mb-6">
+        <GlowText glowColor="purple" intensity="medium">
+          Detailed Analysis
+        </GlowText>
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {validationAspects.map((aspect, index) => {
+          const Icon = aspect.icon
+          return (
+            <Card
+              key={index}
+              className="relative overflow-hidden border-2 border-border/50 bg-card/80 backdrop-blur-sm hover:bg-card/95 transition-all duration-500 ease-out group hover:scale-105 cursor-pointer transform-gpu hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] hover:border-purple-500/80"
+            >
+              <CardHeader className="pb-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div
+                      className={`p-3 rounded-lg bg-gradient-to-br ${
+                        aspect.color === "purple"
+                          ? "from-mystic-purple to-mystic-indigo"
+                          : aspect.color === "indigo"
+                          ? "from-mystic-indigo to-mystic-blue"
+                          : aspect.color === "teal"
+                          ? "from-mystic-teal to-mystic-emerald"
+                          : aspect.color === "emerald"
+                          ? "from-mystic-emerald to-mystic-teal"
+                          : "from-mystic-blue to-mystic-indigo"
+                      } group-hover:scale-110 transition-transform duration-300`}
+                    >
+                      <Icon className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-lg">
+                        <GlowText glowColor={aspect.color} intensity="low">
+                          {aspect.title}
+                        </GlowText>
+                      </CardTitle>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-2xl font-bold">
+                      <GlowText glowColor={aspect.color} intensity="medium">
+                        {aspect.score}
+                      </GlowText>
+                    </div>
+                    <div className="text-xs text-muted-foreground">/10</div>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-base text-muted-foreground">
+                  {aspect.description}
+                </CardDescription>
+              </CardContent>
+
+              {/* Hover glow effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-mystic-purple/10 to-mystic-indigo/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+            </Card>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
