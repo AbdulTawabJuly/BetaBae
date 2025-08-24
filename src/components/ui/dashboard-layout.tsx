@@ -66,13 +66,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
     projectId: string
   ): Promise<{ success: boolean; error?: string }> => {
     try {
-      console.log("🚀 TRIGGERING ANALYSIS:", {
-        timestamp: new Date().toISOString(),
-        projectId,
-        projectName,
-        projectDescription: projectDescription.substring(0, 50) + "...",
-      })
-
       const analysisData = {
         projectName,
         projectDescription,
@@ -82,14 +75,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       const result = await analyzeProject(analysisData)
 
       if (result.success && result.data) {
-        console.log("✅ ANALYSIS COMPLETED:", {
-          timestamp: new Date().toISOString(),
-          projectId,
-          success: true,
-        })
-
         // Store analysis report in database
-        console.log("💾 STORING ANALYSIS REPORT IN DATABASE...")
         setCreationStatus("Storing analysis report...")
 
         const reportData = {
@@ -104,26 +90,14 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         const dbResult = await createAnalysisReport(reportData)
 
         if (dbResult.success) {
-          console.log("✅ ANALYSIS REPORT STORED:", {
-            timestamp: new Date().toISOString(),
-            reportId: dbResult.data?.id,
-            projectId,
-          })
           return { success: true }
         } else {
-          console.error("❌ FAILED TO STORE ANALYSIS REPORT:", dbResult.error)
           return { success: false, error: dbResult.error }
         }
       } else {
-        console.error("❌ ANALYSIS FAILED:", {
-          timestamp: new Date().toISOString(),
-          projectId,
-          error: result.error,
-        })
         return { success: false, error: result.error }
       }
     } catch (error) {
-      console.error("❌ Error triggering analysis:", error)
       return { success: false, error: "Analysis failed" }
     }
   }
@@ -142,16 +116,8 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         }
 
         const response = await createProject(projectData)
-        console.log("🆕 NEW PROJECT CREATED:", {
-          timestamp: new Date().toISOString(),
-          projectId: response.data?.id,
-          projectName: projectData.name,
-          success: response.success,
-        })
-
         if (response.data) {
           // Wait for both project creation AND analysis completion
-          console.log("🔄 WAITING FOR ANALYSIS COMPLETION...")
           setCreationStatus("Generating AI analysis...")
 
           const analysisResult = await triggerAnalysis(
@@ -161,7 +127,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           )
 
           if (analysisResult.success) {
-            console.log("✅ BOTH PROJECT AND ANALYSIS COMPLETED SUCCESSFULLY!")
             setShowLoader(false)
             setShowSuccess(true)
             setCreationStatus("Complete! Redirecting...")
@@ -180,7 +145,6 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               }
             }, 5000) // 3 seconds for success animation
           } else {
-            console.error("❌ ANALYSIS FAILED:", analysisResult.error)
             setCreationStatus("Analysis failed. Please try again.")
             // Don't navigate if analysis failed
             // You could show an error message to the user here

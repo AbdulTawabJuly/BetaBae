@@ -27,14 +27,10 @@ export default function ValidationAspectsGrid({
 }: ValidationAspectsGridProps) {
   const [animatedScores, setAnimatedScores] = useState<number[]>([])
 
-  console.log("🔧 validationAspects called with:", validationAspects)
-  console.log("🔧 animatedScores:", animatedScores)
-
   // Animate the progress bars on mount
   useEffect(() => {
     const timer = setTimeout(() => {
       const scores = validationAspects.map((aspect) => aspect.score)
-      console.log("🔧 Setting animated scores:", scores)
       setAnimatedScores(scores)
     }, 300) // Start animation after 300ms
 
