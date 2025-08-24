@@ -19,6 +19,7 @@ import { calculateAverageScore } from "@/lib/utils/analysis"
 import { transformStringImprovementsToStructured } from "@/lib/utils/analysis"
 import TechStackSection from "@/components/global/ProjectDetails/tech-stack-section"
 import ImprovementsSection from "@/components/global/ProjectDetails/improvements-section"
+import CoreFeaturesSection from "@/components/global/ProjectDetails/core-features-section"
 import { Improvement } from "@/types/analysis-report"
 
 export default function ProjectDetailPage() {
@@ -173,6 +174,11 @@ export default function ProjectDetailPage() {
             }
             return []
           })()}
+        />
+
+        {/* Core Features Section */}
+        <CoreFeaturesSection
+          coreFeatures={project?.analysisReport?.coreFeatures}
         />
 
         {/* Recommended Tech Stack */}
