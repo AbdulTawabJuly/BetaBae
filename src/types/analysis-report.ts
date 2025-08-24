@@ -20,7 +20,7 @@ export interface AnalysisReport {
   // Analysis arrays
   improvements: string[]
   coreFeatures: string[]
-  recommendedTechStack: string[]
+  recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
   
   // Pricing model
   pricingModel: {
@@ -66,7 +66,7 @@ export interface CreateAnalysisReportRequest {
     }
     improvements: string[]
     coreFeatures: string[]
-    recommendedTechStack: string[]
+    recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
     pricingModel: {
       basicPlan: { name: string; price: string; features: string[] }
       proPlan: { name: string; price: string; features: string[] }

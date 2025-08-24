@@ -36,7 +36,7 @@ export interface AnalysisReport {
   // Analysis arrays
   improvements: string[]
   coreFeatures: string[]
-  recommendedTechStack: string[]
+  recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
 
   // Pricing model
   pricingModel: PricingModel
