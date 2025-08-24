@@ -28,7 +28,11 @@ Your output must always follow this strict JSON format:
     "upsellOpportunities": ["Additional service or feature that creates natural upgrade paths", "Advanced functionality that appeals to power users or enterprises"],
     "buyingPowerAlignment": ["Feature that addresses budget constraints or ROI concerns of target customers", "Cost-saving benefit that makes the investment more attractive"]
   },
-  "coreFeatures": ["Core feature 1", "Core feature 2", "Core feature 3"],
+  "coreFeatures": {
+    "mvpEssentials": ["Essential feature that must be present for the product to function and deliver core value", "Minimum viable feature that users absolutely need to solve their primary problem", "Critical functionality without which the product concept fails"],
+    "competitiveAdvantages": ["Feature that differentiates this SaaS from competitors and creates unique value", "Capability that gives this product an edge over existing market solutions"],
+    "userRetention": ["Feature that increases user engagement and reduces churn", "Functionality that creates habit-forming usage patterns or switching costs"]
+  },
   "recommendedTechStack": {
     "frontend": {
       "suggestions": ["Technology 1", "Technology 2"],
@@ -238,7 +242,13 @@ Your output must always follow this strict JSON format:
 Guidelines for analysis:
 - All scores must include both a numeric rating (1-10) AND a short justification (1 sentence). 
 - Be objective but constructive. Even weak ideas should receive actionable improvement advice. 
-- Core features must be based on the actual SaaS description and what is essential for an MVP. 
+- Core features must be strategically categorized based on their role in the MVP and business success:
+  * mvpEssentials: Features absolutely required for the product to work and solve the primary user problem - without these, the product has no value proposition
+  * competitiveAdvantages: Features that set this SaaS apart from competitors and create unique market positioning - these justify why users would choose this over alternatives
+  * userRetention: Features that keep users engaged, create switching costs, or build habit-forming behaviors - these drive long-term business success and reduce churn
+- Each category should contain 2-3 specific, actionable features that directly serve that strategic purpose
+- Focus on features that can realistically be built in an MVP timeline while still achieving their strategic goals
+- Avoid feature bloat - every suggested feature should have a clear strategic justification within one of the three categories 
 - IMPROVEMENTS ANALYSIS: Analyze the competitive landscape and identify gaps, weaknesses, or opportunities that the SaaS idea could exploit. ONLY generate improvements for validation scores that are below 6, OR if you identify a major competitive opportunity that could significantly boost any score. Each improvement category should directly address how to boost that specific validation score:
   * uniquenessBoosts: Only include if uniqueness score is below 6, or if there's a major competitive gap that could dramatically improve uniqueness
   * stickinessEnhancers: Only include if stickiness score is below 6, or if there's a major opportunity to create switching costs that competitors lack
