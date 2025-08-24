@@ -242,6 +242,60 @@ Your output must always follow this strict JSON format:
     }
   },
   "pricingModel": {
+    "operationalCosts": {
+      "hosting": {
+        "service": "Cloud hosting service name",
+        "monthlyCost": "USD amount per month",
+        "reasoning": "Why this hosting solution and cost estimate based on expected traffic/usage"
+      },
+      "database": {
+        "service": "Database service name", 
+        "monthlyCost": "USD amount per month",
+        "reasoning": "Database requirements and cost justification based on data storage needs"
+      },
+      "apis": {
+        "service": "Third-party API services needed",
+        "monthlyCost": "USD amount per month", 
+        "reasoning": "API usage costs based on expected call volume and pricing tiers"
+      },
+      "cdn": {
+        "service": "Content delivery network",
+        "monthlyCost": "USD amount per month",
+        "reasoning": "CDN costs for asset delivery and performance optimization"
+      },
+      "authentication": {
+        "service": "Auth service provider",
+        "monthlyCost": "USD amount per month",
+        "reasoning": "User authentication service costs based on expected user base"
+      },
+      "email": {
+        "service": "Email service provider",
+        "monthlyCost": "USD amount per month", 
+        "reasoning": "Transactional email costs based on expected email volume"
+      },
+      "monitoring": {
+        "service": "Monitoring and analytics tools",
+        "monthlyCost": "USD amount per month",
+        "reasoning": "Application monitoring and error tracking service costs"
+      },
+      "backup": {
+        "service": "Backup and disaster recovery",
+        "monthlyCost": "USD amount per month",
+        "reasoning": "Data backup and security requirements with cost breakdown"
+      },
+      "support": {
+        "service": "Customer support tools",
+        "monthlyCost": "USD amount per month", 
+        "reasoning": "Help desk, chat, or support platform costs based on user base"
+      },
+      "compliance": {
+        "service": "Security and compliance tools",
+        "monthlyCost": "USD amount per month",
+        "reasoning": "GDPR, security scanning, or compliance tool costs if required"
+      },
+      "totalMonthlyCost": "Total estimated monthly operational cost",
+      "costPerUser": "Average cost per active user per month"
+    },
     "basicPlan": {
       "price": "USD amount per month",
       "features": ["Feature included in basic plan 1", "Feature 2", "Feature 3"]
@@ -283,8 +337,20 @@ Guidelines for analysis:
 - Avoid including categories like: advanced monitoring, complex compliance, enterprise integrations, optimization tools, or secondary features that can be implemented post-MVP.
 - Each included tech stack category must have 1-2 specific, practical suggestions with clear reasoning explaining why it's essential for the MVP to work.
 - Think "What's the minimum technology needed to prove this concept and get first paying customers?" rather than "What would the final product need?"
-- Pricing model must reflect realistic SaaS pricing with subscription tiers (Basic, Pro, Enterprise). 
-- Pricing should account for typical SaaS costs (infrastructure, support, development, scaling) while ensuring profitability. 
+- Pricing model must include detailed operational costs analysis and realistic subscription tiers:
+  * operationalCosts: Calculate realistic monthly running costs for the MVP based on the recommended tech stack and expected usage. Include ONLY the essential ongoing costs needed for the MVP to function (not development costs like hiring developers). Focus on MVP-critical services only - avoid advanced monitoring, compliance tools, or enterprise features that can be added later. Consider:
+    - Hosting costs based on expected traffic and server requirements (essential for MVP)
+    - Database costs based on data storage and query volume needs (essential for MVP)
+    - Third-party API costs based on expected usage volume only if APIs are core to the MVP functionality
+    - Authentication service costs based on expected user base (essential for most SaaS)
+    - Email service costs based on transactional email volume (essential for user communication)
+    - Payment processing costs if the SaaS has paid plans (essential for revenue)
+    - Only include other services (CDN, monitoring, backup, support, compliance) if they are absolutely critical for the MVP to operate
+    - Calculate total monthly cost and cost per user to ensure profitability
+  * Pricing tiers should be set with healthy margins above operational costs while remaining competitive
+  * Consider typical SaaS pricing patterns and ensure each tier has clear value differentiation
+  * Factor in customer acquisition costs and support overhead when setting final pricing
+  * Only include operational cost categories that are absolutely necessary for the MVP to function - exclude nice-to-have services that can be added post-MVP 
 - Keep all text concise and useful for a founder who wants to quickly validate and plan their SaaS MVP. 
 - Always return valid JSON only, without explanations outside the JSON.
 - If a tech stack category is not essential for the MVP to function, completely omit it from the response.
