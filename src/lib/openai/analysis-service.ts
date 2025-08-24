@@ -79,7 +79,7 @@ export class AnalysisService {
         }
         improvements?: string[]
         coreFeatures?: string[]
-        recommendedTechStack?: string[]
+        recommendedTechStack?: Record<string, { suggestions: string[]; reasoning: string }>
         pricingModel?: {
           basicPlan?: { price?: string; features?: string[] }
           proPlan?: { price?: string; features?: string[] }
@@ -143,7 +143,7 @@ export class AnalysisService {
           },
           improvements: analysisData.improvements || ["Unable to generate improvements due to response format issues"],
           coreFeatures: analysisData.coreFeatures || ["Unable to generate features due to response format issues"],
-          recommendedTechStack: analysisData.recommendedTechStack || ["Unable to generate tech stack due to response format issues"],
+          recommendedTechStack: analysisData.recommendedTechStack || { frontend: { suggestions: ["Unable to generate"], reasoning: "Response format issue" } },
           pricingModel: analysisData.pricingModel || {
             basicPlan: { price: "$29/month", features: ["Basic features"] },
             proPlan: { price: "$99/month", features: ["Pro features"] },
@@ -179,7 +179,7 @@ export class AnalysisService {
           },
           improvements: analysisData.improvements || [],
           coreFeatures: analysisData.coreFeatures || [],
-          recommendedTechStack: analysisData.recommendedTechStack || [],
+          recommendedTechStack: analysisData.recommendedTechStack || { frontend: { suggestions: ["Unable to generate"], reasoning: "Response format issue" } },
           pricingModel: {
             basicPlan: {
               price: analysisData.pricingModel?.basicPlan?.price || "$29/month",

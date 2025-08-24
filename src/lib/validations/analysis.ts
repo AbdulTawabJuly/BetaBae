@@ -42,7 +42,10 @@ export const analysisResponseSchema = z.object({
         }),
         improvements: z.array(z.string()),
         coreFeatures: z.array(z.string()),
-        recommendedTechStack: z.array(z.string()),
+        recommendedTechStack: z.record(z.object({
+          suggestions: z.array(z.string()),
+          reasoning: z.string(),
+        })),
         pricingModel: z.object({
           basicPlan: z.object({
             price: z.string(),
