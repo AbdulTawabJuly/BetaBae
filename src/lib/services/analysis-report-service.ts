@@ -47,12 +47,12 @@ export class AnalysisReportService {
           customerPurchasingPowerScore: request.analysis.scores.customerPurchasingPower,
           
           // Analysis arrays (stored as JSON)
-          improvements: request.analysis.improvements,
-          coreFeatures: request.analysis.coreFeatures,
-          recommendedTechStack: request.analysis.recommendedTechStack,
+          improvements: JSON.parse(JSON.stringify(request.analysis.improvements)),
+          coreFeatures: JSON.parse(JSON.stringify(request.analysis.coreFeatures)),
+          recommendedTechStack: JSON.parse(JSON.stringify(request.analysis.recommendedTechStack)),
           
           // Pricing model (stored as JSON)
-          pricingModel: request.analysis.pricingModel,
+          pricingModel: JSON.parse(JSON.stringify(request.analysis.pricingModel)),
           
           // Metadata
           modelUsed: request.metadata.modelUsed,

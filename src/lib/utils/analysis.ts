@@ -39,7 +39,7 @@ export function transformStringImprovementsToStructured(
   // Handle the new object structure from AI
   if (typeof improvements === 'object' && !Array.isArray(improvements)) {
     const result: Improvement[] = []
-    
+
     Object.entries(improvements).forEach(([category, improvementList]) => {
       if (Array.isArray(improvementList)) {
         improvementList.forEach((improvement, index) => {
@@ -56,7 +56,7 @@ export function transformStringImprovementsToStructured(
         })
       }
     })
-    
+
     return result
   }
 
@@ -103,7 +103,7 @@ function mapCategoryKey(category: string): Improvement['category'] {
 
 function getCategoryFromImprovement(improvement: string): Improvement['category'] {
   const lowerImprovement = improvement.toLowerCase()
-  
+
   if (lowerImprovement.includes('feature') || lowerImprovement.includes('product') || lowerImprovement.includes('functionality')) {
     return 'feature'
   } else if (lowerImprovement.includes('technical') || lowerImprovement.includes('technology') || lowerImprovement.includes('architecture')) {
@@ -117,44 +117,8 @@ function getCategoryFromImprovement(improvement: string): Improvement['category'
   } else if (lowerImprovement.includes('pricing') || lowerImprovement.includes('revenue') || lowerImprovement.includes('monetization')) {
     return 'monetization'
   }
-  
+
   return 'feature' // default
 }
 
-function getPriorityFromImprovement(improvement: string): Improvement['priority'] {
-  const lowerImprovement = improvement.toLowerCase()
-  
-  if (lowerImprovement.includes('critical') || lowerImprovement.includes('urgent') || lowerImprovement.includes('immediate')) {
-    return 'critical'
-  } else if (lowerImprovement.includes('high') || lowerImprovement.includes('important') || lowerImprovement.includes('key')) {
-    return 'high'
-  } else if (lowerImprovement.includes('medium') || lowerImprovement.includes('moderate')) {
-    return 'medium'
-  }
-  
-  return 'medium' // default
-}
 
-function getImpactFromImprovement(improvement: string): Improvement['impact'] {
-  const lowerImprovement = improvement.toLowerCase()
-  
-  if (lowerImprovement.includes('significant') || lowerImprovement.includes('major') || lowerImprovement.includes('transform')) {
-    return 'high'
-  } else if (lowerImprovement.includes('moderate') || lowerImprovement.includes('noticeable')) {
-    return 'medium'
-  }
-  
-  return 'medium' // default
-}
-
-function getEffortFromImprovement(improvement: string): Improvement['effort'] {
-  const lowerImprovement = improvement.toLowerCase()
-  
-  if (lowerImprovement.includes('simple') || lowerImprovement.includes('quick') || lowerImprovement.includes('easy')) {
-    return 'low'
-  } else if (lowerImprovement.includes('complex') || lowerImprovement.includes('difficult') || lowerImprovement.includes('challenging')) {
-    return 'high'
-  }
-  
-  return 'medium' // default
-}
