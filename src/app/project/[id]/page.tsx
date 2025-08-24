@@ -1,9 +1,8 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import { useParams, useRouter } from "next/navigation"
+import { useParams } from "next/navigation"
 import { Calendar, FileText } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -15,6 +14,8 @@ import MysticBackground from "@/components/ui/mystic-background"
 import FloatingParticles from "@/components/ui/floating-particles"
 import GlowText from "@/components/ui/glow-text"
 import ProjectNavbar from "@/components/global/Navbar/project-navbar"
+import ProjectLoading from "@/components/global/LoadingStates/project-loading"
+import ProjectError from "@/components/global/ErrorStates/project-error"
 import { getProject } from "@/lib/api/projects"
 import { getAnalysisReportByProjectId } from "@/lib/api/analysis"
 import { ProjectWithAnalysis } from "@/types/project"
@@ -25,7 +26,6 @@ import { getTechStackItems } from "@/constants/tech-stack"
 
 export default function ProjectDetailPage() {
   const params = useParams()
-  const router = useRouter()
   const [project, setProject] = useState<ProjectWithAnalysis | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -93,68 +93,11 @@ export default function ProjectDetailPage() {
   )
 
   if (isLoading) {
-    return (
-      <div className="min-h-screen relative overflow-hidden">
-        <MysticBackground />
-        <FloatingParticles />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center z-10">
-            <div className="relative mb-6 flex justify-center items-center">
-              <div className="relative w-20 h-20 rounded-full border-4 border-purple-500/30 border-t-purple-400 animate-spin"></div>
-            </div>
-            <div className="space-y-2">
-              <p className="text-xl font-semibold text-white">
-                <GlowText glowColor="purple" intensity="medium">
-                  Loading Project
-                </GlowText>
-              </p>
-              <p className="text-muted-foreground/70 text-sm">
-                Gathering mystical insights...
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    )
+    return <ProjectLoading />
   }
 
   if (error || !project) {
-    return (
-      <div className="min-h-screen relative overflow-hidden">
-        <MysticBackground />
-        <FloatingParticles />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center z-10 max-w-md mx-auto p-8">
-            <div className="relative mb-8">
-              {/* Glow effect behind icon */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500/20 to-indigo-500/20 blur-2xl animate-pulse"></div>
-              <div className="relative">
-                <FileText className="h-24 w-24 mx-auto text-purple-400/60" />
-              </div>
-            </div>
-
-            <div className="space-y-4 mb-8">
-              <h3 className="text-3xl font-bold">
-                <GlowText glowColor="purple" intensity="medium">
-                  Project Not Found
-                </GlowText>
-              </h3>
-              <p className="text-muted-foreground/80 text-lg leading-relaxed">
-                {error ||
-                  "The mystical project you seek has vanished into the digital ether."}
-              </p>
-            </div>
-
-            <Button
-              onClick={() => router.push("/home")}
-              className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-3 text-lg font-semibold shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-all duration-300 transform hover:scale-105"
-            >
-              Return to Projects
-            </Button>
-          </div>
-        </div>
-      </div>
-    )
+    return <ProjectError error={error} />
   }
 
   const IconComponent = getProjectIcon(project!.id)
