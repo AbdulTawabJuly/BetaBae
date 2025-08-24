@@ -11,19 +11,20 @@ import {
   Cpu,
   Layers,
   Palette,
+  LucideIcon,
 } from "lucide-react"
 
 export interface TechStackItem {
   name: string
-  icon: any
+  icon: LucideIcon
   category: string
   color: "purple" | "indigo" | "teal" | "emerald" | "blue" | "red"
 }
 
 // Map common tech stack items to icons
-export const getTechStackIcon = (techName: string): any => {
+export const getTechStackIcon = (techName: string): LucideIcon => {
   const lowerTech = techName.toLowerCase()
-  
+
   if (lowerTech.includes('react') || lowerTech.includes('next') || lowerTech.includes('vue') || lowerTech.includes('angular')) {
     return Code
   }
@@ -57,7 +58,7 @@ export const getTechStackIcon = (techName: string): any => {
   if (lowerTech.includes('cache') || lowerTech.includes('cdn') || lowerTech.includes('performance')) {
     return Zap
   }
-  
+
   return Monitor
 }
 
@@ -73,7 +74,7 @@ export const getTechStackItems = (techStack: Record<string, { suggestions: strin
   if (typeof techStack === 'object' && !Array.isArray(techStack)) {
     const items: TechStackItem[] = []
     let index = 0
-    
+
     Object.entries(techStack).forEach(([category, data]) => {
       data.suggestions.forEach((tech) => {
         items.push({
@@ -84,10 +85,10 @@ export const getTechStackItems = (techStack: Record<string, { suggestions: strin
         })
       })
     })
-    
+
     return items
   }
-  
+
   // Handle old string array structure (fallback)
   return (techStack as string[]).map((tech, index) => ({
     name: tech,
@@ -99,7 +100,7 @@ export const getTechStackItems = (techStack: Record<string, { suggestions: strin
 
 const getTechCategory = (techName: string): string => {
   const lowerTech = techName.toLowerCase()
-  
+
   if (lowerTech.includes('react') || lowerTech.includes('next') || lowerTech.includes('vue') || lowerTech.includes('angular') || lowerTech.includes('html') || lowerTech.includes('css')) {
     return "Frontend"
   }
@@ -133,6 +134,6 @@ const getTechCategory = (techName: string): string => {
   if (lowerTech.includes('n8n') || lowerTech.includes('airbyte') || lowerTech.includes('zapier') || lowerTech.includes('integrations')) {
     return "Integrations"
   }
-  
+
   return "Other"
 }
