@@ -8,7 +8,7 @@ import { ANALYSIS_MODELS, AnalysisModel } from "./client"
 export const ANALYSIS_CONFIGS: Record<AnalysisModel, AnalysisConfig> = {
   GPT_5: {
     model: ANALYSIS_MODELS.GPT_5,
-    maxTokens: 4000,
+    maxTokens: 8000,
     temperature: 0.3,
     topP: 0.9,
     frequencyPenalty: 0.1,
