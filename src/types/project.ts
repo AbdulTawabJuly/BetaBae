@@ -1,3 +1,5 @@
+import { Improvement } from "./analysis-report"
+
 export interface Project {
   id: string
   name: string
@@ -34,7 +36,7 @@ export interface AnalysisReport {
   customerPurchasingPowerScore: string
 
   // Analysis arrays
-  improvements: string[]
+  improvements: Improvement[] | Record<string, string[]>
   coreFeatures: string[]
   recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
 
