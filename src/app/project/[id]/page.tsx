@@ -51,9 +51,12 @@ export default function ProjectDetailPage() {
           // Console log pricing model data
           if (projectWithAnalysis.analysisReport?.pricingModel) {
             console.log("💰 Pricing Model:", projectWithAnalysis.analysisReport.pricingModel)
+            console.log("🔍 Pricing Model Keys:", Object.keys(projectWithAnalysis.analysisReport.pricingModel))
             
             if (projectWithAnalysis.analysisReport.pricingModel.operationalCosts) {
               console.log("🏭 Operational Costs:", projectWithAnalysis.analysisReport.pricingModel.operationalCosts)
+            } else {
+              console.log("⚠️ No operational costs found in pricing model")
             }
             
             console.log("📋 Basic Plan:", projectWithAnalysis.analysisReport.pricingModel.basicPlan)
