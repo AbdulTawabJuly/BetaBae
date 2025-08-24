@@ -21,6 +21,18 @@ export interface Improvement {
   reasoning: string
 }
 
+export interface CoreFeature {
+  name: string
+  description: string
+  implementation: string
+}
+
+export interface CoreFeatures {
+  mvpEssentials: CoreFeature[]
+  competitiveAdvantages: CoreFeature[]
+  userRetention: CoreFeature[]
+}
+
 export interface AnalysisReport {
   id: string
   userId: string
@@ -38,7 +50,7 @@ export interface AnalysisReport {
 
   // Analysis arrays
   improvements: Improvement[] | Record<string, string[]>
-  coreFeatures: string[]
+  coreFeatures: CoreFeatures | string[]
   recommendedTechStack: Record<
     string,
     { suggestions: string[]; reasoning: string }
