@@ -18,7 +18,7 @@ import { analysisResponseSchema } from "@/lib/validations/analysis"
 export class AnalysisService {
   private static instance: AnalysisService
 
-  private constructor() { }
+  private constructor() {}
 
   public static getInstance(): AnalysisService {
     if (!AnalysisService.instance) {
@@ -38,7 +38,9 @@ export class AnalysisService {
       const config = getAnalysisConfig(model)
 
       // Check model availability
-      const isModelAvailable = await modelAvailabilityService.isModelAvailable(model)
+      const isModelAvailable = await modelAvailabilityService.isModelAvailable(
+        model
+      )
       if (!isModelAvailable) {
         return {
           success: false,
@@ -79,7 +81,10 @@ export class AnalysisService {
         }
         improvements?: string[]
         coreFeatures?: string[]
-        recommendedTechStack?: Record<string, { suggestions: string[]; reasoning: string }>
+        recommendedTechStack?: Record<
+          string,
+          { suggestions: string[]; reasoning: string }
+        >
         pricingModel?: {
           basicPlan?: { price?: string; features?: string[] }
           proPlan?: { price?: string; features?: string[] }
@@ -96,12 +101,13 @@ export class AnalysisService {
         console.error("❌ JSON parsing failed:", parseError)
         return {
           success: false,
-          error: "Failed to parse OpenAI response. The model returned invalid JSON.",
+          error:
+            "Failed to parse OpenAI response. The model returned invalid JSON.",
         }
       }
 
       // Validate the parsed data structure
-      if (!analysisData || typeof analysisData !== 'object') {
+      if (!analysisData || typeof analysisData !== "object") {
         return {
           success: false,
           error: "OpenAI response is not a valid object. Please try again.",
@@ -128,7 +134,10 @@ export class AnalysisService {
       })
 
       if (!validationResult.success) {
-        console.error("❌ Zod validation failed:", validationResult.error.errors)
+        console.error(
+          "❌ Zod validation failed:",
+          validationResult.error.errors
+        )
         console.warn("🔄 Attempting to create fallback analysis structure...")
 
         // Create fallback structure for missing fields
@@ -141,13 +150,25 @@ export class AnalysisService {
             upsellPotential: "5/10 - Unable to assess upsell potential",
             customerPurchasingPower: "5/10 - Unable to assess purchasing power",
           },
-          improvements: analysisData.improvements || ["Unable to generate improvements due to response format issues"],
-          coreFeatures: analysisData.coreFeatures || ["Unable to generate features due to response format issues"],
-          recommendedTechStack: analysisData.recommendedTechStack || { frontend: { suggestions: ["Unable to generate"], reasoning: "Response format issue" } },
+          improvements: analysisData.improvements || [
+            "Unable to generate improvements due to response format issues",
+          ],
+          coreFeatures: analysisData.coreFeatures || [
+            "Unable to generate features due to response format issues",
+          ],
+          recommendedTechStack: analysisData.recommendedTechStack || {
+            frontend: {
+              suggestions: ["Unable to generate"],
+              reasoning: "Response format issue",
+            },
+          },
           pricingModel: analysisData.pricingModel || {
             basicPlan: { price: "$29/month", features: ["Basic features"] },
             proPlan: { price: "$99/month", features: ["Pro features"] },
-            enterprisePlan: { price: "$299/month", features: ["Enterprise features"] },
+            enterprisePlan: {
+              price: "$299/month",
+              features: ["Enterprise features"],
+            },
           },
         }
       }
@@ -179,7 +200,12 @@ export class AnalysisService {
           },
           improvements: analysisData.improvements || [],
           coreFeatures: analysisData.coreFeatures || [],
-          recommendedTechStack: analysisData.recommendedTechStack || { frontend: { suggestions: ["Unable to generate"], reasoning: "Response format issue" } },
+          recommendedTechStack: analysisData.recommendedTechStack || {
+            frontend: {
+              suggestions: ["Unable to generate"],
+              reasoning: "Response format issue",
+            },
+          },
           pricingModel: {
             basicPlan: {
               price: analysisData.pricingModel?.basicPlan?.price || "$29/month",

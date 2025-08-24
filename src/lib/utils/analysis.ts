@@ -37,7 +37,7 @@ export function transformStringImprovementsToStructured(
   }
 
   // Handle the new object structure from AI
-  if (typeof improvements === 'object' && !Array.isArray(improvements)) {
+  if (typeof improvements === "object" && !Array.isArray(improvements)) {
     const result: Improvement[] = []
 
     Object.entries(improvements).forEach(([category, improvementList]) => {
@@ -48,10 +48,12 @@ export function transformStringImprovementsToStructured(
             title: getTitleFromCategory(category),
             description: improvement,
             category: mapCategoryKey(category),
-            priority: 'medium', // Default priority
-            impact: 'medium', // Default impact
-            effort: 'medium', // Default effort
-            reasoning: `This improvement addresses ${category.replace(/([A-Z])/g, ' $1').toLowerCase()} to enhance the project's success.`,
+            priority: "medium", // Default priority
+            impact: "medium", // Default impact
+            effort: "medium", // Default effort
+            reasoning: `This improvement addresses ${category
+              .replace(/([A-Z])/g, " $1")
+              .toLowerCase()} to enhance the project's success.`,
           })
         })
       }
@@ -64,12 +66,12 @@ export function transformStringImprovementsToStructured(
   if (Array.isArray(improvements)) {
     return improvements.map((improvement, index) => ({
       id: `improvement-${index}`,
-      title: improvement.split('.')[0] || improvement.substring(0, 50) + '...',
+      title: improvement.split(".")[0] || improvement.substring(0, 50) + "...",
       description: improvement,
       category: getCategoryFromImprovement(improvement),
-      priority: 'medium',
-      impact: 'medium',
-      effort: 'medium',
+      priority: "medium",
+      impact: "medium",
+      effort: "medium",
       reasoning: `This improvement addresses key areas for enhancing the project's success and market positioning.`,
     }))
   }
@@ -79,46 +81,70 @@ export function transformStringImprovementsToStructured(
 
 function getTitleFromCategory(category: string): string {
   const titles: Record<string, string> = {
-    'uniquenessBoosts': 'Uniqueness & Differentiation',
-    'stickinessEnhancers': 'User Retention & Engagement',
-    'growthAccelerators': 'Growth & Market Expansion',
-    'pricingOptimizers': 'Pricing & Value Optimization',
-    'upsellOpportunities': 'Upsell & Revenue Growth',
-    'buyingPowerAlignment': 'Customer Budget Alignment'
+    uniquenessBoosts: "Uniqueness & Differentiation",
+    stickinessEnhancers: "User Retention & Engagement",
+    growthAccelerators: "Growth & Market Expansion",
+    pricingOptimizers: "Pricing & Value Optimization",
+    upsellOpportunities: "Upsell & Revenue Growth",
+    buyingPowerAlignment: "Customer Budget Alignment",
   }
-  return titles[category] || category.replace(/([A-Z])/g, ' $1').trim()
+  return titles[category] || category.replace(/([A-Z])/g, " $1").trim()
 }
 
-function mapCategoryKey(category: string): Improvement['category'] {
-  const categoryMap: Record<string, Improvement['category']> = {
-    'uniquenessBoosts': 'feature',
-    'stickinessEnhancers': 'user-experience',
-    'growthAccelerators': 'marketing',
-    'pricingOptimizers': 'monetization',
-    'upsellOpportunities': 'business',
-    'buyingPowerAlignment': 'business'
+function mapCategoryKey(category: string): Improvement["category"] {
+  const categoryMap: Record<string, Improvement["category"]> = {
+    uniquenessBoosts: "feature",
+    stickinessEnhancers: "user-experience",
+    growthAccelerators: "marketing",
+    pricingOptimizers: "monetization",
+    upsellOpportunities: "business",
+    buyingPowerAlignment: "business",
   }
-  return categoryMap[category] || 'feature'
+  return categoryMap[category] || "feature"
 }
 
-function getCategoryFromImprovement(improvement: string): Improvement['category'] {
+function getCategoryFromImprovement(
+  improvement: string
+): Improvement["category"] {
   const lowerImprovement = improvement.toLowerCase()
 
-  if (lowerImprovement.includes('feature') || lowerImprovement.includes('product') || lowerImprovement.includes('functionality')) {
-    return 'feature'
-  } else if (lowerImprovement.includes('technical') || lowerImprovement.includes('technology') || lowerImprovement.includes('architecture')) {
-    return 'technical'
-  } else if (lowerImprovement.includes('business') || lowerImprovement.includes('market') || lowerImprovement.includes('strategy')) {
-    return 'business'
-  } else if (lowerImprovement.includes('user') || lowerImprovement.includes('experience') || lowerImprovement.includes('interface')) {
-    return 'user-experience'
-  } else if (lowerImprovement.includes('marketing') || lowerImprovement.includes('growth') || lowerImprovement.includes('acquisition')) {
-    return 'marketing'
-  } else if (lowerImprovement.includes('pricing') || lowerImprovement.includes('revenue') || lowerImprovement.includes('monetization')) {
-    return 'monetization'
+  if (
+    lowerImprovement.includes("feature") ||
+    lowerImprovement.includes("product") ||
+    lowerImprovement.includes("functionality")
+  ) {
+    return "feature"
+  } else if (
+    lowerImprovement.includes("technical") ||
+    lowerImprovement.includes("technology") ||
+    lowerImprovement.includes("architecture")
+  ) {
+    return "technical"
+  } else if (
+    lowerImprovement.includes("business") ||
+    lowerImprovement.includes("market") ||
+    lowerImprovement.includes("strategy")
+  ) {
+    return "business"
+  } else if (
+    lowerImprovement.includes("user") ||
+    lowerImprovement.includes("experience") ||
+    lowerImprovement.includes("interface")
+  ) {
+    return "user-experience"
+  } else if (
+    lowerImprovement.includes("marketing") ||
+    lowerImprovement.includes("growth") ||
+    lowerImprovement.includes("acquisition")
+  ) {
+    return "marketing"
+  } else if (
+    lowerImprovement.includes("pricing") ||
+    lowerImprovement.includes("revenue") ||
+    lowerImprovement.includes("monetization")
+  ) {
+    return "monetization"
   }
 
-  return 'feature' // default
+  return "feature" // default
 }
-
-

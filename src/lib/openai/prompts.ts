@@ -278,7 +278,7 @@ Project Description: ${projectDescription}`
 
 export const createAnalysisPrompt = (
   projectName: string,
-  projectDescription: string,
+  projectDescription: string
 ): AnalysisPrompt => {
   return {
     system: ANALYSIS_SYSTEM_PROMPT,

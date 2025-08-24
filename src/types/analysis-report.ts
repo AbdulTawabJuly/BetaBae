@@ -6,10 +6,16 @@ export interface Improvement {
   id: string
   title: string
   description: string
-  category: 'feature' | 'technical' | 'business' | 'user-experience' | 'marketing' | 'monetization'
-  priority: 'low' | 'medium' | 'high' | 'critical'
-  impact: 'low' | 'medium' | 'high'
-  effort: 'low' | 'medium' | 'high'
+  category:
+    | "feature"
+    | "technical"
+    | "business"
+    | "user-experience"
+    | "marketing"
+    | "monetization"
+  priority: "low" | "medium" | "high" | "critical"
+  impact: "low" | "medium" | "high"
+  effort: "low" | "medium" | "high"
   estimatedTime?: string
   cost?: string
   reasoning: string
@@ -21,7 +27,7 @@ export interface AnalysisReport {
   projectId: string
   projectName: string
   projectDescription: string
-  
+
   // Analysis scores
   uniquenessScore: string
   stickinessScore: string
@@ -29,12 +35,15 @@ export interface AnalysisReport {
   pricingPotentialScore: string
   upsellPotentialScore: string
   customerPurchasingPowerScore: string
-  
+
   // Analysis arrays
   improvements: Improvement[] | Record<string, string[]>
   coreFeatures: string[]
-  recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
-  
+  recommendedTechStack: Record<
+    string,
+    { suggestions: string[]; reasoning: string }
+  >
+
   // Pricing model
   pricingModel: {
     basicPlan: {
@@ -53,12 +62,12 @@ export interface AnalysisReport {
       features: string[]
     }
   }
-  
+
   // Metadata
   modelUsed: string
   tokensUsed: number
   processingTime: number
-  
+
   createdAt: Date
   updatedAt: Date
 }
@@ -79,7 +88,10 @@ export interface CreateAnalysisReportRequest {
     }
     improvements: Improvement[]
     coreFeatures: string[]
-    recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
+    recommendedTechStack: Record<
+      string,
+      { suggestions: string[]; reasoning: string }
+    >
     pricingModel: {
       basicPlan: { name: string; price: string; features: string[] }
       proPlan: { name: string; price: string; features: string[] }
