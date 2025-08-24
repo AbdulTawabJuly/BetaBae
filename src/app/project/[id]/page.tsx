@@ -46,48 +46,7 @@ export default function ProjectDetailPage() {
               ? analysisResponse.data
               : undefined,
           }
-
           setProject(projectWithAnalysis)
-
-          if (projectWithAnalysis.analysisReport) {
-            console.log(
-              "💡 Improvements:",
-              projectWithAnalysis.analysisReport.improvements
-            )
-            console.log(
-              "⚡ Core Features:",
-              projectWithAnalysis.analysisReport.coreFeatures
-            )
-            console.log(
-              "🔧 Core Features Type:",
-              typeof projectWithAnalysis.analysisReport.coreFeatures,
-              Array.isArray(projectWithAnalysis.analysisReport.coreFeatures)
-            )
-            if (typeof projectWithAnalysis.analysisReport.coreFeatures === 'object' && !Array.isArray(projectWithAnalysis.analysisReport.coreFeatures)) {
-              console.log(
-                "📋 MVP Essentials:",
-                projectWithAnalysis.analysisReport.coreFeatures.mvpEssentials
-              )
-              console.log(
-                "🏆 Competitive Advantages:",
-                projectWithAnalysis.analysisReport.coreFeatures.competitiveAdvantages
-              )
-              console.log(
-                "🔒 User Retention:",
-                projectWithAnalysis.analysisReport.coreFeatures.userRetention
-              )
-            }
-            console.log(
-              "🛠️ Tech Stack:",
-              projectWithAnalysis.analysisReport.recommendedTechStack
-            )
-            console.log(
-              "💰 Pricing Model:",
-              projectWithAnalysis.analysisReport.pricingModel
-            )
-          } else {
-            console.log("⚠️ No analysis report found for this project")
-          }
         } else {
           setError(projectResponse.error || "Failed to fetch project")
         }
