@@ -47,6 +47,21 @@ export default function ProjectDetailPage() {
               : undefined,
           }
           setProject(projectWithAnalysis)
+
+          // Console log pricing model data
+          if (projectWithAnalysis.analysisReport?.pricingModel) {
+            console.log("💰 Pricing Model:", projectWithAnalysis.analysisReport.pricingModel)
+            
+            if (projectWithAnalysis.analysisReport.pricingModel.operationalCosts) {
+              console.log("🏭 Operational Costs:", projectWithAnalysis.analysisReport.pricingModel.operationalCosts)
+            }
+            
+            console.log("📋 Basic Plan:", projectWithAnalysis.analysisReport.pricingModel.basicPlan)
+            console.log("🚀 Pro Plan:", projectWithAnalysis.analysisReport.pricingModel.proPlan)
+            console.log("🏢 Enterprise Plan:", projectWithAnalysis.analysisReport.pricingModel.enterprisePlan)
+          } else {
+            console.log("⚠️ No pricing model found for this project")
+          }
         } else {
           setError(projectResponse.error || "Failed to fetch project")
         }
