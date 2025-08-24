@@ -58,18 +58,69 @@ export interface AnalysisReport {
 
   // Pricing model
   pricingModel: {
+    operationalCosts: {
+      hosting?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      database?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      apis?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      cdn?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      authentication?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      email?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      monitoring?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      backup?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      support?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      compliance?: {
+        service: string
+        monthlyCost: string
+        reasoning: string
+      }
+      totalMonthlyCost: string
+      costPerUser: string
+    }
     basicPlan: {
-      name: string
       price: string
       features: string[]
     }
     proPlan: {
-      name: string
       price: string
       features: string[]
     }
     enterprisePlan: {
-      name: string
       price: string
       features: string[]
     }
@@ -105,9 +156,63 @@ export interface CreateAnalysisReportRequest {
       { suggestions: string[]; reasoning: string }
     >
     pricingModel: {
-      basicPlan: { name: string; price: string; features: string[] }
-      proPlan: { name: string; price: string; features: string[] }
-      enterprisePlan: { name: string; price: string; features: string[] }
+      operationalCosts: {
+        hosting?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        database?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        apis?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        cdn?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        authentication?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        email?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        monitoring?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        backup?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        support?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        compliance?: {
+          service: string
+          monthlyCost: string
+          reasoning: string
+        }
+        totalMonthlyCost: string
+        costPerUser: string
+      }
+      basicPlan: { price: string; features: string[] }
+      proPlan: { price: string; features: string[] }
+      enterprisePlan: { price: string; features: string[] }
     }
   }
   metadata: {
