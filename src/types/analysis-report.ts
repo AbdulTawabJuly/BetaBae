@@ -2,6 +2,19 @@
 // Provides type safety for analysis report data storage and retrieval
 // Matches the Prisma schema structure
 
+export interface Improvement {
+  id: string
+  title: string
+  description: string
+  category: 'feature' | 'technical' | 'business' | 'user-experience' | 'marketing' | 'monetization'
+  priority: 'low' | 'medium' | 'high' | 'critical'
+  impact: 'low' | 'medium' | 'high'
+  effort: 'low' | 'medium' | 'high'
+  estimatedTime?: string
+  cost?: string
+  reasoning: string
+}
+
 export interface AnalysisReport {
   id: string
   userId: string
@@ -18,7 +31,7 @@ export interface AnalysisReport {
   customerPurchasingPowerScore: string
   
   // Analysis arrays
-  improvements: string[]
+  improvements: Improvement[]
   coreFeatures: string[]
   recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
   
@@ -64,7 +77,7 @@ export interface CreateAnalysisReportRequest {
       upsellPotential: string
       customerPurchasingPower: string
     }
-    improvements: string[]
+    improvements: Improvement[]
     coreFeatures: string[]
     recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
     pricingModel: {
