@@ -86,6 +86,60 @@ export class AnalysisService {
           { suggestions: string[]; reasoning: string }
         >
         pricingModel?: {
+          operationalCosts?: {
+            hosting?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            database?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            apis?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            cdn?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            authentication?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            email?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            monitoring?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            backup?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            support?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            compliance?: {
+              service: string
+              monthlyCost: string
+              reasoning: string
+            }
+            totalMonthlyCost: string
+            costPerUser: string
+          }
           basicPlan?: { price?: string; features?: string[] }
           proPlan?: { price?: string; features?: string[] }
           enterprisePlan?: { price?: string; features?: string[] }
@@ -163,6 +217,30 @@ export class AnalysisService {
             },
           },
           pricingModel: analysisData.pricingModel || {
+            operationalCosts: {
+              hosting: {
+                service: "Vercel/AWS",
+                monthlyCost: "$50/month",
+                reasoning: "Basic hosting for MVP with moderate traffic",
+              },
+              database: {
+                service: "PostgreSQL/Supabase",
+                monthlyCost: "$25/month",
+                reasoning: "Database hosting and management",
+              },
+              authentication: {
+                service: "Auth0/Supabase Auth",
+                monthlyCost: "$15/month",
+                reasoning: "User authentication and management",
+              },
+              email: {
+                service: "SendGrid/Resend",
+                monthlyCost: "$20/month",
+                reasoning: "Transactional emails and notifications",
+              },
+              totalMonthlyCost: "$110/month",
+              costPerUser: "$2.20/user",
+            },
             basicPlan: { price: "$29/month", features: ["Basic features"] },
             proPlan: { price: "$99/month", features: ["Pro features"] },
             enterprisePlan: {
@@ -207,6 +285,30 @@ export class AnalysisService {
             },
           },
           pricingModel: {
+            operationalCosts: analysisData.pricingModel?.operationalCosts || {
+              hosting: {
+                service: "Vercel/AWS",
+                monthlyCost: "$50/month",
+                reasoning: "Basic hosting for MVP with moderate traffic",
+              },
+              database: {
+                service: "PostgreSQL/Supabase",
+                monthlyCost: "$25/month",
+                reasoning: "Database hosting and management",
+              },
+              authentication: {
+                service: "Auth0/Supabase Auth",
+                monthlyCost: "$15/month",
+                reasoning: "User authentication and management",
+              },
+              email: {
+                service: "SendGrid/Resend",
+                monthlyCost: "$20/month",
+                reasoning: "Transactional emails and notifications",
+              },
+              totalMonthlyCost: "$110/month",
+              costPerUser: "$2.20/user",
+            },
             basicPlan: {
               price: analysisData.pricingModel?.basicPlan?.price || "$29/month",
               features: analysisData.pricingModel?.basicPlan?.features || [],
