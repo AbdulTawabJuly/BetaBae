@@ -68,8 +68,28 @@ export const getTechStackColor = (index: number): "purple" | "indigo" | "teal" |
   return colors[index % colors.length]
 }
 
-export const getTechStackItems = (techStack: string[]): TechStackItem[] => {
-  return techStack.map((tech, index) => ({
+export const getTechStackItems = (techStack: Record<string, { suggestions: string[]; reasoning: string }> | string[]): TechStackItem[] => {
+  // Handle new complex structure
+  if (typeof techStack === 'object' && !Array.isArray(techStack)) {
+    const items: TechStackItem[] = []
+    let index = 0
+    
+    Object.entries(techStack).forEach(([category, data]) => {
+      data.suggestions.forEach((tech) => {
+        items.push({
+          name: tech,
+          icon: getTechStackIcon(tech),
+          category: category.charAt(0).toUpperCase() + category.slice(1),
+          color: getTechStackColor(index++)
+        })
+      })
+    })
+    
+    return items
+  }
+  
+  // Handle old string array structure (fallback)
+  return (techStack as string[]).map((tech, index) => ({
     name: tech,
     icon: getTechStackIcon(tech),
     category: getTechCategory(tech),
