@@ -16,7 +16,10 @@ import { getAnalysisReportByProjectId } from "@/lib/api/analysis"
 import { ProjectWithAnalysis } from "@/types/project"
 import { getValidationAspects } from "@/constants/validation-aspects"
 import { calculateAverageScore } from "@/lib/utils/analysis"
+import { transformStringImprovementsToStructured } from "@/lib/utils/analysis"
 import TechStackSection from "@/components/global/ProjectDetails/tech-stack-section"
+import ImprovementsSection from "@/components/global/ProjectDetails/improvements-section"
+import { Improvement } from "@/types/analysis-report"
 
 export default function ProjectDetailPage() {
   const params = useParams()
@@ -119,6 +122,37 @@ export default function ProjectDetailPage() {
         {/* Recommended Tech Stack */}
         <TechStackSection
           recommendedTechStack={project?.analysisReport?.recommendedTechStack}
+        />
+
+        {/* Improvements Section */}
+        <ImprovementsSection
+          improvements={(() => {
+            const rawImprovements = project?.analysisReport?.improvements
+            if (rawImprovements) {
+              // Check if improvements are already structured objects
+              if (Array.isArray(rawImprovements) && rawImprovements.length > 0) {
+                if (
+                  typeof rawImprovements[0] === "object" &&
+                  rawImprovements[0] !== null &&
+                  "title" in rawImprovements[0]
+                ) {
+                  return rawImprovements as Improvement[]
+                } else {
+                  // Transform string improvements to structured objects
+                  const stringImprovements = rawImprovements.filter(
+                    (item) => typeof item === "string"
+                  ) as string[]
+                  const transformed =
+                    transformStringImprovementsToStructured(stringImprovements)
+                  return transformed
+                }
+              } else if (typeof rawImprovements === 'object' && !Array.isArray(rawImprovements)) {
+                // Handle the new object structure from AI
+                return transformStringImprovementsToStructured(rawImprovements)
+              }
+            }
+            return []
+          })()}
         />
       </div>
     </div>
