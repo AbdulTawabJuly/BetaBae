@@ -13,14 +13,15 @@ import {
 } from "@/components/ui/card"
 import MysticBackground from "@/components/ui/mystic-background"
 import FloatingParticles from "@/components/ui/floating-particles"
-import MysticalLogo from "@/components/ui/mystical-logo"
 import GlowText from "@/components/ui/glow-text"
+import ProjectNavbar from "@/components/global/Navbar/project-navbar"
 import { getProject } from "@/lib/api/projects"
 import { getAnalysisReportByProjectId } from "@/lib/api/analysis"
 import { ProjectWithAnalysis } from "@/types/project"
 import { getProjectIcon } from "@/constants/projects"
 import { getValidationAspects } from "@/constants/validation-aspects"
 import { calculateAverageScore } from "@/lib/utils/analysis"
+import { getTechStackItems } from "@/constants/tech-stack"
 
 export default function ProjectDetailPage() {
   const params = useParams()
@@ -163,46 +164,7 @@ export default function ProjectDetailPage() {
       <FloatingParticles />
 
       {/* Navbar */}
-      <nav className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
-        {/* Logo */}
-        <div
-          className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity"
-          onClick={() => router.push("/home")}
-        >
-          <MysticalLogo className="w-10 h-10 shrink-0" />
-          <div>
-            <h2 className="font-bold text-lg">
-              <GlowText glowColor="purple" intensity="medium">
-                BetaBae
-              </GlowText>
-            </h2>
-            <p className="text-xs text-muted-foreground">AI SaaS validator</p>
-          </div>
-        </div>
-
-        {/* Navigation Tabs */}
-        <div className="flex items-center gap-1">
-          <Button
-            variant="ghost"
-            className="bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
-          >
-            Analysis
-          </Button>
-          <Button
-            variant="ghost"
-            className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
-            onClick={() => router.push(`/project/${projectId}/project-flow`)}
-          >
-            Diagram
-          </Button>
-          <Button
-            variant="ghost"
-            className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
-          >
-            Kanban Board
-          </Button>
-        </div>
-      </nav>
+      <ProjectNavbar projectId={projectId} />
 
       {/* Main Content */}
       <div className="w-full flex-1 p-6 flex flex-col">
@@ -342,6 +304,119 @@ export default function ProjectDetailPage() {
             })}
           </div>
         </div>
+
+        {/* Recommended Tech Stack */}
+        {project?.analysisReport?.recommendedTechStack && project.analysisReport.recommendedTechStack.length > 0 && (
+          <div className="mb-8">
+            <h3 className="text-2xl font-bold mb-6">
+              <GlowText glowColor="teal" intensity="medium">
+                Recommended Tech Stack
+              </GlowText>
+            </h3>
+            
+            {/* Group tech stack by category */}
+            {(() => {
+              const techItems = getTechStackItems(project.analysisReport.recommendedTechStack)
+              const groupedTech = techItems.reduce((acc, tech) => {
+                if (!acc[tech.category]) {
+                  acc[tech.category] = []
+                }
+                acc[tech.category].push(tech)
+                return acc
+              }, {} as Record<string, typeof techItems>)
+              
+              return Object.entries(groupedTech).map(([category, items]) => (
+                <div key={category} className="mb-6">
+                  <h4 className="text-lg font-semibold mb-4 text-muted-foreground/80 border-b border-border/50 pb-2">
+                    {category}
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {items.map((tech, index) => {
+                      const Icon = tech.icon
+                      return (
+                        <Card
+                          key={`${category}-${index}`}
+                          className="relative overflow-hidden border border-border/30 bg-card/60 backdrop-blur-sm hover:bg-card/80 transition-all duration-300 group hover:scale-[1.02] cursor-pointer"
+                        >
+                          <CardContent className="p-5">
+                            <div className="flex items-start gap-4">
+                              {/* Icon with glow */}
+                              <div className="relative">
+                                <div className={`p-3 rounded-lg bg-gradient-to-br ${
+                                  tech.color === "purple"
+                                    ? "from-purple-500/20 to-purple-600/20 border border-purple-500/30"
+                                    : tech.color === "indigo"
+                                    ? "from-indigo-500/20 to-indigo-600/20 border border-indigo-500/30"
+                                    : tech.color === "teal"
+                                    ? "from-teal-500/20 to-teal-600/20 border border-teal-500/30"
+                                    : tech.color === "emerald"
+                                    ? "from-emerald-500/20 to-emerald-600/20 border border-emerald-500/30"
+                                    : tech.color === "blue"
+                                    ? "from-blue-500/20 to-blue-600/20 border border-blue-500/30"
+                                    : "from-red-500/20 to-red-600/20 border border-red-500/30"
+                                } group-hover:scale-110 transition-transform duration-300`}>
+                                  <Icon className={`h-5 w-5 ${
+                                    tech.color === "purple"
+                                      ? "text-purple-400"
+                                      : tech.color === "indigo"
+                                      ? "text-indigo-400"
+                                      : tech.color === "teal"
+                                      ? "text-teal-400"
+                                      : tech.color === "emerald"
+                                      ? "text-emerald-400"
+                                      : tech.color === "blue"
+                                      ? "text-blue-400"
+                                      : "text-red-400"
+                                  }`} />
+                                </div>
+                              </div>
+                              
+                              {/* Content */}
+                              <div className="flex-1 min-w-0">
+                                <h5 className="font-medium text-sm text-white mb-1 group-hover:text-white/90 transition-colors">
+                                  {tech.name}
+                                </h5>
+                                <p className="text-xs text-muted-foreground/60 leading-relaxed">
+                                  {tech.category === "Frontend" && "User interface and client-side technologies"}
+                                  {tech.category === "Backend" && "Server-side logic and API development"}
+                                  {tech.category === "Database" && "Data storage and management solutions"}
+                                  {tech.category === "Cloud" && "Cloud infrastructure and deployment platforms"}
+                                  {tech.category === "DevOps" && "Development operations and automation tools"}
+                                  {tech.category === "Language" && "Programming languages and frameworks"}
+                                  {tech.category === "Styling" && "CSS frameworks and design systems"}
+                                  {tech.category === "AI/ML" && "Artificial intelligence and machine learning tools"}
+                                  {tech.category === "Security" && "Authentication and security solutions"}
+                                  {tech.category === "Analytics" && "Data tracking and user analytics tools"}
+                                  {tech.category === "Integrations" && "Third-party service connections and workflows"}
+                                  {tech.category === "Other" && "Additional tools and technologies"}
+                                </p>
+                              </div>
+                            </div>
+                            
+                            {/* Subtle hover glow */}
+                            <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-lg ${
+                              tech.color === "purple"
+                                ? "bg-gradient-to-r from-purple-500/5 to-purple-600/5"
+                                : tech.color === "indigo"
+                                ? "bg-gradient-to-r from-indigo-500/5 to-indigo-600/5"
+                                : tech.color === "teal"
+                                ? "bg-gradient-to-r from-teal-500/5 to-teal-600/5"
+                                : tech.color === "emerald"
+                                ? "bg-gradient-to-r from-emerald-500/5 to-emerald-600/5"
+                                : tech.color === "blue"
+                                ? "bg-gradient-to-r from-blue-500/5 to-blue-600/5"
+                                : "bg-gradient-to-r from-red-500/5 to-red-600/5"
+                            }`} />
+                          </CardContent>
+                        </Card>
+                      )
+                    })}
+                  </div>
+                </div>
+              ))
+            })()}
+          </div>
+        )}
       </div>
     </div>
   )
