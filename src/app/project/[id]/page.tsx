@@ -20,6 +20,7 @@ import { transformStringImprovementsToStructured } from "@/lib/utils/analysis"
 import TechStackSection from "@/components/global/ProjectDetails/tech-stack-section"
 import ImprovementsSection from "@/components/global/ProjectDetails/improvements-section"
 import CoreFeaturesSection from "@/components/global/ProjectDetails/core-features-section"
+import PricingModelSection from "@/components/global/ProjectDetails/pricing-model-section"
 import { Improvement } from "@/types/analysis-report"
 
 export default function ProjectDetailPage() {
@@ -50,18 +51,38 @@ export default function ProjectDetailPage() {
 
           // Console log pricing model data
           if (projectWithAnalysis.analysisReport?.pricingModel) {
-            console.log("💰 Pricing Model:", projectWithAnalysis.analysisReport.pricingModel)
-            console.log("🔍 Pricing Model Keys:", Object.keys(projectWithAnalysis.analysisReport.pricingModel))
-            
-            if (projectWithAnalysis.analysisReport.pricingModel.operationalCosts) {
-              console.log("🏭 Operational Costs:", projectWithAnalysis.analysisReport.pricingModel.operationalCosts)
+            console.log(
+              "💰 Pricing Model:",
+              projectWithAnalysis.analysisReport.pricingModel
+            )
+            console.log(
+              "🔍 Pricing Model Keys:",
+              Object.keys(projectWithAnalysis.analysisReport.pricingModel)
+            )
+
+            if (
+              projectWithAnalysis.analysisReport.pricingModel.operationalCosts
+            ) {
+              console.log(
+                "🏭 Operational Costs:",
+                projectWithAnalysis.analysisReport.pricingModel.operationalCosts
+              )
             } else {
               console.log("⚠️ No operational costs found in pricing model")
             }
-            
-            console.log("📋 Basic Plan:", projectWithAnalysis.analysisReport.pricingModel.basicPlan)
-            console.log("🚀 Pro Plan:", projectWithAnalysis.analysisReport.pricingModel.proPlan)
-            console.log("🏢 Enterprise Plan:", projectWithAnalysis.analysisReport.pricingModel.enterprisePlan)
+
+            console.log(
+              "📋 Basic Plan:",
+              projectWithAnalysis.analysisReport.pricingModel.basicPlan
+            )
+            console.log(
+              "🚀 Pro Plan:",
+              projectWithAnalysis.analysisReport.pricingModel.proPlan
+            )
+            console.log(
+              "🏢 Enterprise Plan:",
+              projectWithAnalysis.analysisReport.pricingModel.enterprisePlan
+            )
           } else {
             console.log("⚠️ No pricing model found for this project")
           }
@@ -173,6 +194,14 @@ export default function ProjectDetailPage() {
         {/* Recommended Tech Stack */}
         <TechStackSection
           recommendedTechStack={project?.analysisReport?.recommendedTechStack}
+        />
+
+        {/* Spacing */}
+        <div className="h-8" />
+
+        {/* Pricing Model Section */}
+        <PricingModelSection
+          pricingModel={project?.analysisReport?.pricingModel}
         />
       </div>
     </div>
