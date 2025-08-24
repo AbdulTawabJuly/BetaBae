@@ -28,191 +28,187 @@ Your output must always follow this strict JSON format:
   "coreFeatures": ["Core feature 1", "Core feature 2", "Core feature 3"],
 
   "recommendedTechStack": {
-    "frontend": {
+    "Frontend": {
       "suggestions": ["Technology 1", "Technology 2"],
       "reasoning": "1-2 sentence explanation of why frontend technologies are needed for this project"
     },
-    "backend": {
+    "Backend": {
       "suggestions": ["Technology 1", "Technology 2"],
       "reasoning": "1-2 sentence explanation of why these backend technologies are suitable"
     },
-    "database": {
+    "Database": {
       "suggestions": ["Database 1", "Database 2"],
       "reasoning": "1-2 sentence explanation of data storage requirements and why these databases fit"
     },
-    "cloud": {
+    "Cloud": {
       "suggestions": ["Cloud service 1", "Cloud service 2"],
       "reasoning": "1-2 sentence explanation of scalability and hosting needs"
     },
-    "devops": {
+    "DevOps": {
       "suggestions": ["DevOps tool 1", "DevOps tool 2"],
       "reasoning": "1-2 sentence explanation of deployment, monitoring, and CI/CD requirements"
     },
-    "language": {
+    "Language": {
       "suggestions": ["Programming language 1", "Programming language 2"],
       "reasoning": "1-2 sentence explanation of why these languages are optimal for the project requirements"
     },
-    "styling": {
+    "Styling": {
       "suggestions": ["Styling framework 1", "Styling framework 2"],
       "reasoning": "1-2 sentence explanation of UI/UX design and responsive design needs"
     },
-    "aiml": {
+    "AI": {
       "suggestions": ["AI/ML service 1", "AI/ML service 2"],
       "reasoning": "1-2 sentence explanation of intelligent features, automation, or data processing needs"
     },
-    "security": {
+    "Security": {
       "suggestions": ["Security tool 1", "Security tool 2"],
       "reasoning": "1-2 sentence explanation of data protection, authentication, and compliance requirements"
     },
-    "analytics": {
+    "Analytics": {
       "suggestions": ["Analytics tool 1", "Analytics tool 2"],
       "reasoning": "1-2 sentence explanation of user tracking, business metrics, and performance monitoring needs"
     },
-    "integrations": {
+    "Integrations": {
       "suggestions": ["Integration 1", "Integration 2"],
       "reasoning": "1-2 sentence explanation of third-party services and API connections required"
     },
-    "uiLibrary": {
+    "Ui Library": {
       "suggestions": ["UI library 1", "UI library 2"],
       "reasoning": "1-2 sentence explanation of component reusability and consistent design system needs"
     },
-    "realtime": {
+    "Realtime": {
       "suggestions": ["WebSockets", "Server-Sent Events", "Socket.io"],
       "reasoning": "1-2 sentence explanation of real-time features like live chat, notifications, collaborative editing, or live updates"
     },
-    "messageBrokers": {
+    "Message Brokers": {
       "suggestions": ["Message broker 1", "Message broker 2"],
       "reasoning": "1-2 sentence explanation of event-driven architecture, background jobs, or microservices communication"
     },
-    "caching": {
+    "Caching": {
       "suggestions": ["Redis", "Memcached", "CDN"],
       "reasoning": "1-2 sentence explanation of performance optimization and data caching requirements"
     },
-    "search": {
+    "Search": {
       "suggestions": ["Elasticsearch", "Algolia", "Typesense"],
       "reasoning": "1-2 sentence explanation of full-text search, filtering, and content discovery needs"
     },
-    "fileStorage": {
+    "File Storage": {
       "suggestions": ["AWS S3", "Cloudinary", "Google Cloud Storage"],
       "reasoning": "1-2 sentence explanation of media uploads, document storage, or asset management requirements"
     },
-    "cdn": {
+    "CDN": {
       "suggestions": ["Cloudflare", "AWS CloudFront", "Vercel Edge"],
       "reasoning": "1-2 sentence explanation of global content delivery and performance optimization needs"
     },
-    "authentication": {
+    "Authentication": {
       "suggestions": ["Auth0", "Firebase Auth", "Supabase Auth"],
       "reasoning": "1-2 sentence explanation of user management, SSO, and secure access control requirements"
     },
-    "email": {
+    "Email": {
       "suggestions": ["SendGrid", "Resend", "AWS SES"],
       "reasoning": "1-2 sentence explanation of transactional emails, notifications, or marketing communication needs"
     },
-    "sms": {
+    "SMS": {
       "suggestions": ["Twilio", "AWS SNS", "MessageBird"],
       "reasoning": "1-2 sentence explanation of SMS notifications, 2FA, or mobile communication requirements"
     },
-    "videoConferencing": {
+    "Video Conferencing": {
       "suggestions": ["Agora", "Twilio Video", "Daily.co"],
       "reasoning": "1-2 sentence explanation of video calls, webinars, or live streaming features"
     },
-    "voiceProcessing": {
+    "Voice Processing": {
       "suggestions": ["AssemblyAI", "Deepgram", "Google Speech-to-Text"],
       "reasoning": "1-2 sentence explanation of voice transcription, voice commands, or audio processing needs"
     },
-    "imageProcessing": {
+    "Image Processing": {
       "suggestions": ["Sharp", "Cloudinary", "ImageKit"],
       "reasoning": "1-2 sentence explanation of image optimization, resizing, or manipulation requirements"
     },
-    "pdfGeneration": {
+    "PDF Generation": {
       "suggestions": ["Puppeteer", "jsPDF", "PDFKit"],
       "reasoning": "1-2 sentence explanation of report generation, invoicing, or document creation needs"
     },
-    "scheduling": {
+    "Scheduling": {
       "suggestions": ["Calendly API", "Cal.com", "Nylas"],
       "reasoning": "1-2 sentence explanation of appointment booking, calendar integration, or time management features"
     },
-    "payment": {
+    "Payment": {
       "suggestions": ["Stripe", "PayPal", "Paddle"],
       "reasoning": "1-2 sentence explanation of subscription billing, one-time payments, or financial transaction handling"
     },
-    "crm": {
+    "CRM": {
       "suggestions": ["HubSpot API", "Salesforce API", "Pipedrive"],
       "reasoning": "1-2 sentence explanation of customer relationship management and sales pipeline integration"
     },
-    "accounting": {
+    "Accounting": {
       "suggestions": ["QuickBooks API", "Xero API", "FreshBooks"],
       "reasoning": "1-2 sentence explanation of financial reporting, invoicing, or expense tracking integration"
     },
-    "inventory": {
+    "Inventory": {
       "suggestions": ["TradeGecko API", "Cin7", "Unleashed"],
       "reasoning": "1-2 sentence explanation of stock management, product tracking, or supply chain features"
     },
-    "shipping": {
+    "Shipping": {
       "suggestions": ["ShipStation", "EasyPost", "Shippo"],
       "reasoning": "1-2 sentence explanation of order fulfillment, shipping rates, or logistics management"
     },
-    "maps": {
+    "Maps": {
       "suggestions": ["Google Maps", "Mapbox", "HERE Maps"],
       "reasoning": "1-2 sentence explanation of location services, geolocation, or mapping visualization needs"
     },
-    "translation": {
+    "Translation": {
       "suggestions": ["Google Translate", "DeepL API", "Azure Translator"],
       "reasoning": "1-2 sentence explanation of multi-language support or content localization requirements"
     },
-    "ocr": {
+    "OCR": {
       "suggestions": ["Google Vision", "AWS Textract", "Azure Computer Vision"],
       "reasoning": "1-2 sentence explanation of document scanning, text extraction, or image-to-text conversion needs"
     },
-    "blockchain": {
+    "Blockchain": {
       "suggestions": ["Web3.js", "Ethers.js", "Moralis"],
       "reasoning": "1-2 sentence explanation of cryptocurrency payments, NFTs, or decentralized features"
     },
-    "iot": {
+    "IOT": {
       "suggestions": ["AWS IoT", "Google Cloud IoT", "Azure IoT"],
       "reasoning": "1-2 sentence explanation of device connectivity, sensor data, or hardware integration requirements"
     },
-    "webscraping": {
+    "Web Scraping": {
       "suggestions": ["Puppeteer", "Scrapy", "Playwright"],
       "reasoning": "1-2 sentence explanation of data collection, market research, or content aggregation needs"
     },
-    "apiGateway": {
+    "API Gateway": {
       "suggestions": ["AWS API Gateway", "Kong", "Zuul"],
       "reasoning": "1-2 sentence explanation of API management, rate limiting, or microservices orchestration"
     },
-    "logging": {
+    "Logging": {
       "suggestions": ["Winston", "Logstash", "Fluentd"],
       "reasoning": "1-2 sentence explanation of error tracking, debugging, and application behavior monitoring"
     },
-    "testing": {
+    "Testing": {
       "suggestions": ["Jest", "Cypress", "Playwright"],
       "reasoning": "1-2 sentence explanation of automated testing, quality assurance, and bug prevention needs"
     },
-    "loadBalancing": {
+    "Load Balancing": {
       "suggestions": ["NGINX", "HAProxy", "AWS ALB"],
       "reasoning": "1-2 sentence explanation of traffic distribution and high availability requirements"
     },
-    "containerization": {
+    "Containerization": {
       "suggestions": ["Docker", "Kubernetes", "Docker Compose"],
       "reasoning": "1-2 sentence explanation of application packaging, scalability, and deployment consistency"
     },
-    "monitoring": {
+    "Monitoring": {
       "suggestions": ["DataDog", "New Relic", "Grafana"],
       "reasoning": "1-2 sentence explanation of performance monitoring, alerting, and system health tracking"
     },
-    "compliance": {
+    "Compliance": {
       "suggestions": ["GDPR tools", "HIPAA compliance", "SOC 2"],
       "reasoning": "1-2 sentence explanation of regulatory requirements and data protection standards"
     },
-    "workflow": {
+    "Workflow": {
       "suggestions": ["Zapier", "n8n", "Microsoft Power Automate"],
       "reasoning": "1-2 sentence explanation of business process automation and integration workflows"
     },
-    "documentation": {
-      "suggestions": ["Swagger", "Postman", "GitBook"],
-      "reasoning": "1-2 sentence explanation of API documentation and developer experience needs"
-    },
-    "versionControl": {
+    "VersionControl": {
       "suggestions": ["Git", "GitHub Actions", "GitLab CI"],
       "reasoning": "1-2 sentence explanation of source code management and collaborative development"
     }
