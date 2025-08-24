@@ -239,13 +239,13 @@ Guidelines for analysis:
 - All scores must include both a numeric rating (1-10) AND a short justification (1 sentence). 
 - Be objective but constructive. Even weak ideas should receive actionable improvement advice. 
 - Core features must be based on the actual SaaS description and what is essential for an MVP. 
-- IMPROVEMENTS ANALYSIS: Analyze the competitive landscape and identify gaps, weaknesses, or opportunities that the SaaS idea could exploit. Each improvement category should directly address how to boost that specific validation score:
-  * uniquenessBoosts: Identify what competitors are missing or doing poorly, suggest novel approaches, unique positioning, or innovative features that would differentiate this SaaS
-  * stickinessEnhancers: Recommend features that create switching costs, data lock-in, network effects, or habit-forming behaviors that competitors lack
-  * growthAccelerators: Suggest viral mechanisms, referral systems, marketplace effects, or ways to tap into trending markets that competitors haven't leveraged
-  * pricingOptimizers: Identify premium features, enterprise capabilities, or value propositions that justify higher pricing than competitors
-  * upsellOpportunities: Recommend add-on services, advanced tiers, or complementary products that competitors don't offer or monetize poorly
-  * buyingPowerAlignment: Suggest cost-saving features, ROI-focused benefits, or pricing models that better match target customer budgets compared to competitors
+- IMPROVEMENTS ANALYSIS: Analyze the competitive landscape and identify gaps, weaknesses, or opportunities that the SaaS idea could exploit. ONLY generate improvements for validation scores that are below 6, OR if you identify a major competitive opportunity that could significantly boost any score. Each improvement category should directly address how to boost that specific validation score:
+  * uniquenessBoosts: Only include if uniqueness score is below 6, or if there's a major competitive gap that could dramatically improve uniqueness
+  * stickinessEnhancers: Only include if stickiness score is below 6, or if there's a major opportunity to create switching costs that competitors lack
+  * growthAccelerators: Only include if growthTrend score is below 6, or if there's a major viral/network effect opportunity competitors haven't leveraged
+  * pricingOptimizers: Only include if pricingPotential score is below 6, or if there's a major premium feature opportunity that competitors miss
+  * upsellOpportunities: Only include if upsellPotential score is below 6, or if there's a major monetization opportunity competitors don't exploit
+  * buyingPowerAlignment: Only include if customerPurchasingPower score is below 6, or if there's a major cost-saving opportunity that beats competitors
 - Think like a market strategist: "How can this SaaS idea beat existing solutions and capture more market share?"
 - Base improvements on real competitive analysis - consider what successful SaaS companies in similar spaces are doing and how to do it better
 - Tech stack should focus ONLY on what's necessary to build a functional MVP. Prioritize essential technologies over nice-to-have features.
