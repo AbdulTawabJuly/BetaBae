@@ -29,9 +29,27 @@ Your output must always follow this strict JSON format:
     "buyingPowerAlignment": ["Feature that addresses budget constraints or ROI concerns of target customers", "Cost-saving benefit that makes the investment more attractive"]
   },
   "coreFeatures": {
-    "mvpEssentials": ["Essential feature that must be present for the product to function and deliver core value", "Minimum viable feature that users absolutely need to solve their primary problem", "Critical functionality without which the product concept fails"],
-    "competitiveAdvantages": ["Feature that differentiates this SaaS from competitors and creates unique value", "Capability that gives this product an edge over existing market solutions"],
-    "userRetention": ["Feature that increases user engagement and reduces churn", "Functionality that creates habit-forming usage patterns or switching costs"]
+    "mvpEssentials": [
+      {
+        "name": "Feature Name",
+        "description": "Brief description of what this feature does and why it's essential for the MVP",
+        "implementation": "Short technical approach or method for implementing this feature"
+      }
+    ],
+    "competitiveAdvantages": [
+      {
+        "name": "Feature Name", 
+        "description": "Brief description of how this feature differentiates from competitors",
+        "implementation": "Short technical approach or method for implementing this feature"
+      }
+    ],
+    "userRetention": [
+      {
+        "name": "Feature Name",
+        "description": "Brief description of how this feature increases user engagement and reduces churn", 
+        "implementation": "Short technical approach or method for implementing this feature"
+      }
+    ]
   },
   "recommendedTechStack": {
     "frontend": {
