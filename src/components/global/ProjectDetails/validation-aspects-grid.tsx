@@ -22,9 +22,10 @@ interface ValidationAspectsGridProps {
   validationAspects: ValidationAspect[]
 }
 
-export default function ValidationAspectsGrid({ 
-  validationAspects 
+export default function ValidationAspectsGrid({
+  validationAspects,
 }: ValidationAspectsGridProps) {
+  console.log("🔧 validationAspects called with:", validationAspects)
   return (
     <div className="mb-8">
       <h3 className="text-2xl font-bold mb-6">

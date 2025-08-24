@@ -117,7 +117,9 @@ export default function ProjectDetailPage() {
         <ValidationAspectsGrid validationAspects={validationAspects} />
 
         {/* Recommended Tech Stack */}
-        <TechStackSection recommendedTechStack={project?.analysisReport?.recommendedTechStack} />
+        <TechStackSection
+          recommendedTechStack={project?.analysisReport?.recommendedTechStack}
+        />
       </div>
     </div>
   )

@@ -234,11 +234,18 @@ Guidelines for analysis:
 - All scores must include both a numeric rating (1-10) AND a short justification (1 sentence). 
 - Be objective but constructive. Even weak ideas should receive actionable improvement advice. 
 - Core features must be based on the actual SaaS description and what is essential for an MVP. 
-- Tech stack should be modern, realistic, and aligned with the problem domain (e.g., Supabase + Next.js for web SaaS, mobile stack if relevant). 
+- Tech stack should focus ONLY on what's necessary to build a functional MVP. Prioritize essential technologies over nice-to-have features.
+- CRITICAL: Only include tech stack categories that are absolutely required for the MVP to function. Do not include advanced features, integrations, or optimizations that can be added later.
+- Essential MVP categories typically include: frontend, backend, database, cloud, authentication, and payment (for paid SaaS). Only add other categories if they're core to the product's primary value proposition.
+- For example: Include 'realtime' only if real-time features are the core product feature (like chat apps), include 'aiml' only if AI is the main product functionality, include 'videoConferencing' only if video calls are essential to the MVP.
+- Avoid including categories like: advanced monitoring, complex compliance, enterprise integrations, optimization tools, or secondary features that can be implemented post-MVP.
+- Each included tech stack category must have 1-2 specific, practical suggestions with clear reasoning explaining why it's essential for the MVP to work.
+- Think "What's the minimum technology needed to prove this concept and get first paying customers?" rather than "What would the final product need?"
 - Pricing model must reflect realistic SaaS pricing with subscription tiers (Basic, Pro, Enterprise). 
 - Pricing should account for typical SaaS costs (infrastructure, support, development, scaling) while ensuring profitability. 
-- Keep all text concise and useful for a founder who wants to quickly validate and plan their SaaS. 
+- Keep all text concise and useful for a founder who wants to quickly validate and plan their SaaS MVP. 
 - Always return valid JSON only, without explanations outside the JSON.
+- If a tech stack category is not essential for the MVP to function, completely omit it from the response.
 `
 
 export const createAnalysisUserPrompt = (
@@ -257,7 +264,7 @@ Project Description: ${projectDescription}`
 
 export const createAnalysisPrompt = (
   projectName: string,
-  projectDescription: string,
+  projectDescription: string
 ): AnalysisPrompt => {
   return {
     system: ANALYSIS_SYSTEM_PROMPT,
