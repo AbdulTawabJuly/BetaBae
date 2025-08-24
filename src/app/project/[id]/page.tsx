@@ -119,18 +119,16 @@ export default function ProjectDetailPage() {
         {/* Validation Aspects Grid */}
         <ValidationAspectsGrid validationAspects={validationAspects} />
 
-        {/* Recommended Tech Stack */}
-        <TechStackSection
-          recommendedTechStack={project?.analysisReport?.recommendedTechStack}
-        />
-
         {/* Improvements Section */}
         <ImprovementsSection
           improvements={(() => {
             const rawImprovements = project?.analysisReport?.improvements
             if (rawImprovements) {
               // Check if improvements are already structured objects
-              if (Array.isArray(rawImprovements) && rawImprovements.length > 0) {
+              if (
+                Array.isArray(rawImprovements) &&
+                rawImprovements.length > 0
+              ) {
                 if (
                   typeof rawImprovements[0] === "object" &&
                   rawImprovements[0] !== null &&
@@ -146,13 +144,21 @@ export default function ProjectDetailPage() {
                     transformStringImprovementsToStructured(stringImprovements)
                   return transformed
                 }
-              } else if (typeof rawImprovements === 'object' && !Array.isArray(rawImprovements)) {
+              } else if (
+                typeof rawImprovements === "object" &&
+                !Array.isArray(rawImprovements)
+              ) {
                 // Handle the new object structure from AI
                 return transformStringImprovementsToStructured(rawImprovements)
               }
             }
             return []
           })()}
+        />
+
+        {/* Recommended Tech Stack */}
+        <TechStackSection
+          recommendedTechStack={project?.analysisReport?.recommendedTechStack}
         />
       </div>
     </div>
