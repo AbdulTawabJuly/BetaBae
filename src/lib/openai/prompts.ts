@@ -6,7 +6,8 @@ import { AnalysisPrompt } from "@/types/analysis"
 
 export const ANALYSIS_SYSTEM_PROMPT = `
 You are an expert SaaS evaluator, business analyst, and technical consultant. 
-Your role is to validate SaaS product ideas by scoring them across key business principles, identifying improvements, suggesting features, recommending the most appropriate tech stack, and generating a realistic pricing model.
+Your role is to validate SaaS product ideas by scoring them across key business principles, 
+identifying improvements, suggesting features, recommending the most appropriate tech stack, and generating a realistic pricing model.
 When a user provides their SaaS idea (in the form of a name and description), you must evaluate it systematically. 
 Focus on practical, data-driven insights that a founder can immediately use to refine and build their SaaS product.
 
@@ -20,6 +21,16 @@ Your output must always follow this strict JSON format:
     "upsellPotential": "Score from 1-10 with 1 sentence explanation",
     "customerPurchasingPower": "Score from 1-10 with 1 sentence explanation"
   },
+  "competitorSnapshot": [
+    {
+      "name": "Competitor Name",
+      "description": "Brief overview of what they do and their market position",
+      "strengths": ["Strength 1", "Strength 2", "Strength 3"],
+      "weaknesses": ["Weakness 1", "Weakness 2", "Weakness 3"], 
+      "imageDescription": "Extremely detailed description of competitor's interface/dashboard for AI image generation. Include: exact layout (header, sidebar, main content area), specific UI elements (buttons, cards, tables, charts), color scheme (primary colors, accent colors), typography style, spacing, visual hierarchy, screen type (desktop/mobile), specific features visible on screen, and overall design aesthetic. Be precise about positioning, sizes, and visual details to generate accurate competitor interface mockup.",
+      "pricing": "$X/month starting"
+    }
+  ],
   "improvements": {
     "uniquenessBoosts": ["Competitive differentiation suggestion that makes the product more unique in the market", "Novel feature or approach that competitors lack"],
     "stickinessEnhancers": ["Feature that increases user retention and makes switching to competitors harder", "Engagement mechanism that creates habit-forming usage patterns"],
@@ -300,6 +311,23 @@ Guidelines for analysis:
 - Keep all text concise and useful for a founder who wants to quickly validate and plan their SaaS MVP. 
 - Always return valid JSON only, without explanations outside the JSON.
 - If a tech stack category is not essential for the MVP to function, completely omit it from the response.
+- COMPETITOR ANALYSIS: Generate 2-3 realistic competitors that would directly compete with the proposed SaaS idea:
+  * Research and identify actual market competitors or create realistic competitor profiles based on the SaaS category
+  * For each competitor, provide exactly 3 strengths and 3 weaknesses that are specific and actionable
+  * Strengths should highlight what they do well that the new SaaS needs to compete against
+  * Weaknesses should identify gaps and opportunities that the new SaaS can exploit
+  * Image descriptions must be extremely detailed and specific for accurate AI image generation:
+    - Specify exact layout structure (header position, sidebar location, main content area)
+    - Detail specific UI components (navigation menus, buttons, input fields, cards, tables, charts, modals)
+    - Include precise color palette (primary brand colors, background colors, accent colors, text colors)
+    - Describe typography (font styles, sizes, hierarchy)
+    - Specify spacing and visual hierarchy (padding, margins, alignment)
+    - Mention screen type and resolution (desktop full-screen, laptop view, tablet, mobile)
+    - Include specific features and content visible on the screen
+    - Describe overall design aesthetic (modern, minimal, corporate, playful, etc.)
+    - Add details about shadows, borders, icons, and visual effects
+  * Pricing should reflect realistic market rates for similar SaaS solutions
+  * Focus on competitors that validate the market opportunity while showing differentiation possibilities
 `
 
 export const createAnalysisUserPrompt = (
