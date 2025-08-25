@@ -21,6 +21,15 @@ export interface Improvement {
   reasoning: string
 }
 
+export interface Competitor {
+  name: string
+  description: string
+  strengths: string[]
+  weaknesses: string[]
+  imageDescription: string
+  pricing: string
+}
+
 export interface CoreFeature {
   name: string
   description: string
@@ -51,6 +60,7 @@ export interface AnalysisReport {
   // Analysis arrays
   improvements: Improvement[] | Record<string, string[]>
   coreFeatures: CoreFeatures | string[]
+  competitorSnapshot: Competitor[]
   recommendedTechStack: Record<
     string,
     { suggestions: string[]; reasoning: string }
@@ -97,6 +107,7 @@ export interface CreateAnalysisReportRequest {
     }
     improvements: Improvement[]
     coreFeatures: string[]
+    competitorSnapshot: Competitor[]
     recommendedTechStack: Record<
       string,
       { suggestions: string[]; reasoning: string }
