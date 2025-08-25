@@ -40,8 +40,38 @@ export const analysisResponseSchema = z.object({
           upsellPotential: z.string(),
           customerPurchasingPower: z.string(),
         }),
-        improvements: z.array(z.string()),
-        coreFeatures: z.array(z.string()),
+        improvements: z.union([
+          z.array(z.string()),
+          z.record(z.array(z.string()))
+        ]),
+        coreFeatures: z.union([
+          z.array(z.string()),
+          z.object({
+            mvpEssentials: z.array(z.object({
+              name: z.string(),
+              description: z.string(),
+              implementation: z.string(),
+            })),
+            competitiveAdvantages: z.array(z.object({
+              name: z.string(),
+              description: z.string(),
+              implementation: z.string(),
+            })),
+            userRetention: z.array(z.object({
+              name: z.string(),
+              description: z.string(),
+              implementation: z.string(),
+            })),
+          })
+        ]),
+        competitorSnapshot: z.array(z.object({
+          name: z.string(),
+          description: z.string(),
+          strengths: z.array(z.string()),
+          weaknesses: z.array(z.string()),
+          imageDescription: z.string(),
+          pricing: z.string(),
+        })),
         recommendedTechStack: z.record(z.object({
           suggestions: z.array(z.string()),
           reasoning: z.string(),
