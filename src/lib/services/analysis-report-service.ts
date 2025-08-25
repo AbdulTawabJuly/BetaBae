@@ -49,6 +49,7 @@ export class AnalysisReportService {
           // Analysis arrays (stored as JSON)
           improvements: JSON.parse(JSON.stringify(request.analysis.improvements)),
           coreFeatures: JSON.parse(JSON.stringify(request.analysis.coreFeatures)),
+          competitorSnapshot: JSON.parse(JSON.stringify(request.analysis.competitorSnapshot)),
           recommendedTechStack: JSON.parse(JSON.stringify(request.analysis.recommendedTechStack)),
           
           // Pricing model (stored as JSON)

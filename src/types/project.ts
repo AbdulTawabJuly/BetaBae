@@ -1,4 +1,4 @@
-import { Improvement, CoreFeatures } from "./analysis-report"
+import { Improvement, CoreFeatures, Competitor } from "./analysis-report"
 
 export interface Project {
   id: string
@@ -37,6 +37,7 @@ export interface AnalysisReport {
   // Analysis arrays
   improvements: Improvement[] | Record<string, string[]>
   coreFeatures: CoreFeatures | string[]
+  competitorSnapshot: Competitor[]
   recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
 
   // Pricing model
