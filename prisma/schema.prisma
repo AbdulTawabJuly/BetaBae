@@ -46,6 +46,7 @@ model AnalysisReport {
   // Analysis arrays (stored as JSON)
   improvements Json // Array of strings
   coreFeatures Json // Array of strings
+  competitorSnapshot Json // Array of competitor objects
   recommendedTechStack Json // Array of strings
   
   // Pricing model (stored as JSON)
