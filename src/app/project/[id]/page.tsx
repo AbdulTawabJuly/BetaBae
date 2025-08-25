@@ -48,43 +48,22 @@ export default function ProjectDetailPage() {
               : undefined,
           }
           setProject(projectWithAnalysis)
-
-          // Console log pricing model data
-          if (projectWithAnalysis.analysisReport?.pricingModel) {
+          // Console log competitor analysis
+          if (projectWithAnalysis.analysisReport?.competitorSnapshot) {
             console.log(
-              "💰 Pricing Model:",
-              projectWithAnalysis.analysisReport.pricingModel
+              "🏆 Competitor Analysis:",
+              projectWithAnalysis.analysisReport.competitorSnapshot
             )
-            console.log(
-              "🔍 Pricing Model Keys:",
-              Object.keys(projectWithAnalysis.analysisReport.pricingModel)
-            )
-
-            if (
-              projectWithAnalysis.analysisReport.pricingModel.operationalCosts
-            ) {
-              console.log(
-                "🏭 Operational Costs:",
-                projectWithAnalysis.analysisReport.pricingModel.operationalCosts
-              )
-            } else {
-              console.log("⚠️ No operational costs found in pricing model")
-            }
-
-            console.log(
-              "📋 Basic Plan:",
-              projectWithAnalysis.analysisReport.pricingModel.basicPlan
-            )
-            console.log(
-              "🚀 Pro Plan:",
-              projectWithAnalysis.analysisReport.pricingModel.proPlan
-            )
-            console.log(
-              "🏢 Enterprise Plan:",
-              projectWithAnalysis.analysisReport.pricingModel.enterprisePlan
-            )
+            projectWithAnalysis.analysisReport.competitorSnapshot.forEach((competitor, index) => {
+              console.log(`🏆 Competitor ${index + 1}:`, competitor.name)
+              console.log(`📝 Description:`, competitor.description)
+              console.log(`✅ Strengths:`, competitor.strengths)
+              console.log(`❌ Weaknesses:`, competitor.weaknesses)
+              console.log(`💰 Pricing:`, competitor.pricing)
+              console.log(`🎨 Image Description:`, competitor.imageDescription)
+            })
           } else {
-            console.log("⚠️ No pricing model found for this project")
+            console.log("⚠️ No competitor analysis found for this project")
           }
         } else {
           setError(projectResponse.error || "Failed to fetch project")
