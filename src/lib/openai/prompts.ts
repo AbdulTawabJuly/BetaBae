@@ -242,60 +242,6 @@ Your output must always follow this strict JSON format:
     }
   },
   "pricingModel": {
-    "operationalCosts": {
-      "hosting": {
-        "service": "Cloud hosting service name",
-        "monthlyCost": "USD amount per month",
-        "reasoning": "Why this hosting solution and cost estimate based on expected traffic/usage"
-      },
-      "database": {
-        "service": "Database service name", 
-        "monthlyCost": "USD amount per month",
-        "reasoning": "Database requirements and cost justification based on data storage needs"
-      },
-      "apis": {
-        "service": "Third-party API services needed",
-        "monthlyCost": "USD amount per month", 
-        "reasoning": "API usage costs based on expected call volume and pricing tiers"
-      },
-      "cdn": {
-        "service": "Content delivery network",
-        "monthlyCost": "USD amount per month",
-        "reasoning": "CDN costs for asset delivery and performance optimization"
-      },
-      "authentication": {
-        "service": "Auth service provider",
-        "monthlyCost": "USD amount per month",
-        "reasoning": "User authentication service costs based on expected user base"
-      },
-      "email": {
-        "service": "Email service provider",
-        "monthlyCost": "USD amount per month", 
-        "reasoning": "Transactional email costs based on expected email volume"
-      },
-      "monitoring": {
-        "service": "Monitoring and analytics tools",
-        "monthlyCost": "USD amount per month",
-        "reasoning": "Application monitoring and error tracking service costs"
-      },
-      "backup": {
-        "service": "Backup and disaster recovery",
-        "monthlyCost": "USD amount per month",
-        "reasoning": "Data backup and security requirements with cost breakdown"
-      },
-      "support": {
-        "service": "Customer support tools",
-        "monthlyCost": "USD amount per month", 
-        "reasoning": "Help desk, chat, or support platform costs based on user base"
-      },
-      "compliance": {
-        "service": "Security and compliance tools",
-        "monthlyCost": "USD amount per month",
-        "reasoning": "GDPR, security scanning, or compliance tool costs if required"
-      },
-      "totalMonthlyCost": "Total estimated monthly operational cost",
-      "costPerUser": "Average cost per active user per month"
-    },
     "basicPlan": {
       "price": "USD amount per month",
       "features": ["Feature included in basic plan 1", "Feature 2", "Feature 3"]

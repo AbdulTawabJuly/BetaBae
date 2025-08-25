@@ -25,7 +25,7 @@ export default function PricingModelSection({
       plan: pricingModel.basicPlan,
     },
     {
-      key: "proPlan", 
+      key: "proPlan",
       title: "Pro Plan",
       icon: "⚡",
       color: "purple" as const,
@@ -33,7 +33,7 @@ export default function PricingModelSection({
     },
     {
       key: "enterprisePlan",
-      title: "Enterprise Plan", 
+      title: "Enterprise Plan",
       icon: "🏢",
       color: "emerald" as const,
       plan: pricingModel.enterprisePlan,
@@ -117,87 +117,6 @@ export default function PricingModelSection({
           </Card>
         ))}
       </div>
-
-      {/* Operational Costs Section */}
-      {pricingModel.operationalCosts && (
-        <div className="mt-8">
-          <h4 className="text-xl font-semibold mb-4">
-            <GlowText glowColor="red" intensity="low">
-              Operational Costs
-            </GlowText>
-          </h4>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Cost Breakdown */}
-            <Card className="border-2 border-border/50 bg-card/80 backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-lg">
-                  <GlowText glowColor="red" intensity="low">
-                    Monthly Cost Breakdown
-                  </GlowText>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {Object.entries(pricingModel.operationalCosts).map(([key, value]) => {
-                    if (key === 'totalMonthlyCost' || key === 'costPerUser') return null
-                    if (!value || typeof value === 'string') return null
-                    
-                    return (
-                      <div key={key} className="flex justify-between items-center py-2 border-b border-border/20 last:border-b-0">
-                        <div>
-                          <p className="font-medium text-white/90 capitalize">
-                            {key.replace(/([A-Z])/g, ' $1').trim()}
-                          </p>
-                          <p className="text-xs text-muted-foreground/70">
-                            {value.service}
-                          </p>
-                        </div>
-                        <div className="text-right">
-                          <p className="font-semibold text-white/90">
-                            {value.monthlyCost}
-                          </p>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Summary */}
-            <Card className="border-2 border-border/50 bg-card/80 backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-lg">
-                  <GlowText glowColor="red" intensity="low">
-                    Cost Summary
-                  </GlowText>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center py-3 border-b border-border/20">
-                    <p className="text-lg font-semibold text-white/90">
-                      Total Monthly Cost
-                    </p>
-                    <p className="text-2xl font-bold text-orange-400">
-                      {pricingModel.operationalCosts.totalMonthlyCost}
-                    </p>
-                  </div>
-                  <div className="flex justify-between items-center py-3">
-                    <p className="text-lg font-semibold text-white/90">
-                      Cost Per User
-                    </p>
-                    <p className="text-xl font-bold text-emerald-400">
-                      {pricingModel.operationalCosts.costPerUser}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      )}
     </div>
   )
 }
