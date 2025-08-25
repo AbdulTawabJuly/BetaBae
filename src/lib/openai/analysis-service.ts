@@ -9,6 +9,7 @@ import {
   ProjectAnalysisRequest,
   AnalysisReport,
   AnalysisResponse,
+  Competitor,
 } from "@/types/analysis"
 import { AnalysisModel, ANALYSIS_MODELS } from "./client"
 import { modelAvailabilityService } from "./model-availability"
@@ -79,8 +80,25 @@ export class AnalysisService {
           upsellPotential?: string
           customerPurchasingPower?: string
         }
-        improvements?: string[]
-        coreFeatures?: string[]
+        improvements?: string[] | Record<string, string[]>
+        coreFeatures?: string[] | {
+          mvpEssentials: Array<{
+            name: string
+            description: string
+            implementation: string
+          }>
+          competitiveAdvantages: Array<{
+            name: string
+            description: string
+            implementation: string
+          }>
+          userRetention: Array<{
+            name: string
+            description: string
+            implementation: string
+          }>
+        }
+        competitorSnapshot?: Competitor[]
         recommendedTechStack?: Record<
           string,
           { suggestions: string[]; reasoning: string }
@@ -156,6 +174,7 @@ export class AnalysisService {
           coreFeatures: analysisData.coreFeatures || [
             "Unable to generate features due to response format issues",
           ],
+          competitorSnapshot: analysisData.competitorSnapshot || [],
           recommendedTechStack: analysisData.recommendedTechStack || {
             frontend: {
               suggestions: ["Unable to generate"],
@@ -198,8 +217,9 @@ export class AnalysisService {
               analysisData.scores?.customerPurchasingPower ||
               "5/10 - Average purchasing power",
           },
-          improvements: analysisData.improvements || [],
-          coreFeatures: analysisData.coreFeatures || [],
+          improvements: analysisData.improvements as any || [],
+          coreFeatures: analysisData.coreFeatures as any || [],
+          competitorSnapshot: analysisData.competitorSnapshot || [],
           recommendedTechStack: analysisData.recommendedTechStack || {
             frontend: {
               suggestions: ["Unable to generate"],
