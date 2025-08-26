@@ -69,7 +69,7 @@ export const analysisResponseSchema = z.object({
           description: z.string(),
           strengths: z.array(z.string()),
           weaknesses: z.array(z.string()),
-          imageDescription: z.string(),
+      
           pricing: z.string(),
         })),
         recommendedTechStack: z.record(z.object({

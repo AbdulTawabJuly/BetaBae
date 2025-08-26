@@ -26,7 +26,6 @@ export interface Competitor {
   description: string
   strengths: string[]
   weaknesses: string[]
-  imageDescription: string
   pricing: string
 }
 

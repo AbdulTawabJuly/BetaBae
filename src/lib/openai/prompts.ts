@@ -27,7 +27,6 @@ Your output must always follow this strict JSON format:
       "description": "Brief overview of what they do and their market position",
       "strengths": ["Strength 1", "Strength 2", "Strength 3"],
       "weaknesses": ["Weakness 1", "Weakness 2", "Weakness 3"], 
-      "imageDescription": "Extremely detailed description of competitor's interface/dashboard for AI image generation. Include: exact layout (header, sidebar, main content area), specific UI elements (buttons, cards, tables, charts), color scheme (primary colors, accent colors), typography style, spacing, visual hierarchy, screen type (desktop/mobile), specific features visible on screen, and overall design aesthetic. Be precise about positioning, sizes, and visual details to generate accurate competitor interface mockup.",
       "pricing": "$X/month starting"
     }
   ],
@@ -306,16 +305,6 @@ Guidelines for analysis:
   * For each competitor, provide exactly 3 strengths and 3 weaknesses that are specific and actionable
   * Strengths should highlight what they do well that the new SaaS needs to compete against
   * Weaknesses should identify gaps and opportunities that the new SaaS can exploit
-  * Image descriptions must be extremely detailed and specific for accurate AI image generation:
-    - Specify exact layout structure (header position, sidebar location, main content area)
-    - Detail specific UI components (navigation menus, buttons, input fields, cards, tables, charts, modals)
-    - Include precise color palette (primary brand colors, background colors, accent colors, text colors)
-    - Describe typography (font styles, sizes, hierarchy)
-    - Specify spacing and visual hierarchy (padding, margins, alignment)
-    - Mention screen type and resolution (desktop full-screen, laptop view, tablet, mobile)
-    - Include specific features and content visible on the screen
-    - Describe overall design aesthetic (modern, minimal, corporate, playful, etc.)
-    - Add details about shadows, borders, icons, and visual effects
   * Pricing should reflect realistic market rates for similar SaaS solutions
   * Focus on competitors that validate the market opportunity while showing differentiation possibilities
 `

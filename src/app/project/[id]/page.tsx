@@ -62,10 +62,7 @@ export default function ProjectDetailPage() {
                 console.log(`✅ Strengths:`, competitor.strengths)
                 console.log(`❌ Weaknesses:`, competitor.weaknesses)
                 console.log(`💰 Pricing:`, competitor.pricing)
-                console.log(
-                  `🎨 Image Description:`,
-                  competitor.imageDescription
-                )
+
               }
             )
           } else {
