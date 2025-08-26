@@ -22,6 +22,7 @@ import ImprovementsSection from "@/components/global/ProjectDetails/improvements
 import CoreFeaturesSection from "@/components/global/ProjectDetails/core-features-section"
 import PricingModelSection from "@/components/global/ProjectDetails/pricing-model-section"
 import { Improvement } from "@/types/analysis-report"
+import { CompetitorImageGenerator } from "@/components/global/ProjectDetails/competitor-image-generator"
 
 export default function ProjectDetailPage() {
   const params = useParams()
@@ -54,14 +55,19 @@ export default function ProjectDetailPage() {
               "🏆 Competitor Analysis:",
               projectWithAnalysis.analysisReport.competitorSnapshot
             )
-            projectWithAnalysis.analysisReport.competitorSnapshot.forEach((competitor, index) => {
-              console.log(`🏆 Competitor ${index + 1}:`, competitor.name)
-              console.log(`📝 Description:`, competitor.description)
-              console.log(`✅ Strengths:`, competitor.strengths)
-              console.log(`❌ Weaknesses:`, competitor.weaknesses)
-              console.log(`💰 Pricing:`, competitor.pricing)
-              console.log(`🎨 Image Description:`, competitor.imageDescription)
-            })
+            projectWithAnalysis.analysisReport.competitorSnapshot.forEach(
+              (competitor, index) => {
+                console.log(`🏆 Competitor ${index + 1}:`, competitor.name)
+                console.log(`📝 Description:`, competitor.description)
+                console.log(`✅ Strengths:`, competitor.strengths)
+                console.log(`❌ Weaknesses:`, competitor.weaknesses)
+                console.log(`💰 Pricing:`, competitor.pricing)
+                console.log(
+                  `🎨 Image Description:`,
+                  competitor.imageDescription
+                )
+              }
+            )
           } else {
             console.log("⚠️ No competitor analysis found for this project")
           }
@@ -182,6 +188,13 @@ export default function ProjectDetailPage() {
         <PricingModelSection
           pricingModel={project?.analysisReport?.pricingModel}
         />
+
+        {project?.analysisReport?.competitorSnapshot?.map((competitor) => (
+          <CompetitorImageGenerator
+            key={competitor.name}
+            competitor={competitor}
+          />
+        ))}
       </div>
     </div>
   )
