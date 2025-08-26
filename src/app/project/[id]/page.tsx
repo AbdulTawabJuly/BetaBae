@@ -49,25 +49,6 @@ export default function ProjectDetailPage() {
               : undefined,
           }
           setProject(projectWithAnalysis)
-          // Console log competitor analysis
-          if (projectWithAnalysis.analysisReport?.competitorSnapshot) {
-            console.log(
-              "🏆 Competitor Analysis:",
-              projectWithAnalysis.analysisReport.competitorSnapshot
-            )
-            projectWithAnalysis.analysisReport.competitorSnapshot.forEach(
-              (competitor, index) => {
-                console.log(`🏆 Competitor ${index + 1}:`, competitor.name)
-                console.log(`📝 Description:`, competitor.description)
-                console.log(`✅ Strengths:`, competitor.strengths)
-                console.log(`❌ Weaknesses:`, competitor.weaknesses)
-                console.log(`💰 Pricing:`, competitor.pricing)
-
-              }
-            )
-          } else {
-            console.log("⚠️ No competitor analysis found for this project")
-          }
         } else {
           setError(projectResponse.error || "Failed to fetch project")
         }
