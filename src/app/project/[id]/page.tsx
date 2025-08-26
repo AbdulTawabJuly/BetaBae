@@ -22,7 +22,7 @@ import ImprovementsSection from "@/components/global/ProjectDetails/improvements
 import CoreFeaturesSection from "@/components/global/ProjectDetails/core-features-section"
 import PricingModelSection from "@/components/global/ProjectDetails/pricing-model-section"
 import { Improvement } from "@/types/analysis-report"
-import { CompetitorImageGenerator } from "@/components/global/ProjectDetails/competitor-image-generator"
+import CompetitorsSection from "@/components/global/ProjectDetails/competitors-section"
 
 export default function ProjectDetailPage() {
   const params = useParams()
@@ -189,12 +189,15 @@ export default function ProjectDetailPage() {
           pricingModel={project?.analysisReport?.pricingModel}
         />
 
-        {project?.analysisReport?.competitorSnapshot?.map((competitor) => (
-          <CompetitorImageGenerator
-            key={competitor.name}
-            competitor={competitor}
+        {/* Spacing */}
+        <div className="h-8" />
+
+        {/* Competitors Section */}
+        {project?.analysisReport?.competitorSnapshot && project.analysisReport.competitorSnapshot.length > 0 && (
+          <CompetitorsSection
+            competitors={project.analysisReport.competitorSnapshot}
           />
-        ))}
+        )}
       </div>
     </div>
   )
