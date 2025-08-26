@@ -23,7 +23,7 @@ export default function CompetitorsSection({ competitors }: CompetitorsSectionPr
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {competitors.map((competitor, index) => (
+        {competitors.map((competitor) => (
           <Card key={competitor.name} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
             {/* Gradient border effect */}
             <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg" />

@@ -217,8 +217,8 @@ export class AnalysisService {
               analysisData.scores?.customerPurchasingPower ||
               "5/10 - Average purchasing power",
           },
-          improvements: analysisData.improvements as any || [],
-          coreFeatures: analysisData.coreFeatures as any || [],
+          improvements: (analysisData.improvements || []) as string[],
+          coreFeatures: (analysisData.coreFeatures || []) as string[],
           competitorSnapshot: analysisData.competitorSnapshot || [],
           recommendedTechStack: analysisData.recommendedTechStack || {
             frontend: {

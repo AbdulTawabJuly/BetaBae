@@ -8,7 +8,31 @@ import {
   CreateAnalysisReportRequest,
   AnalysisReportResponse,
   AnalysisReportsResponse,
+  Competitor,
+  Improvement,
+  CoreFeatures,
 } from "@/types/analysis-report"
+
+/**
+ * Helper function to parse database JSON data to proper TypeScript types
+ */
+function parseAnalysisReportFromDB(dbReport: unknown): AnalysisReport {
+  const report = dbReport as Record<string, unknown>
+  return {
+    ...report,
+    competitorSnapshot: report.competitorSnapshot as Competitor[],
+    improvements: report.improvements as Improvement[] | Record<string, string[]>,
+    coreFeatures: report.coreFeatures as CoreFeatures | string[],
+    recommendedTechStack: report.recommendedTechStack as Record<string, { suggestions: string[]; reasoning: string }>,
+    pricingModel: report.pricingModel as {
+      basicPlan: { price: string; features: string[] }
+      proPlan: { price: string; features: string[] }
+      enterprisePlan: { price: string; features: string[] }
+    },
+    createdAt: report.createdAt as Date,
+    updatedAt: report.updatedAt as Date,
+  } as AnalysisReport
+}
 
 export class AnalysisReportService {
   private static instance: AnalysisReportService
@@ -66,7 +90,7 @@ export class AnalysisReportService {
 
       return {
         success: true,
-        data: analysisReport as AnalysisReport,
+        data: parseAnalysisReportFromDB(analysisReport),
       }
     } catch (error) {
       console.error("❌ Error creating analysis report:", error)
@@ -95,7 +119,7 @@ export class AnalysisReportService {
 
       return {
         success: true,
-        data: analysisReport as AnalysisReport,
+        data: parseAnalysisReportFromDB(analysisReport),
       }
     } catch (error) {
       console.error("❌ Error fetching analysis report:", error)
@@ -118,7 +142,7 @@ export class AnalysisReportService {
 
       return {
         success: true,
-        data: analysisReports as AnalysisReport[],
+        data: analysisReports.map(report => parseAnalysisReportFromDB(report)),
       }
     } catch (error) {
       console.error("❌ Error fetching analysis reports:", error)
@@ -148,7 +172,7 @@ export class AnalysisReportService {
 
       return {
         success: true,
-        data: analysisReport as AnalysisReport,
+        data: parseAnalysisReportFromDB(analysisReport),
       }
     } catch (error) {
       console.error("❌ Error fetching analysis report by project:", error)
@@ -172,7 +196,7 @@ export class AnalysisReportService {
 
       return {
         success: true,
-        data: analysisReport as AnalysisReport,
+        data: parseAnalysisReportFromDB(analysisReport),
       }
     } catch (error) {
       console.error("❌ Error deleting analysis report:", error)
@@ -194,7 +218,7 @@ export class AnalysisReportService {
 
       return {
         success: true,
-        data: analysisReports as AnalysisReport[],
+        data: analysisReports.map(report => parseAnalysisReportFromDB(report)),
       }
     } catch (error) {
       console.error("❌ Error fetching all analysis reports:", error)
