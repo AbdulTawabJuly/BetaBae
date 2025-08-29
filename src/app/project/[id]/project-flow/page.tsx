@@ -1,20 +1,15 @@
 "use client"
 
 import React from "react"
-import { useParams } from "next/navigation"
 import MysticBackground from "@/components/ui/mystic-background"
 import FloatingParticles from "@/components/ui/floating-particles"
 import { Background, BackgroundVariant, ReactFlowProvider } from "reactflow"
-import ProjectNavbar from "@/components/global/Navbar/project-navbar"
 
 export default function ProjectFlowPage() {
-  const params = useParams()
-  const projectId = params.id as string
   return (
-    <div className="min-h-screen relative overflow-hidden">
+    <>
       <MysticBackground />
       <FloatingParticles />
-      <ProjectNavbar projectId={projectId} />
       {/* Main Content */}
       <div className="w-full flex-1 p-6 flex flex-col">
         <div className="text-center mb-6">
@@ -42,6 +37,6 @@ export default function ProjectFlowPage() {
           </ReactFlowProvider>
         </div>
       </div>
-    </div>
+    </>
   )
 }

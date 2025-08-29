@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react"
 import { useParams } from "next/navigation"
 import MysticBackground from "@/components/ui/mystic-background"
 import FloatingParticles from "@/components/ui/floating-particles"
-import ProjectNavbar from "@/components/global/Navbar/project-navbar"
 import ProjectLoading from "@/components/global/ProjectDetails/project-loading"
 import ProjectError from "@/components/global/ProjectDetails/project-error"
 import ProjectHeader from "@/components/global/ProjectDetails/project-header"
@@ -79,12 +78,9 @@ export default function ProjectDetailPage() {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
+    <>
       <MysticBackground />
       <FloatingParticles />
-
-      {/* Navbar */}
-      <ProjectNavbar projectId={projectId} />
 
       {/* Main Content */}
       <div className="w-full flex-1 p-6 flex flex-col">
@@ -177,6 +173,6 @@ export default function ProjectDetailPage() {
           />
         )}
       </div>
-    </div>
+    </>
   )
 }

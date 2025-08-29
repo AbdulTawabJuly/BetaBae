@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import MysticalLogo from "@/components/ui/mystical-logo"
 import GlowText from "@/components/ui/glow-text"
@@ -12,6 +12,11 @@ interface ProjectNavbarProps {
 
 export default function ProjectNavbar({ projectId }: ProjectNavbarProps) {
   const router = useRouter()
+  const pathname = usePathname()
+
+  const isAnalysisPage = pathname === `/project/${projectId}`
+  const isDiagramPage = pathname === `/project/${projectId}/project-flow`
+  const isKanbanPage = pathname === `/project/${projectId}/progress`
 
   return (
     <nav className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
@@ -35,24 +40,36 @@ export default function ProjectNavbar({ projectId }: ProjectNavbarProps) {
       <div className="flex items-center gap-1">
         <Button
           variant="ghost"
-          className="bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
+          className={
+            isAnalysisPage
+              ? "bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
+              : "hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
+          }
           onClick={() => router.push(`/project/${projectId}`)}
         >
           Analysis
         </Button>
         <Button
           variant="ghost"
-          className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
+          className={
+            isDiagramPage
+              ? "bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
+              : "hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
+          }
           onClick={() => router.push(`/project/${projectId}/project-flow`)}
         >
-          Diagram
+          Project Flow
         </Button>
         <Button
           variant="ghost"
-          className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
+          className={
+            isKanbanPage
+              ? "bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
+              : "hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
+          }
           onClick={() => router.push(`/project/${projectId}/progress`)}
         >
-          Project Progress{" "}
+          Project Progress
         </Button>
       </div>
     </nav>

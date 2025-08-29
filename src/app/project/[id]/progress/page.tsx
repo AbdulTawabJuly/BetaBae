@@ -1,22 +1,14 @@
 "use client"
 
 import React from "react"
-import { useParams } from "next/navigation"
 import MysticBackground from "@/components/ui/mystic-background"
 import FloatingParticles from "@/components/ui/floating-particles"
-import ProjectNavbar from "@/components/global/Navbar/project-navbar"
 
 export default function KanbanPage() {
-  const params = useParams()
-  const projectId = params.id as string
-
   return (
     <div className="min-h-screen relative overflow-hidden">
       <MysticBackground />
       <FloatingParticles />
-
-      {/* Navbar */}
-      <ProjectNavbar projectId={projectId} />
 
       {/* Main Content */}
       <div className="w-full flex-1 p-6 flex flex-col">
