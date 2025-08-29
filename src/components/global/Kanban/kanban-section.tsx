@@ -46,7 +46,7 @@ export default function KanbanSection({
   }
 
   return (
-    <Card className={`w-80 h-fit ${getSectionColor(section.status)}`}>
+    <Card className={`w-96 h-fit ${getSectionColor(section.status)}`}>
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className={`text-lg font-semibold ${getSectionTitleColor(section.status)}`}>

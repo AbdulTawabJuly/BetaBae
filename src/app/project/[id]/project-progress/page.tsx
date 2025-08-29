@@ -23,7 +23,7 @@ export default function ProjectProgressPage() {
         </div>
 
         {/* Kanban Board */}
-        <div className="flex-1">
+        <div className="flex-1 flex justify-center items-center">
           <KanbanBoard />
         </div>
       </div>

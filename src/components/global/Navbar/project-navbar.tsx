@@ -67,7 +67,7 @@ export default function ProjectNavbar({ projectId }: ProjectNavbarProps) {
               ? "bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
               : "hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
           }
-          onClick={() => router.push(`/project/${projectId}/progress`)}
+          onClick={() => router.push(`/project/${projectId}/project-progress`)}
         >
           Project Progress
         </Button>

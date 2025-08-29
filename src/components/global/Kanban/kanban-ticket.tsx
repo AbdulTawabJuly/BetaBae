@@ -33,12 +33,12 @@ export default function KanbanTicket({ ticket }: KanbanTicketProps) {
   }
 
   return (
-    <Card className="mb-3 hover:shadow-md transition-shadow cursor-pointer group">
+    <Card className="mb-3 hover:shadow-md hover:scale-105 transition-all duration-200 cursor-pointer group">
       <CardContent className="p-4">
         <div className="space-y-3">
           {/* Ticket Header */}
           <div className="flex items-start justify-between">
-            <h3 className="font-semibold text-sm text-gray-900 group-hover:text-purple-600 transition-colors">
+            <h3 className="font-semibold text-sm text-purple-600 transition-colors">
               {ticket.name}
             </h3>
             <Badge className={`text-xs ${getStatusColor(ticket.status)}`}>
