@@ -1,20 +1,11 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
-import { useParams, useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
+import React from "react"
 import MysticBackground from "@/components/ui/mystic-background"
 import FloatingParticles from "@/components/ui/floating-particles"
-import MysticalLogo from "@/components/ui/mystical-logo"
-import GlowText from "@/components/ui/glow-text"
-import { getProject } from "@/lib/api"
-import { Project } from "@/types/project"
 import { Background, BackgroundVariant, ReactFlowProvider } from "reactflow"
 
 export default function ProjectFlowPage() {
-  const router = useRouter()
-
-
   return (
     <div className="min-h-screen relative overflow-hidden">
       <MysticBackground />
