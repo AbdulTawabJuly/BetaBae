@@ -49,6 +49,7 @@ export default function ProjectNavbar({ projectId }: ProjectNavbarProps) {
         <Button
           variant="ghost"
           className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
+          onClick={() => router.push(`/project/${projectId}/kanban`)}
         >
           Kanban Board
         </Button>
