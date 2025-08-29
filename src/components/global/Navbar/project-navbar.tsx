@@ -36,6 +36,7 @@ export default function ProjectNavbar({ projectId }: ProjectNavbarProps) {
         <Button
           variant="ghost"
           className="bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
+          onClick={() => router.push(`/project/${projectId}`)}
         >
           Analysis
         </Button>
@@ -49,9 +50,9 @@ export default function ProjectNavbar({ projectId }: ProjectNavbarProps) {
         <Button
           variant="ghost"
           className="hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
-          onClick={() => router.push(`/project/${projectId}/kanban`)}
+          onClick={() => router.push(`/project/${projectId}/progress`)}
         >
-          Kanban Board
+          Project Progress{" "}
         </Button>
       </div>
     </nav>
