@@ -4,7 +4,7 @@ import React from "react"
 import MysticBackground from "@/components/ui/mystic-background"
 import FloatingParticles from "@/components/ui/floating-particles"
 
-export default function KanbanPage() {
+export default function ProjectProgressPage() {
   return (
     <div className="min-h-screen relative overflow-hidden">
       <MysticBackground />

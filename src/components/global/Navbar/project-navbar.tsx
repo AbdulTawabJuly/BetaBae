@@ -16,7 +16,7 @@ export default function ProjectNavbar({ projectId }: ProjectNavbarProps) {
 
   const isAnalysisPage = pathname === `/project/${projectId}`
   const isDiagramPage = pathname === `/project/${projectId}/project-flow`
-  const isKanbanPage = pathname === `/project/${projectId}/progress`
+  const isProjectProgressPage = pathname === `/project/${projectId}/progress`
 
   return (
     <nav className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
@@ -63,7 +63,7 @@ export default function ProjectNavbar({ projectId }: ProjectNavbarProps) {
         <Button
           variant="ghost"
           className={
-            isKanbanPage
+            isProjectProgressPage
               ? "bg-mystic-purple/40 text-mystic-purple border border-mystic-purple/60 shadow-lg shadow-mystic-purple/20"
               : "hover:bg-mystic-purple/20 hover:text-mystic-purple hover:border hover:border-mystic-purple/50"
           }
