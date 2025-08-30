@@ -16,7 +16,7 @@ export default function ProjectNavbar({ projectId }: ProjectNavbarProps) {
 
   const isAnalysisPage = pathname === `/project/${projectId}`
   const isDiagramPage = pathname === `/project/${projectId}/project-flow`
-  const isProjectProgressPage = pathname === `/project/${projectId}/progress`
+  const isProjectProgressPage = pathname === `/project/${projectId}/project-progress`
 
   return (
     <nav className="relative z-20 p-4 border-b border-border/50 bg-card/80 backdrop-blur-xl flex items-center justify-between w-full">
