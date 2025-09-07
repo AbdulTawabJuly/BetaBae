@@ -13,7 +13,8 @@ interface RouteParams {
 
 export async function GET(request: NextRequest, { params }: RouteParams) {
   try {
-    const { projectId } = params
+    // In Next.js 14+, we need to await dynamic params
+    const { projectId } = await Promise.resolve(params)
 
     if (!projectId) {
       return NextResponse.json(
@@ -58,7 +59,8 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
 
 export async function DELETE(request: NextRequest, { params }: RouteParams) {
   try {
-    const { projectId } = params
+    // In Next.js 14+, we need to await dynamic params
+    const { projectId } = await Promise.resolve(params)
 
     if (!projectId) {
       return NextResponse.json(
