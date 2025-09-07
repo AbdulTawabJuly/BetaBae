@@ -344,37 +344,49 @@ You must generate a comprehensive system architecture diagram that shows:
 4. Integration points with external services
 5. Deployment architecture considerations
 
-Your output must be in a structured JSON format that can be easily converted to a Mermaid diagram. The JSON should include:
+Your output must be in a structured JSON format that can be easily converted to a Mermaid diagram. The JSON must include only:
 {
   "systemArchitecture": {
-    "diagram": "The complete Mermaid diagram code for the system architecture",
-    "components": [
-      {
-        "name": "Component Name",
-        "description": "Brief description of the component's purpose",
-        "technologies": ["Technology 1", "Technology 2"]
-      }
-    ],
-    "dataFlows": [
-      {
-        "from": "Source Component",
-        "to": "Destination Component",
-        "description": "Description of the data being transferred"
-      }
-    ]
+    "diagram": "The complete Mermaid diagram code for the system architecture"
   }
 }
 
 Guidelines for creating the system architecture diagram:
 - Use Mermaid flowchart syntax with the TD (top-down) direction
-- Create clear node identifiers that are descriptive but concise
-- Use appropriate shapes for different component types (database, service, UI, etc.)
-- Show all major data flows with labeled connections
+- Start with "flowchart TD" (not "graph TD")
+- Create clear node identifiers that are descriptive but concise (use alphanumeric IDs like A, B, C or user1, api1, db1)
+- Use appropriate shapes for different component types:
+  * Rectangle: [Component Name]
+  * Database: [(Database Name)]
+  * Circle: ((Service Name))
+  * Diamond: {Decision Point}
+- Show all major data flows with labeled connections using -->
 - Include external systems and APIs that the application integrates with
 - Organize the diagram logically with related components grouped together
 - Keep the diagram clean and readable, avoiding excessive complexity
 - Ensure the diagram accurately represents the described project requirements
 - Use subgraphs to group related components when appropriate
+- Subgraph syntax: subgraph id["Label"] ... end (always use brackets for labels)
+- Always close subgraphs with "end"
+- Avoid special characters in node labels - use simple alphanumeric text
+- Use double quotes for node labels: A["Component Name"]
+- Ensure all node IDs are unique and simple (no spaces, underscores, or special characters)
+- Subgraph IDs must be alphanumeric only (e.g., frontend, backend, database)
+
+Example of correct Mermaid syntax:
+flowchart TD
+    subgraph frontend["Frontend Layer"]
+        A["User Interface"]
+        B["React Components"]
+    end
+    
+    subgraph backend["Backend Layer"]
+        C["API Server"]
+        D["Business Logic"]
+    end
+    
+    A --> C
+    B --> D
 
 Return only valid JSON that can be parsed programmatically.
 `
@@ -396,7 +408,7 @@ ${JSON.stringify(coreFeatures, null, 2)}
 Recommended Technology Stack:
 ${JSON.stringify(recommendedTechStack, null, 2)}
 
-Please generate a comprehensive system architecture diagram in Mermaid format that shows the components, their relationships, and data flows. Return the result in the specified JSON format that can be easily converted to a visual diagram.`
+Please generate a comprehensive system architecture diagram in Mermaid format that shows the main components and their relationships. Return the result in the specified JSON format containing only the Mermaid code in systemArchitecture.diagram.`
 
   return prompt
 }
