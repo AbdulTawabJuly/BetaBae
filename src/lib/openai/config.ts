@@ -3,12 +3,7 @@
 // Provides centralized configuration management for all analysis operations
 
 import { AnalysisConfig } from "@/types/analysis"
-import {
-  ANALYSIS_MODELS,
-  AnalysisModel,
-  DIAGRAM_MODELS,
-  DiagramModel,
-} from "./client"
+import { ANALYSIS_MODELS, AnalysisModel, DIAGRAM_MODELS, DiagramModel } from "./client"
 
 // Define diagram config interface
 export interface DiagramConfig {
@@ -50,7 +45,7 @@ export const RATE_LIMIT_CONFIG = {
 export const DIAGRAM_CONFIGS: Record<DiagramModel, DiagramConfig> = {
   GPT_5: {
     model: DIAGRAM_MODELS.GPT_5,
-    maxTokens: 8000,
+    maxTokens: 8000, // Allow more headroom for GPT-5 output
     temperature: 0.2, // Lower temperature for more deterministic diagram generation
     topP: 0.9,
     frequencyPenalty: 0.1,
@@ -72,4 +67,8 @@ export const COST_ESTIMATES = {
     input: 0.007, // $0.007 per 1K input tokens
     output: 0.021, // $0.021 per 1K output tokens
   },
+  "gpt-4o": {
+    input: 0.005, // $0.005 per 1K input tokens
+    output: 0.015, // $0.015 per 1K output tokens
+  }
 }
