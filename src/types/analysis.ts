@@ -2,6 +2,8 @@
 // Defines data structures for analysis requests, reports, and responses
 // Ensures type safety across the analysis pipeline
 
+import { RecommendedTechStack } from "./analysis-report"
+
 export interface Competitor {
   name: string
   description: string
@@ -33,7 +35,7 @@ export interface AnalysisReport {
     improvements: string[]
     coreFeatures: string[]
     competitorSnapshot: Competitor[]
-    recommendedTechStack: Record<string, { suggestions: string[]; reasoning: string }>
+    recommendedTechStack: RecommendedTechStack
     pricingModel: {
       basicPlan: {
         price: string

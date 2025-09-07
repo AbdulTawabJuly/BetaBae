@@ -41,6 +41,15 @@ export interface CoreFeatures {
   userRetention: CoreFeature[]
 }
 
+export interface TechStackItem {
+  suggestions: string[]
+  reasoning: string
+}
+
+export interface RecommendedTechStack {
+  [category: string]: TechStackItem
+}
+
 export interface AnalysisReport {
   id: string
   userId: string
@@ -60,10 +69,7 @@ export interface AnalysisReport {
   improvements: Improvement[] | Record<string, string[]>
   coreFeatures: CoreFeatures | string[]
   competitorSnapshot: Competitor[]
-  recommendedTechStack: Record<
-    string,
-    { suggestions: string[]; reasoning: string }
-  >
+  recommendedTechStack: RecommendedTechStack
 
   // Pricing model
   pricingModel: {
@@ -107,10 +113,7 @@ export interface CreateAnalysisReportRequest {
     improvements: Improvement[]
     coreFeatures: string[]
     competitorSnapshot: Competitor[]
-    recommendedTechStack: Record<
-      string,
-      { suggestions: string[]; reasoning: string }
-    >
+    recommendedTechStack: RecommendedTechStack
     pricingModel: {
       basicPlan: { price: string; features: string[] }
       proPlan: { price: string; features: string[] }
