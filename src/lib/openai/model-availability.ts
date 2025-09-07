@@ -3,7 +3,12 @@
 // Ensures only supported models are exposed to clients
 
 import { openai } from "./client"
-import { ANALYSIS_MODELS, AnalysisModel } from "./client"
+import {
+  ANALYSIS_MODELS,
+  AnalysisModel,
+  DIAGRAM_MODELS,
+  DiagramModel,
+} from "./client"
 
 export interface AvailableModel {
   id: string
@@ -29,8 +34,8 @@ export interface AvailableModel {
 }
 
 export interface ModelAvailabilityStatus {
-  available: AnalysisModel[]
-  unavailable: AnalysisModel[]
+  available: (AnalysisModel | DiagramModel)[]
+  unavailable: (AnalysisModel | DiagramModel)[]
   lastChecked: Date
   isStale: boolean
   error?: string
@@ -53,32 +58,60 @@ class ModelAvailabilityService {
     return ModelAvailabilityService.instance
   }
 
-  public async getAvailableModels(): Promise<AnalysisModel[]> {
+  public async getAvailableModels(): Promise<(AnalysisModel | DiagramModel)[]> {
     await this.ensureModelsChecked()
-    return Array.from(this.availableModels) as AnalysisModel[]
+    return Array.from(this.availableModels) as (AnalysisModel | DiagramModel)[]
   }
 
-  public async isModelAvailable(model: AnalysisModel): Promise<boolean> {
+  public async isModelAvailable(
+    model: AnalysisModel | DiagramModel
+  ): Promise<boolean> {
     await this.ensureModelsChecked()
-    
+
     // If cache is still empty after check, assume model is available as fallback
     if (this.availableModels.size === 0) {
-      console.warn("⚠️ Model cache is empty, assuming model is available as fallback")
+      console.warn(
+        "⚠️ Model cache is empty, assuming model is available as fallback"
+      )
       return true
     }
-    
-    return this.availableModels.has(ANALYSIS_MODELS[model])
+
+    // Check if it's an analysis model or diagram model
+    if (Object.keys(ANALYSIS_MODELS).includes(model as string)) {
+      return this.availableModels.has(ANALYSIS_MODELS[model as AnalysisModel])
+    } else if (Object.keys(DIAGRAM_MODELS).includes(model as string)) {
+      return this.availableModels.has(DIAGRAM_MODELS[model as DiagramModel])
+    }
+
+    return false
   }
 
   public async getAvailabilityStatus(): Promise<ModelAvailabilityStatus> {
     await this.ensureModelsChecked()
-    
-    const allModels = Object.keys(ANALYSIS_MODELS) as AnalysisModel[]
-    const available: AnalysisModel[] = []
-    const unavailable: AnalysisModel[] = []
 
-    for (const model of allModels) {
+    // Get all models (both analysis and diagram)
+    const allAnalysisModels = Object.keys(ANALYSIS_MODELS) as AnalysisModel[]
+    const allDiagramModels = Object.keys(DIAGRAM_MODELS) as DiagramModel[]
+    const available: (AnalysisModel | DiagramModel)[] = []
+    const unavailable: (AnalysisModel | DiagramModel)[] = []
+
+    // Check analysis models
+    for (const model of allAnalysisModels) {
       if (this.availableModels.has(ANALYSIS_MODELS[model])) {
+        available.push(model)
+      } else {
+        unavailable.push(model)
+      }
+    }
+
+    // Check diagram models
+    for (const model of allDiagramModels) {
+      // Skip if it's already checked as an analysis model (since they may use the same underlying model)
+      if (allAnalysisModels.includes(model as any)) {
+        continue
+      }
+
+      if (this.availableModels.has(DIAGRAM_MODELS[model])) {
         available.push(model)
       } else {
         unavailable.push(model)
@@ -113,7 +146,7 @@ class ModelAvailabilityService {
 
     this.isChecking = true
     this.checkPromise = this.performModelCheck()
-    
+
     try {
       await this.checkPromise
     } finally {
@@ -125,31 +158,47 @@ class ModelAvailabilityService {
   private async performModelCheck(): Promise<void> {
     try {
       console.log("🔄 Checking OpenAI model availability...")
-      
+
       const response = await openai.models.list()
-      const availableModelIds = new Set(response.data.map(model => model.id))
-      
-      // Intersect with our supported models
+      const availableModelIds = new Set(response.data.map((model) => model.id))
+
+      // Intersect with our supported models (both analysis and diagram)
       for (const [, modelId] of Object.entries(ANALYSIS_MODELS)) {
         if (availableModelIds.has(modelId)) {
           this.availableModels.add(modelId)
         }
       }
 
+      for (const [, modelId] of Object.entries(DIAGRAM_MODELS)) {
+        if (availableModelIds.has(modelId)) {
+          this.availableModels.add(modelId)
+        }
+      }
+
       this.lastCheck = new Date()
-      
-      console.log(`✅ Model availability check completed. Available: ${this.availableModels.size}/${Object.keys(ANALYSIS_MODELS).length} models`)
+
+      const totalModels = new Set([
+        ...Object.values(ANALYSIS_MODELS),
+        ...Object.values(DIAGRAM_MODELS),
+      ]).size
+
+      console.log(
+        `✅ Model availability check completed. Available: ${this.availableModels.size}/${totalModels} models`
+      )
       console.log("📋 Available models:", Array.from(this.availableModels))
-      
     } catch (error) {
       console.error("❌ Failed to check model availability:", error)
-      
+
       // If we can't check, assume all models are available as fallback
       // This prevents the service from being completely broken
       for (const modelId of Object.values(ANALYSIS_MODELS)) {
         this.availableModels.add(modelId)
       }
-      
+
+      for (const modelId of Object.values(DIAGRAM_MODELS)) {
+        this.availableModels.add(modelId)
+      }
+
       this.lastCheck = new Date()
     }
   }
@@ -166,12 +215,18 @@ class ModelAvailabilityService {
     availableCount: number
     totalCount: number
   } {
+    // Count unique models across both analysis and diagram models
+    const totalUniqueModels = new Set([
+      ...Object.values(ANALYSIS_MODELS),
+      ...Object.values(DIAGRAM_MODELS),
+    ]).size
+
     return {
       lastCheck: this.lastCheck,
       isStale: this.isCacheStale(),
       cacheDurationMs: this.CACHE_DURATION_MS,
       availableCount: this.availableModels.size,
-      totalCount: Object.keys(ANALYSIS_MODELS).length,
+      totalCount: totalUniqueModels,
     }
   }
 }
@@ -180,6 +235,6 @@ class ModelAvailabilityService {
 export const modelAvailabilityService = ModelAvailabilityService.getInstance()
 
 // Initialize model availability on module load (non-blocking)
-modelAvailabilityService.refreshModels().catch(error => {
+modelAvailabilityService.refreshModels().catch((error) => {
   console.error("Failed to initialize model availability:", error)
 })
