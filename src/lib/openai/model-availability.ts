@@ -3,12 +3,7 @@
 // Ensures only supported models are exposed to clients
 
 import { openai } from "./client"
-import {
-  ANALYSIS_MODELS,
-  AnalysisModel,
-  DIAGRAM_MODELS,
-  DiagramModel,
-} from "./client"
+import { ANALYSIS_MODELS, AnalysisModel } from "./client"
 
 export interface AvailableModel {
   id: string
@@ -34,8 +29,8 @@ export interface AvailableModel {
 }
 
 export interface ModelAvailabilityStatus {
-  available: (AnalysisModel | DiagramModel)[]
-  unavailable: (AnalysisModel | DiagramModel)[]
+  available: AnalysisModel[]
+  unavailable: AnalysisModel[]
   lastChecked: Date
   isStale: boolean
   error?: string
@@ -58,14 +53,12 @@ class ModelAvailabilityService {
     return ModelAvailabilityService.instance
   }
 
-  public async getAvailableModels(): Promise<(AnalysisModel | DiagramModel)[]> {
+  public async getAvailableModels(): Promise<AnalysisModel[]> {
     await this.ensureModelsChecked()
-    return Array.from(this.availableModels) as (AnalysisModel | DiagramModel)[]
+    return Array.from(this.availableModels) as AnalysisModel[]
   }
 
-  public async isModelAvailable(
-    model: AnalysisModel | DiagramModel
-  ): Promise<boolean> {
+  public async isModelAvailable(model: AnalysisModel): Promise<boolean> {
     await this.ensureModelsChecked()
 
     // If cache is still empty after check, assume model is available as fallback
@@ -76,48 +69,24 @@ class ModelAvailabilityService {
       return true
     }
 
-    // Check if it's an analysis model or diagram model
-    if (Object.keys(ANALYSIS_MODELS).includes(model as string)) {
-      return this.availableModels.has(ANALYSIS_MODELS[model as AnalysisModel])
-    } else if (Object.keys(DIAGRAM_MODELS).includes(model as string)) {
-      return this.availableModels.has(DIAGRAM_MODELS[model as DiagramModel])
-    }
-
-    return false
+    return this.availableModels.has(ANALYSIS_MODELS[model])
   }
 
   public async getAvailabilityStatus(): Promise<ModelAvailabilityStatus> {
     await this.ensureModelsChecked()
 
-    // Get all models (both analysis and diagram)
-    const allAnalysisModels = Object.keys(ANALYSIS_MODELS) as AnalysisModel[]
-    const allDiagramModels = Object.keys(DIAGRAM_MODELS) as DiagramModel[]
-    const available: (AnalysisModel | DiagramModel)[] = []
-    const unavailable: (AnalysisModel | DiagramModel)[] = []
+    const allModels = Object.keys(ANALYSIS_MODELS) as AnalysisModel[]
+    const available: AnalysisModel[] = []
+    const unavailable: AnalysisModel[] = []
 
     // Check analysis models
-    for (const model of allAnalysisModels) {
+    for (const model of allModels) {
       if (this.availableModels.has(ANALYSIS_MODELS[model])) {
         available.push(model)
       } else {
         unavailable.push(model)
       }
     }
-
-    // Check diagram models
-    for (const model of allDiagramModels) {
-      // Skip if it's already checked as an analysis model (since they may use the same underlying model)
-      if (allAnalysisModels.includes(model as any)) {
-        continue
-      }
-
-      if (this.availableModels.has(DIAGRAM_MODELS[model])) {
-        available.push(model)
-      } else {
-        unavailable.push(model)
-      }
-    }
-
     return {
       available,
       unavailable,
@@ -169,21 +138,12 @@ class ModelAvailabilityService {
         }
       }
 
-      for (const [, modelId] of Object.entries(DIAGRAM_MODELS)) {
-        if (availableModelIds.has(modelId)) {
-          this.availableModels.add(modelId)
-        }
-      }
-
       this.lastCheck = new Date()
 
-      const totalModels = new Set([
-        ...Object.values(ANALYSIS_MODELS),
-        ...Object.values(DIAGRAM_MODELS),
-      ]).size
-
       console.log(
-        `✅ Model availability check completed. Available: ${this.availableModels.size}/${totalModels} models`
+        `✅ Model availability check completed. Available: ${
+          this.availableModels.size
+        }/${Object.keys(ANALYSIS_MODELS).length} models`
       )
       console.log("📋 Available models:", Array.from(this.availableModels))
     } catch (error) {
@@ -194,11 +154,6 @@ class ModelAvailabilityService {
       for (const modelId of Object.values(ANALYSIS_MODELS)) {
         this.availableModels.add(modelId)
       }
-
-      for (const modelId of Object.values(DIAGRAM_MODELS)) {
-        this.availableModels.add(modelId)
-      }
-
       this.lastCheck = new Date()
     }
   }
@@ -215,18 +170,12 @@ class ModelAvailabilityService {
     availableCount: number
     totalCount: number
   } {
-    // Count unique models across both analysis and diagram models
-    const totalUniqueModels = new Set([
-      ...Object.values(ANALYSIS_MODELS),
-      ...Object.values(DIAGRAM_MODELS),
-    ]).size
-
     return {
       lastCheck: this.lastCheck,
       isStale: this.isCacheStale(),
       cacheDurationMs: this.CACHE_DURATION_MS,
       availableCount: this.availableModels.size,
-      totalCount: totalUniqueModels,
+      totalCount: Object.keys(ANALYSIS_MODELS).length,
     }
   }
 }
