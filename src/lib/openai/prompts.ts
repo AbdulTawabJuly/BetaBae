@@ -3,6 +3,7 @@
 // Ensures proper JSON formatting and comprehensive analysis coverage
 
 import { AnalysisPrompt } from "@/types/analysis"
+import { CoreFeatures, RecommendedTechStack } from "@/types/analysis-report"
 
 export const ANALYSIS_SYSTEM_PROMPT = `
 You are an expert SaaS evaluator, business analyst, and technical consultant. 
@@ -330,5 +331,84 @@ export const createAnalysisPrompt = (
   return {
     system: ANALYSIS_SYSTEM_PROMPT,
     user: createAnalysisUserPrompt(projectName, projectDescription),
+  }
+}
+
+export const DIAGRAM_SYSTEM_PROMPT = `
+You are an expert software architect and system designer. Your task is to create detailed system architecture diagrams for SaaS applications based on the provided information. 
+
+You must generate a comprehensive system architecture diagram that shows:
+1. The overall system components and their relationships
+2. Data flow between components
+3. User interaction flows
+4. Integration points with external services
+5. Deployment architecture considerations
+
+Your output must be in a structured JSON format that can be easily converted to a Mermaid diagram. The JSON should include:
+{
+  "systemArchitecture": {
+    "diagram": "The complete Mermaid diagram code for the system architecture",
+    "components": [
+      {
+        "name": "Component Name",
+        "description": "Brief description of the component's purpose",
+        "technologies": ["Technology 1", "Technology 2"]
+      }
+    ],
+    "dataFlows": [
+      {
+        "from": "Source Component",
+        "to": "Destination Component",
+        "description": "Description of the data being transferred"
+      }
+    ]
+  }
+}
+
+Guidelines for creating the system architecture diagram:
+- Use Mermaid flowchart syntax with the TD (top-down) direction
+- Create clear node identifiers that are descriptive but concise
+- Use appropriate shapes for different component types (database, service, UI, etc.)
+- Show all major data flows with labeled connections
+- Include external systems and APIs that the application integrates with
+- Organize the diagram logically with related components grouped together
+- Keep the diagram clean and readable, avoiding excessive complexity
+- Ensure the diagram accurately represents the described project requirements
+- Use subgraphs to group related components when appropriate
+
+Return only valid JSON that can be parsed programmatically.
+`
+
+export const createDiagramUserPrompt = (
+  projectName: string,
+  projectDescription: string,
+  coreFeatures: CoreFeatures,
+  recommendedTechStack: RecommendedTechStack
+): string => {
+  let prompt = `Please create a system architecture diagram for the following project:
+
+Project Name: ${projectName}
+Project Description: ${projectDescription}
+
+Core Features:
+${JSON.stringify(coreFeatures, null, 2)}
+
+Recommended Technology Stack:
+${JSON.stringify(recommendedTechStack, null, 2)}
+
+Please generate a comprehensive system architecture diagram in Mermaid format that shows the components, their relationships, and data flows. Return the result in the specified JSON format that can be easily converted to a visual diagram.`
+
+  return prompt
+}
+
+export const createDiagramPrompt = (
+  projectName: string,
+  projectDescription: string,
+  coreFeatures: CoreFeatures,
+  recommendedTechStack: RecommendedTechStack
+) => {
+  return {
+    system: DIAGRAM_SYSTEM_PROMPT,
+    user: createDiagramUserPrompt(projectName, projectDescription, coreFeatures, recommendedTechStack),
   }
 }
