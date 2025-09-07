@@ -18,13 +18,7 @@ export const ANALYSIS_MODELS = {
   GPT_5: "gpt-5",
 } as const
 
-export const DIAGRAM_MODELS = {
-  GPT_5: "gpt-5",
-} as const
-
 export type AnalysisModel = keyof typeof ANALYSIS_MODELS
-export type DiagramModel = keyof typeof DIAGRAM_MODELS
 
 // Default model for analysis (GPT-5 for best reasoning capabilities)
 export const DEFAULT_ANALYSIS_MODEL = ANALYSIS_MODELS.GPT_5
-export const DEFAULT_DIAGRAM_MODEL = DIAGRAM_MODELS.GPT_5
