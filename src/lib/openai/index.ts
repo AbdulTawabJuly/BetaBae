@@ -31,8 +31,6 @@ export type {
   DiagramGenerationRequest,
   DiagramResponse,
   SystemArchitectureDiagram,
-  SystemArchitectureComponent,
-  DataFlow,
 } from "./diagram-service"
 
 // Prompts
