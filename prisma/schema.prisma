@@ -62,3 +62,15 @@ model AnalysisReport {
 
   @@map("analysis_reports")
 }
+
+model Diagram {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  projectId   String   @map("project_id")
+  systemArchitecture Json @map("system_architecture") // JSON containing the diagram data
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("diagrams")
+}
