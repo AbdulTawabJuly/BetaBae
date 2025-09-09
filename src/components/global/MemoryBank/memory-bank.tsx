@@ -1,8 +1,8 @@
 "use client"
 
 import React from "react"
+import { Copy, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Copy } from "lucide-react"
 
 const placeholder = `# Memory Bank Script (Placeholder)
 
@@ -30,22 +30,51 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`
 
 export default function MemoryBank() {
+  const [copied, setCopied] = React.useState(false)
+  const timeoutRef = React.useRef<number | null>(null)
+
+  React.useEffect(() => {
+    return () => {
+      if (timeoutRef.current) window.clearTimeout(timeoutRef.current)
+    }
+  }, [])
+
+  const handleCopy = async () => {
+    console.log("Copying text:", placeholder)
+    try {
+      await navigator.clipboard.writeText(placeholder)
+      setCopied(true)
+      if (timeoutRef.current) window.clearTimeout(timeoutRef.current)
+      timeoutRef.current = window.setTimeout(() => setCopied(false), 2000)
+    } catch (error) {
+      console.error("Failed to copy text:", error)
+    }
+  }
+
   return (
-    <div className="flex-1 flex flex-col max-w-4xl w-full mx-auto">
-      <div className="flex items-center justify-between mb-2">
-        <h2 className="text-lg font-semibold text-white/90">Memory Bank</h2>
+    <div className="flex-1 flex flex-col max-w-4xl w-full mx-auto p-4">
+      <div className="flex items-center justify-end mb-2">
         <Button
           type="button"
-          variant="outline"
-          size="sm"
-          onClick={async () => {
-            await navigator.clipboard.writeText(placeholder)
-          }}
+          onClick={() => handleCopy()}
+          className={`
+            flex items-center px-3 py-1.5 text-sm font-medium rounded-md border transition-all duration-200
+            ${
+              copied
+                ? "border-green-500 text-green-600 bg-green-50 hover:bg-green-100"
+                : "border-gray-300 text-gray-700 bg-white hover:bg-gray-50"
+            }
+          `}
         >
-          <Copy className="mr-2" /> Copy
+          {copied ? (
+            <Check size={16} className="mr-2" />
+          ) : (
+            <Copy size={16} className="mr-2" />
+          )}
+          <span>{copied ? "Copied!" : "Copy"}</span>
         </Button>
       </div>
-      <div className="min-h-80 bg-gray-800 border border-white/10 rounded-md p-4 text-white/90 overflow-auto shadow-inner">
+      <div className="min-h-80 bg-gray-800 border border-gray-300 rounded-md p-4 text-white overflow-auto shadow-inner">
         <pre className="whitespace-pre-wrap font-mono text-sm leading-6">
           {placeholder}
         </pre>
