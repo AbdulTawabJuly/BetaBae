@@ -127,6 +127,13 @@ export interface CreateAnalysisReportRequest {
   }
 }
 
+// MVP Features Response Types
+export interface MvpFeaturesResponse {
+  success: boolean
+  data?: CoreFeature[]
+  error?: string
+}
+
 export interface AnalysisReportResponse {
   success: boolean
   data?: AnalysisReport

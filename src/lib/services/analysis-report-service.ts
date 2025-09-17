@@ -11,6 +11,8 @@ import {
   Competitor,
   Improvement,
   CoreFeatures,
+  CoreFeature,
+  MvpFeaturesResponse,
 } from "@/types/analysis-report"
 
 /**
@@ -225,6 +227,65 @@ export class AnalysisReportService {
       return {
         success: false,
         error: error instanceof Error ? error.message : "Failed to fetch analysis reports",
+      }
+    }
+  }
+
+  /**
+   * Get MVP features for a project by project ID
+   */
+  async getMvpFeatures(projectId: string): Promise<MvpFeaturesResponse> {
+    try {
+      console.log("🔍 Fetching MVP features for project:", projectId)
+
+      const analysisReport = await prisma.analysisReport.findFirst({
+        where: { projectId },
+        orderBy: { createdAt: "desc" },
+        select: {
+          coreFeatures: true,
+        },
+      })
+
+      if (!analysisReport) {
+        return {
+          success: false,
+          error: "No analysis report found for this project",
+        }
+      }
+
+      const coreFeatures = analysisReport.coreFeatures as CoreFeatures | string[]
+
+      // Handle different data structures for coreFeatures
+      let mvpFeatures: CoreFeature[] = []
+
+      if (Array.isArray(coreFeatures)) {
+        // If coreFeatures is a string array, convert to CoreFeature objects
+        mvpFeatures = coreFeatures.map((feature, index) => ({
+          name: typeof feature === 'string' ? feature : `Feature ${index + 1}`,
+          description: typeof feature === 'string' ? feature : '',
+          implementation: 'To be defined',
+        }))
+      } else if (coreFeatures && typeof coreFeatures === 'object' && 'mvpEssentials' in coreFeatures) {
+        // If coreFeatures is a CoreFeatures object, extract mvpEssentials
+        mvpFeatures = coreFeatures.mvpEssentials || []
+      } else {
+        return {
+          success: false,
+          error: "Invalid core features data structure",
+        }
+      }
+
+      console.log("✅ MVP features retrieved successfully:", mvpFeatures.length, "features")
+
+      return {
+        success: true,
+        data: mvpFeatures,
+      }
+    } catch (error) {
+      console.error("❌ Error fetching MVP features:", error)
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : "Failed to fetch MVP features",
       }
     }
   }
