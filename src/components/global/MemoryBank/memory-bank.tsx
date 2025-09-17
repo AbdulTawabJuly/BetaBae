@@ -1,8 +1,11 @@
 "use client"
 
-import React from "react"
+import React, { useEffect, useRef, useState } from "react"
+import { useParams } from "next/navigation"
 import { Copy, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { getMvpFeaturesClient } from "@/lib/utils/mvp-features"
+import { CoreFeature } from "@/types/analysis-report"
 
 const placeholder = `# Memory Bank Script (Placeholder)
 
@@ -30,10 +33,49 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu 
 Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`
 
 export default function MemoryBank() {
-  const [copied, setCopied] = React.useState(false)
-  const timeoutRef = React.useRef<number | null>(null)
+  const params = useParams()
+  const projectId = params.id as string
+  
+  const [copied, setCopied] = useState(false)
+  const [mvpFeatures, setMvpFeatures] = useState<CoreFeature[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const timeoutRef = useRef<number | null>(null)
 
-  React.useEffect(() => {
+  console.log(mvpFeatures)
+
+  // Fetch MVP features
+  useEffect(() => {
+    const fetchMvpFeatures = async () => {
+      if (!projectId) return
+      
+      try {
+        setLoading(true)
+        setError(null)
+        
+        const result = await getMvpFeaturesClient(projectId)
+        
+        if (result.success && result.data) {
+          setMvpFeatures(result.data)
+          console.log("✅ MVP features loaded:", result.data.length, "features")
+        } else {
+          setError(result.error || "Failed to fetch MVP features")
+          console.warn("⚠️ No MVP features found:", result.error)
+        }
+      } catch (err) {
+        setError("An error occurred while fetching MVP features")
+        console.error("❌ Error fetching MVP features:", err)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchMvpFeatures()
+  }, [projectId])
+
+  console.log(mvpFeatures)
+
+  useEffect(() => {
     return () => {
       if (timeoutRef.current) window.clearTimeout(timeoutRef.current)
     }
