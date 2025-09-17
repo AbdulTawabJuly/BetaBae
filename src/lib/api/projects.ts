@@ -4,6 +4,7 @@ import {
   ProjectsResponse,
   DeletedProject,
 } from "@/types/project"
+import { MvpFeaturesResponse } from "@/types/analysis-report"
 
 const API_BASE_URL = "/api/projects"
 
@@ -74,6 +75,27 @@ export async function createProject(
       success: false,
       error:
         error instanceof Error ? error.message : "Failed to create project",
+    }
+  }
+}
+
+// Get MVP features for a project
+export async function getMvpFeatures(projectId: string): Promise<MvpFeaturesResponse> {
+  console.log("Fetching MVP features for project:", projectId)
+  try {
+    const response = await fetch(`${API_BASE_URL}/${projectId}/mvp-features`)
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.error || "Failed to fetch MVP features")
+    }
+
+    return data
+  } catch (error) {
+    console.error("Error fetching MVP features:", error)
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : "Failed to fetch MVP features",
     }
   }
 }
